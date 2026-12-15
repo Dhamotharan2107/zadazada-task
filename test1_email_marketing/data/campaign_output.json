@@ -1,0 +1,114 @@
+{
+  "campaign_id": "strawberry_shortcake_price_drop_2026_12_17",
+  "status": "DRAFT_HUMAN_APPROVAL_REQUIRED",
+  "auto_send": false,
+  "brand": "Vape Bar USA",
+  "product": "Strawberry Shortcake Fruitia x Fifty Bar 20K Vape",
+  "product_url": "https://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k",
+  "original_price": 21.99,
+  "sale_price": 16.99,
+  "savings": 5.0,
+  "utm": {
+    "source": "klaviyo",
+    "medium": "email",
+    "campaign": "strawberry_shortcake_price_drop_2026_12_17",
+    "term": "engaged_120d_active_site"
+  },
+  "subjects": [
+    {
+      "id": "A",
+      "text": "Strawberry Shortcake just dropped to $16.99",
+      "angle": "price-led, direct",
+      "characters": 45
+    },
+    {
+      "id": "B",
+      "text": "Save $5 on Strawberry Shortcake Fruitia x Fifty Bar",
+      "angle": "savings + exact product name",
+      "characters": 51
+    }
+  ],
+  "preview_texts": [
+    {
+      "id": "A",
+      "text": "Was $21.99, now $16.99. 20K puffs, 5% nicotine, 18mL. Adults 21+ only."
+    },
+    {
+      "id": "B",
+      "text": "The dessert-inspired fruit flavor is $5 off. 20K puffs, 5% nicotine. 21+ only."
+    }
+  ],
+  "headline": "Strawberry Shortcake is now $16.99",
+  "body_sections": [
+    {
+      "heading": "Intro",
+      "copy": "We just lowered the price on one of our dessert-inspired favorites. Fruitia x Fifty Bar Strawberry Shortcake 20K is now $16.99 \u2014 down from $21.99. That is $5 back in your pocket on a flavor built around sweet strawberry, creamy vanilla, and buttery cake."
+    },
+    {
+      "heading": "A quick look at the specs",
+      "copy": "20,000 puffs per device \u00b7 18 mL prefilled e-liquid \u00b7 5% (50 mg/mL) nicotine \u00b7 800 mAh rechargeable battery with USB Type-C charging \u00b7 Dual parallel mesh coil with active boost mode, adjustable airflow, LED display, and anti-burn technology \u00b7 Assembled and filled in the USA"
+    },
+    {
+      "heading": "Offer",
+      "copy": "Was $21.99 \u2192 Now $16.99 \u00b7 Save $5. Price shown at checkout while supplies last. Shipping restrictions apply."
+    }
+  ],
+  "cta": {
+    "primary_label": "Shop Strawberry Shortcake \u2014 $16.99",
+    "primary_url": "https://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_17&utm_content=hero_cta&utm_term=engaged_120d_active_site",
+    "secondary_label": "Explore Fruitia x Fifty Bar",
+    "secondary_url": "https://vapebarusa.com/collections/fruitia-x-fifty-bar?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_17&utm_content=secondary_cta&utm_term=engaged_120d_active_site",
+    "logo_url": "https://vapebarusa.com/?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_17&utm_content=logo"
+  },
+  "alt_text": {
+    "logo": "Vape Bar USA logo",
+    "hero_image": "Strawberry Shortcake Fruitia x Fifty Bar 20K disposable vape in pink and black packaging with printed nicotine warning"
+  },
+  "assets": {
+    "logo": "assets/vapebarusa_logo.webp",
+    "hero": "assets/strawberry-shortcake-fruitia-x-fifty-bar-20k.jpg"
+  },
+  "compliance_footer": "WARNING: This product contains nicotine. Nicotine is an addictive chemical. 21+ only. Not for sale to anyone under 21. Offer valid while supplies last; price shown at checkout. We cannot ship to restricted states or to international, PO Box, APO, or FPO addresses. See our Shipping Policy for details.",
+  "warning_exact": "WARNING: This product contains nicotine. Nicotine is an addictive chemical.",
+  "unsubscribe_tag": "{% unsubscribe_link %}",
+  "physical_address": "[PHYSICAL MAILING ADDRESS \u2014 REQUIRED BY CAN-SPAM; fill from Klaviyo sender settings before sending]",
+  "segment": {
+    "name": "SS_PriceDrop_2026_12_17_Eligible_21_Engaged",
+    "definition": "age_verified_21=true AND email_consent=true AND state NOT IN [AR,CA,CT,DC,GA,HI,LA,MA,ME,NE,NJ,NY,OH,OR,RI,SD,UT,VT] AND country=US AND NOT Recent Purchasers-7Days AND ((Engaged 120D) OR (Active on site<=30d) OR (Potential Purchasers AND engaged<=120d AND site<=60d)) AND (preference contains fruit/berry/strawberry/dessert/Fruitia/Fifty Bar OR blank) AND NOT menthol-only/tobacco-only AND NOT unengaged_180d/hard_bounce/spam/unsubscribed",
+    "illustrative_eligible_estimate": 5550,
+    "note": "PDF gave segment names only \u2014 counts are ASSUMPTIONS. Replace with live Klaviyo counts at G4."
+  },
+  "send_timing": {
+    "day": "Thursday, December 17, 2026",
+    "time": "11:00 AM ET",
+    "ab_test": "50/50, primary=open rate, guardrails CTR + placed order rate, min ~1000/variant or 24h, 95% confidence"
+  },
+  "benchmarks": {
+    "avg_open_rate": 38.77,
+    "avg_ctr": 2.23,
+    "avg_placed_order_rate": 0.51
+  },
+  "facts_snapshot": {
+    "source": "vapebarusa.com product page, checked 2026-12-15",
+    "puffs": 20000,
+    "e_liquid_ml": 18,
+    "nicotine": "5% (50 mg/mL)",
+    "battery_mah": 800,
+    "coil": "dual parallel mesh",
+    "charging": "USB Type-C",
+    "features": [
+      "active boost mode",
+      "adjustable airflow",
+      "LED display",
+      "anti-burn technology"
+    ],
+    "origin": "Assembled and filled in USA"
+  },
+  "flags": [
+    "HUMAN: fill physical CAN-SPAM mailing address",
+    "HUMAN: confirm live segment counts (illustrative ~5,550)",
+    "HUMAN: confirm restricted-state list with legal/ops",
+    "HUMAN: named approval at G6 before Klaviyo draft/schedule"
+  ],
+  "plain_text": "VAPE BAR USA\\n\\nStrawberry Shortcake is now $16.99\\n\\nWe just lowered the price on Fruitia x Fifty Bar Strawberry Shortcake 20K. It is now $16.99 (was $21.99) \u2014 save $5.\\n\\nA quick look at the specs:\\n- 20,000 puffs\\n- 18 mL prefilled e-liquid\\n- 5% (50 mg/mL) nicotine\\n- 800 mAh rechargeable battery, USB Type-C charging\\n- Dual parallel mesh coil, active boost mode, adjustable airflow, LED display, anti-burn technology\\n- Assembled and filled in the USA\\n\\nShop Strawberry Shortcake \u2014 $16.99:\\nhttps://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_17&utm_content=hero_cta&utm_term=engaged_120d_active_site\\n\\nExplore Fruitia x Fifty Bar:\\nhttps://vapebarusa.com/collections/fruitia-x-fifty-bar?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_17&utm_content=secondary_cta&utm_term=engaged_120d_active_site\\n\\nWARNING: This product contains nicotine. Nicotine is an addictive chemical.\\n\\n21+ only. Not for sale to anyone under 21. Offer valid while supplies last; price shown at checkout. Shipping restrictions apply. We cannot ship to restricted states or to international, PO Box, APO, or FPO addresses. See our Shipping Policy.\\n\\nVape Bar USA \u00b7 [PHYSICAL MAILING ADDRESS REQUIRED BY CAN-SPAM]\\nYou are receiving this email because you opted in at vapebarusa.com.\\nUnsubscribe: {% unsubscribe_link %}"
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zada AI Studio</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script defer src="/static/js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">Z</div><div><strong>Zada AI Studio</strong><small>MARKETING AUTOMATION</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
+      <button class="nav-item" data-page="email"><span>✉</span> Email marketing</button>
+      <button class="nav-item" data-page="products"><span>◇</span> Product SEO</button>
+      <div class="nav-label second">CONTROL</div>
+      <button class="nav-item" data-page="quality"><span>✓</span> Quality control</button>
+      <div class="sidebar-bottom"><div class="status-dot"></div><div><strong>Local workspace</strong><small>Human approval enabled</small></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+        <div><div class="eyebrow">AI WORKSPACE / <span id="crumb">OVERVIEW</span></div><h1 id="pageTitle">Overview</h1></div>
+        <div class="top-actions"><span class="api-pill"><i></i> API workspace</span><div class="avatar">DA</div></div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="welcome-card">
+          <div><div class="eyebrow light">YOUR CAMPAIGN WORKSPACE</div><h2>Turn marketing tasks<br>into repeatable workflows.</h2><p>Build, review and prepare email campaigns and product SEO content in one place.</p><button class="btn btn-white" data-go="email">Create an email campaign <span>→</span></button></div>
+          <div class="welcome-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="spark">✦</div><div class="art-card"><span>AI</span><b>Workflow<br>ready</b><small>Review before export</small></div></div>
+        </div>
+        <div class="section-heading"><div><h3>Workspace snapshot</h3><p>Your current assessment progress</p></div><span class="muted-tag">LOCAL DEMO</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">✉</div><span>Email campaigns</span><strong>1 draft</strong><small>Strawberry Shortcake price drop (Test 1)</small></article>
+          <article class="stat-card"><div class="stat-icon blue">◇</div><span>Products processed</span><strong>10 / 10 sheet · 3 parents done</strong><small>See SEO sheet + BigCommerce CSV</small></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><span>QA checks</span><strong>Automated pass</strong><small>Human gates + Quetext still required</small></article>
+          <article class="stat-card"><div class="stat-icon amber">◷</div><span>Pending approvals</span><strong>G1–G6 / S1–S3</strong><small>Named human sign-off required</small></article>
+        </div>
+        <div class="section-heading"><div><h3>Choose a workflow</h3><p>Continue with either assessment test</p></div></div>
+        <div class="workflow-grid">
+          <article class="workflow-card"><div class="workflow-top"><div class="large-icon purple">✉</div><span class="step-tag">TEST 01</span></div><h3>Email marketing studio</h3><p>Prepare a campaign brief, audience plan, subject-line options and email content for review.</p><button class="text-btn" data-go="email">Open email studio <b>→</b></button></article>
+          <article class="workflow-card"><div class="workflow-top"><div class="large-icon blue">◇</div><span class="step-tag">TEST 02</span></div><h3>Product SEO studio</h3><p>Organize product source data, create SEO content and prepare BigCommerce import files.</p><button class="text-btn" data-go="products">Open product studio <b>→</b></button></article>
+        </div>
+        <div class="notice"><span>ⓘ</span><div><strong>Human approval is always required</strong><p>This workspace prepares drafts and QA results. It does not send campaigns or publish products automatically.</p></div></div>
+      </section>
+
+      <section class="page" id="page-email">
+        <div class="page-intro"><div><h2>Email campaign builder</h2><p>Enter campaign details and validate the brief before generating creative assets.</p></div><span class="step-tag">TEST 01 · KLAVIYO-READY DRAFT</span></div>
+        <div class="content-grid">
+          <div class="panel">
+            <div class="panel-title"><div><h3>Campaign details</h3><p>Use the supplied assessment data.</p></div><span class="number-badge">01</span></div>
+            <form id="emailForm">
+              <label>Campaign name<input name="campaign_name" value="Strawberry Shortcake Price Drop" required></label>
+              <label>Product name<input name="product_name" value="Strawberry Shortcake Fruitia X Fifty Bar 20K" required></label>
+              <div class="two-col"><label>Original price ($)<input name="original_price" type="number" step="0.01" value="21.99" required></label><label>Sale price ($)<input name="discounted_price" type="number" step="0.01" value="16.99" required></label></div>
+              <label>Audience segments <small class="field-hint">Choose only from the sample segments provided.</small>
+                <div class="checks"><label class="check"><input type="checkbox" name="segments" value="Engaged 120D" checked> Engaged 120D</label><label class="check"><input type="checkbox" name="segments" value="Active on site" checked> Active on site</label><label class="check"><input type="checkbox" name="segments" value="Potential Purchasers"> Potential Purchasers</label><label class="check"><input type="checkbox" name="segments" value="Recent Purchasers - 7 Days"> Recent Purchasers - 7 Days</label></div>
+              </label>
+              <div class="three-col"><label>Avg. open rate (%)<input name="previous_open_rate" type="number" step="0.01" value="38.77"></label><label>Avg. CTR (%)<input name="previous_ctr" type="number" step="0.01" value="2.23"></label><label>Order rate (%)<input name="previous_order_rate" type="number" step="0.01" value="0.51"></label></div>
+              <label class="check standalone"><input type="checkbox" name="exclude_unengaged" checked> Exclude unengaged subscribers</label>
+              <button class="btn btn-primary" type="submit">Validate campaign brief <span>→</span></button>
+              <button class="btn btn-outline" type="button" id="emailGenerateBtn">Generate draft (A/B copy + QA) <span>→</span></button>
+              <p class="field-hint">Generate returns the fact-locked draft pack. It never sends email.</p>
+            </form>
+            <div id="emailGenerated"></div>
+            <p class="field-hint">Downloads: <a href="/downloads/email_mockup_html">Email mockup (HTML)</a> · <a href="/downloads/email_plain_text">Plain text</a> · <a href="/downloads/test1_flow">Test 1 flow diagram</a></p>
+          </div>
+          <div class="panel result-panel"><div class="panel-title"><div><h3>Validation result</h3><p>Backend QA feedback appears here.</p></div><span class="number-badge">02</span></div><div id="emailResult" class="empty-state"><div class="empty-icon">✓</div><strong>Ready for your input</strong><p>Complete the campaign details and run validation to see errors and warnings.</p></div><div class="human-gate"><span>♙</span><div><strong>Human review gate</strong><p>Validation does not approve or send the campaign. A person must review the copy, targeting, warning statement, links and final rendering.</p></div></div></div>
+        </div>
+        <div class="panel lower-panel"><div class="panel-title"><div><h3>Next in this workflow</h3><p>These steps will be connected as the AI generation modules are implemented.</p></div></div><div class="mini-steps"><span>1&nbsp; Brief</span><span>2&nbsp; AI copy</span><span>3&nbsp; Email design</span><span>4&nbsp; QA</span><span>5&nbsp; Approval</span></div></div>
+      </section>
+
+      <section class="page" id="page-products">
+        <div class="page-intro"><div><h2>Product SEO studio</h2><p>Prepare source-verified product information and SEO deliverables.</p></div><span class="step-tag">TEST 02 · BIGCOMMERCE</span></div>
+        <div class="content-grid">
+          <div class="panel">
+            <div class="panel-title"><div><h3>Product source record</h3><p>Manufacturer data must be verified before content generation.</p></div><span class="number-badge">01</span></div>
+            <form id="productForm">
+              <label>Product name<input name="product_name" placeholder="Enter one of the 10 supplied product names" required></label>
+              <label>Manufacturer product URL<input name="manufacturer_url" type="url" placeholder="https://manufacturer.example/product"></label>
+              <div class="two-col"><label>Puff count<input name="puff_count" type="number" placeholder="Only if manufacturer confirms"></label><label>E-liquid volume<input name="liquid_volume" placeholder="Manufacturer specification"></label></div>
+              <div class="two-col"><label>Nicotine strength<input name="nicotine_strength" placeholder="Manufacturer specification"></label><label>Battery<input name="battery" placeholder="Manufacturer specification"></label></div>
+              <label>Flavour variants <input name="flavors" placeholder="Enter values separated by commas"></label>
+              <label>Restricted states <input name="restricted_states" placeholder="Enter verified restrictions, comma separated"></label>
+              <label class="check standalone"><input type="checkbox" name="source_verified"> I have checked these specifications against the manufacturer source</label>
+              <button class="btn btn-primary" type="submit">Validate product record <span>→</span></button>
+              <button class="btn btn-outline" type="button" id="productGenerateBtn">Generate draft record <span>→</span></button>
+              <p class="field-hint">Type a supplied flavor (e.g. “Polar Mint”), then Generate. Never publishes.</p>
+            </form>
+            <div id="productGenerated"></div>
+            <p class="field-hint">Downloads: <a href="/downloads/bigcommerce_csv">BigCommerce CSV (draft)</a> · <a href="/downloads/seo_sheet_xlsx">SEO sheet — all 10 (XLSX)</a> · <a href="/downloads/seo_sheet_csv">SEO sheet (CSV)</a> · <a href="/downloads/test2_flow">Test 2 flow diagram</a></p>
+          </div>
+          <div class="panel result-panel"><div class="panel-title"><div><h3>Product QA</h3><p>Source verification and data completeness.</p></div><span class="number-badge">02</span></div><div id="productResult" class="empty-state"><div class="empty-icon blue-bg">◇</div><strong>No product submitted</strong><p>Enter a product record to review missing source data and shipping checks.</p></div><div class="human-gate"><span>ⓘ</span><div><strong>No automatic publishing</strong><p>Product data remains a draft. Verify state restrictions, pricing, images, variants and CSV mapping before import.</p></div></div></div>
+        </div>
+        <div class="panel lower-panel"><div class="panel-title"><div><h3>Product pipeline</h3><p>Assessment target: 10 products identified, 3 fully completed.</p></div></div><div class="pipeline"><div><strong>10</strong><small>Products listed</small></div><div><strong>0</strong><small>Source verified</small></div><div><strong>0</strong><small>SEO completed</small></div><div><strong>0 / 3</strong><small>CSV-ready</small></div></div></div>
+      </section>
+
+      <section class="page" id="page-quality">
+        <div class="page-intro"><div><h2>Quality control</h2><p>Central checklist for compliance, source accuracy and human review.</p></div><span class="step-tag">BOTH TESTS</span></div>
+        <div class="notice warning"><span>!</span><div><strong>Do not treat automated checks as legal approval</strong><p>Nicotine-product advertising and shipping rules require careful review against the assessment's compliance instructions and applicable requirements.</p></div></div>
+        <div class="panel checklist-panel"><h3>Required review gates</h3><p class="subtext">Check each item only after it has actually been verified.</p>
+          <div class="review-list">
+            <label><input type="checkbox"> Audience is restricted to adults aged 21+.</label>
+            <label><input type="checkbox"> Required nicotine warning is present wherever the product appears.</label>
+            <label><input type="checkbox"> No health, quitting-smoking or safer-than-cigarettes claims.</label>
+            <label><input type="checkbox"> State shipping restrictions are checked and respected.</label>
+            <label><input type="checkbox"> Product specifications match manufacturer sources.</label>
+            <label><input type="checkbox"> Product copy is original and plagiarism report is saved.</label>
+            <label><input type="checkbox"> Email links, UTM tags and mobile rendering are checked.</label>
+            <label><input type="checkbox"> A human reviewer has approved the final deliverable.</label>
+          </div>
+          <div class="checklist-footer"><span id="checkCount">0 of 8 verified</span><button class="btn btn-outline" id="resetChecks">Reset checklist</button></div>
+        </div>
+      </section>
+      <footer> Zada AI Studio <span>Assessment workspace · Drafts only · No automatic sending or publishing</span></footer>
+    </main>
+  </div>
+</body>
+</html>

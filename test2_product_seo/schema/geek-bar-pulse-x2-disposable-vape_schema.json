@@ -1,0 +1,139 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "@id": "https://vapebarusa.com/products/geek-bar-pulse-x2-disposable-vape#product",
+      "name": "Geek Bar Pulse X2 Disposable Vape",
+      "sku": "PDT-3425",
+      "brand": {
+        "@type": "Brand",
+        "name": "Geek Bar"
+      },
+      "description": "Geek Bar took the Pulse X formula \u2014 big tank, curved screen, dual mesh \u2014 and stretched the headline number. The Pulse X2 is rated at  up to 50,000 puffs in Regular mode  from its  18 mL  prefilled tank, with  Pulse mode  available when you want a warmer, denser draw and are willing to spend liquid faster to get it. Power comes from a  1000 mAh  rechargeable battery charged over  USB-C , managed by Geek Bar's  VPU dual-core  processing and a  0.6\u03a9 dual mesh coil . The 3D curved screen keeps battery, e-liquid and mode in front of you without a separate menu hunt. \n Regular or Pulse? \n Regular mode is the setting the 50,000-puff rating belongs to \u2014 Geek Bar notes that figure comes from its own internal testing in Regular mode only, so treat it as a rating ceiling, not a guarantee for every draw style. Pulse mode drives the coil harder for thicker vapor and stronger flavor expression; retai\u2026",
+      "image": [
+        "https://oss.geekbar.com/uploads/upload/upload/202607151052157100_600X600.jpg"
+      ],
+      "category": "geek-bar-pulse-x2 > geek-bar-pulse-x > 50000-puff-disposable-vapes > disposable-vape",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "format",
+          "value": "Sealed rechargeable disposable (not refillable)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "puffs_regular",
+          "value": "Up to 50,000 puffs in Regular mode (manufacturer footnote: based on GEEKLAB internal testing under Regular mode only)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "puffs_pulse",
+          "value": "About 25,000 puffs in Pulse mode (retailer-consensus figure; manufacturer page publishes the 50,000 Regular-mode rating)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "e_liquid",
+          "value": "18 mL prefilled"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "nicotine",
+          "value": "5% (50 mg/mL)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "battery",
+          "value": "1000 mAh rechargeable, USB-C"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "coil",
+          "value": "0.6\u03a9 dual mesh coil"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "chip",
+          "value": "VPU dual-core (Vaporization Processing Unit) per manufacturer product page"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "display",
+          "value": "3D curved screen"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "modes",
+          "value": "Regular / Pulse"
+        }
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "sku": "PDT-3425-PBL",
+          "name": "Pink Berry Lemonade \u2014 Geek Bar Pulse X2 Disposable Vape",
+          "priceCurrency": "USD",
+          "price": "24.99",
+          "availability": "https://schema.org/PreOrder",
+          "itemCondition": "https://schema.org/NewCondition"
+        },
+        {
+          "@type": "Offer",
+          "sku": "PDT-3425-GS",
+          "name": "Grape Slush \u2014 Geek Bar Pulse X2 Disposable Vape",
+          "priceCurrency": "USD",
+          "price": "24.99",
+          "availability": "https://schema.org/PreOrder",
+          "itemCondition": "https://schema.org/NewCondition"
+        }
+      ],
+      "warning": "WARNING: This product contains nicotine. Nicotine is an addictive chemical."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vapebarusa.com/products/geek-bar-pulse-x2-disposable-vape#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many puffs does the Pulse X2 get?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Geek Bar rates it at up to 50,000 puffs in Regular mode based on internal testing. Pulse mode uses more liquid per puff and is rated at roughly 25,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it refillable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a sealed disposable with an 18 mL prefilled tank. Only the battery recharges (USB-C)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What nicotine strength is listed here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "5% (50 mg/mL) for both flavors in this listing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the curved screen show?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Battery and e-liquid information, plus your active mode, so you know whether to charge or expect the flavor to run out soon."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pulse X or Pulse X2 \u2014 what is the difference?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The X2 carries the higher 50,000-puff Regular-mode rating and larger battery in the same 18 mL format."
+          }
+        }
+      ]
+    }
+  ]
+}

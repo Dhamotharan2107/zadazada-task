@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="950" viewBox="0 0 1600 950">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+<style>.t{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#111}.h{font-family:Arial;font-size:20px;font-weight:bold;fill:#111}.s{font-family:Arial;font-size:12px;fill:#444}.box{fill:#fff;stroke:#111;stroke-width:1.6}.gate{fill:#fff3cd;stroke:#111;stroke-width:1.6}.qa{fill:#e8f5e9;stroke:#111;stroke-width:1.6}.no{fill:#fde8e8;stroke:#111;stroke-width:1.6}.arr{stroke:#333;stroke-width:1.8;fill:none;marker-end:url(#a)}</style></defs>
+<rect x="0" y="0" width="1600" height="950" fill="#f7f7f7"/>
+<text x="30" y="38" class="h">Vape Bar USA — AI Email Marketing System (Test 1) · Human approval always required · No auto-send</text>
+<text x="30" y="62" class="s">Input: campaign idea + product URL  →  Fact-locked brief  →  AI copy  →  Design  →  Segment  →  Timing  →  Automated QA  →  Human gates G1–G6  →  Klaviyo DRAFT only  →  Human sends  →  Results  →  Learning loop</text>
+<!-- row 1 -->
+<g>
+<rect class="box" x="30" y="90" width="230" height="86" rx="10"/><text class="t" x="45" y="118">1 · CAMPAIGN IDEA</text><text class="s" x="45" y="140">Product URL, offer, date goal</text><text class="s" x="45" y="158">Brief builder form (dashboard)</text>
+<rect class="box" x="300" y="90" width="250" height="86" rx="10"/><text class="t" x="315" y="118">2 · FACT LOCK</text><text class="s" x="315" y="140">Specs / price / warning copied</text><text class="s" x="315" y="158">from store page into JSON ·</text><text class="s" x="315" y="170">LLM may NOT invent facts</text>
+<rect class="gate" x="590" y="90" width="190" height="86" rx="10"/><text class="t" x="605" y="118">G1 · BRIEF GATE</text><text class="s" x="605" y="140">Marketing lead approves</text><text class="s" x="605" y="158">product + price + facts</text>
+<rect class="box" x="820" y="90" width="250" height="86" rx="10"/><text class="t" x="835" y="118">3 · AI COPY (JSON)</text><text class="s" x="835" y="140">Subjects A/B · preview · body</text><text class="s" x="835" y="158">CTA · alt text · plain text</text>
+<rect class="gate" x="1110" y="90" width="190" height="86" rx="10"/><text class="t" x="1125" y="118">G2 · COPY GATE</text><text class="s" x="1125" y="140">Brand + compliance review</text><text class="s" x="1125" y="158">claims · tone · 21+ · warning</text>
+<rect class="box" x="1340" y="90" width="230" height="86" rx="10"/><text class="t" x="1355" y="118">4 · DESIGN MOCKUP</text><text class="s" x="1355" y="140">600px table HTML · mobile</text><text class="s" x="1355" y="158">alt text · logo · product img</text>
+<path class="arr" d="M260 133 H300"/><path class="arr" d="M550 133 H590"/><path class="arr" d="M780 133 H820"/><path class="arr" d="M1070 133 H1110"/><path class="arr" d="M1300 133 H1340"/>
+</g>
+<!-- row 2 -->
+<g>
+<rect class="gate" x="1340" y="250" width="230" height="76" rx="10"/><text class="t" x="1355" y="278">G3 · DESIGN GATE</text><text class="s" x="1355" y="300">Designer: rendering, rights</text>
+<rect class="box" x="1040" y="250" width="260" height="76" rx="10"/><text class="t" x="1055" y="278">5 · SEGMENTATION</text><text class="s" x="1055" y="300">Engaged 120D + Active (30d)</text><text class="s" x="1055" y="318">− Recent 7d · − 180d unengaged</text>
+<rect class="gate" x="800" y="250" width="200" height="76" rx="10"/><text class="t" x="815" y="278">G4 · SEGMENT GATE</text><text class="s" x="815" y="300">CRM + compliance: counts,</text><text class="s" x="815" y="318">21+, states</text>
+<rect class="box" x="540" y="250" width="220" height="76" rx="10"/><text class="t" x="555" y="278">6 · SEND TIMING</text><text class="s" x="555" y="300">Thu 17 Dec 2026 · 11am ET</text><text class="s" x="555" y="318">50/50 A/B · guardrails</text>
+<rect class="qa" x="270" y="250" width="230" height="76" rx="10"/><text class="t" x="285" y="278">7 · AUTOMATED QA</text><text class="s" x="285" y="300">Warning · claims · specs ·</text><text class="s" x="285" y="318">UTM · spam · mobile · links</text>
+<rect class="gate" x="30" y="250" width="200" height="76" rx="10"/><text class="t" x="45" y="278">G5 · QA SIGN-OFF</text><text class="s" x="45" y="300">Seed test · named reviewer</text>
+<path class="arr" d="M1455 176 V250"/><path class="arr" d="M1340 288 H1300"/><path class="arr" d="M1040 288 H1000"/><path class="arr" d="M800 288 H760"/><path class="arr" d="M540 288 H500"/><path class="arr" d="M270 288 H230"/>
+</g>
+<!-- row 3 -->
+<g>
+<rect class="gate" x="30" y="410" width="210" height="86" rx="10"/><text class="t" x="45" y="438">G6 · FINAL SEND GATE</text><text class="s" x="45" y="460">Authorised sender only</text><text class="s" x="45" y="478">address · counts · states ✓</text>
+<rect class="box" x="280" y="410" width="250" height="86" rx="10"/><text class="t" x="295" y="438">8 · KLAVIYO DRAFT / EXPORT</text><text class="s" x="295" y="460">HTML + JSON + segment rules</text><text class="s" x="295" y="478">auto_send = false · NO API send</text>
+<rect class="box" x="570" y="410" width="220" height="86" rx="10"/><text class="t" x="585" y="438">9 · HUMAN SCHEDULES</text><text class="s" x="585" y="460">Person sends in Klaviyo</text><text class="s" x="585" y="478">Thu 17 Dec · 11:00 ET</text>
+<rect class="box" x="830" y="410" width="220" height="86" rx="10"/><text class="t" x="845" y="438">10 · RESULTS (72h / 7d)</text><text class="s" x="845" y="460">Opens · CTR · orders · revenue</text><text class="s" x="845" y="478">unsub · spam · A/B winner</text>
+<rect class="qa" x="1090" y="410" width="240" height="86" rx="10"/><text class="t" x="1105" y="438">11 · LEARNING LOOP</text><text class="s" x="1105" y="460">vs 38.77 / 2.23 / 0.51 benchmark</text><text class="s" x="1105" y="478">2-campaign rule before prompt</text><text class="s" x="1105" y="492">change (no overfitting)</text>
+<rect class="box" x="1370" y="410" width="200" height="86" rx="10"/><text class="t" x="1385" y="438">NEXT BRIEF ↺</text><text class="s" x="1385" y="460">Updated hypotheses</text><text class="s" x="1385" y="478">+ prompt notes</text>
+<path class="arr" d="M135 326 V410"/><path class="arr" d="M240 453 H280"/><path class="arr" d="M530 453 H570"/><path class="arr" d="M790 453 H830"/><path class="arr" d="M1050 453 H1090"/><path class="arr" d="M1330 453 H1370"/>
+<path class="arr" d="M1470 496 V560 H145 V560 V176 M145 560 H1455" stroke-dasharray="6 4"/>
+</g>
+<!-- fail loop + compliance -->
+<g>
+<rect class="no" x="30" y="580" width="760" height="150" rx="10"/>
+<text class="t" x="45" y="608">FAILURE LOOPS — any red / QA fail returns to Brief (step 2) — draft is never “fixed” by sending anyway</text>
+<text class="s" x="45" y="632">• Wrong spec/price → re-lock facts from product page, regenerate copy, re-run numeric diff.</text>
+<text class="s" x="45" y="652">• Prohibited claim / youth appeal → blocklist + LLM classifier stops it; compliance reviewer rewrites at G2.</text>
+<text class="s" x="45" y="672">• Segment count off &gt;25% / unknown state or age → HOLD send; CRM fixes fields; unknown = excluded.</text>
+<text class="s" x="45" y="692">• Broken UTM/link, mobile or Outlook break, spam placement → fix template/link, re-seed (iPhone/Android/Gmail/Outlook).</text>
+<text class="s" x="45" y="712">• Unengaged 180d+ → suppressed from promo → separate 2-step re-engagement → sunset after 30 days.</text>
+<rect class="box" x="830" y="580" width="740" height="150" rx="10"/>
+<text class="t" x="845" y="608">COMPLIANCE (hard rules, checked at every gate — not added at the end)</text>
+<text class="s" x="845" y="632">21+ only · exact warning: “WARNING: This product contains nicotine. Nicotine is an addictive chemical.”</text>
+<text class="s" x="845" y="654">No health / quit-smoking / safer-than-cigarettes claims · Respect restricted states (AR CA CT DC GA HI LA MA ME NE NJ NY OH OR RI SD UT VT — draft, legal to confirm)</text>
+<text class="s" x="845" y="676">No international / PO / APO / FPO · Sale price &lt; was price and = product page · Human named approval before export</text>
+<text class="s" x="845" y="698">Dashboard: POST /email/generate → draft JSON + QA only. There is NO send endpoint. auto_send:false is hardcoded.</text>
+</g>
+<text x="30" y="770" class="s">Files: 01_System_Overview.md · 02_Prompts.md · 03_Campaign…md · 04_Email_Mockup.html · 05_QA_Checklist_Completed.md · 06_Time_Cost_Failure_Modes.md · data/campaign_output.json</text>
+<text x="30" y="800" class="s">Benchmarks (supplied): C1 35.16/2.11/0.00 · C2 44.19/2.10/1.52 · C3 36.95/2.48/0.00 · Avg 38.77% open / 2.23% CTR / 0.51% placed orders.  Segment counts in this run are ILLUSTRATIVE — PDF gave names only; replace with live Klaviyo counts at G4.</text>
+<text x="30" y="830" class="s">Assumptions/gaps: no Klaviyo credentials supplied (draft/export only) · physical CAN-SPAM address is a highlighted placeholder until G6 · restricted-state list requires legal confirmation (store policy page does not enumerate states).</text>
+<rect x="30" y="860" width="1540" height="60" rx="8" fill="#111"/><text x="50" y="885" style="font-family:Arial;font-size:15px;fill:#fff">STOP RULE: If any gate G1–G6 is unsigned, or QA has any FAIL, the campaign stays a draft. The AI never sends, schedules, or approves its own work.</text><text x="50" y="905" style="font-family:Arial;font-size:12px;fill:#ccc">Editable source: this SVG + Mermaid in 01_System_Overview.md §4. Print: A3 landscape or Letter landscape, fit-to-page.</text>
+</svg>
