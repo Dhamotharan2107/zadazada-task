@@ -102,10 +102,15 @@
           ? "campaign not created"
           : "campaign skipped — no segment chosen";
       }
+      var images = entry.images || {};
+      var imageText = (images.hero_url && images.logo_url)
+        ? "hero + logo hosted in Klaviyo"
+        : (images.hero_url || images.logo_url ? "partial images hosted" : "no images hosted");
       var text = (entry.pushed_at || "") + " · draft " + (entry.draft_id || "") +
         " · template " + ((entry.template || {}).template_id || "created") +
         " · " + campaignText +
         (entry.segment_id ? " · segment " + entry.segment_id : "") +
+        " · " + imageText +
         " · auto-send off";
       list.appendChild(el("li", "", text));
     });
@@ -136,6 +141,24 @@
     renderDraft(state.draft);
     renderGates((state.approvals || {}).gates);
     renderLogs(state.push_log);
+
+    // Determine the current active pipeline stage and expose it for the steps-strip.
+    var stageOrder = ["generate", "qa", "approve", "klaviyo"];
+    var activeStage = "generate";
+    var stages = state.stages || [];
+    for (var si = stages.length - 1; si >= 0; si--) {
+      var s = stages[si];
+      if (s.status === "DONE" || s.status === "READY") { activeStage = s.id; break; }
+    }
+    // If Klaviyo is DONE, stay on stage 4; if approve is READY, move to stage 3; etc.
+    var stageToStep = { generate: 1, qa: 2, approve: 3, klaviyo: 4 };
+    var activeStep = stageToStep[activeStage] || 1;
+    for (var pi = 1; pi <= 4; pi++) {
+      var tile = document.getElementById("step-pipeline-" + pi);
+      if (tile) tile.classList.toggle("step-active", pi === activeStep);
+    }
+    window.__pipelineStage = activeStage;
+    document.dispatchEvent(new CustomEvent("pipelineStageChange", { detail: { stage: activeStage } }));
 
     var klaviyoStage = (state.stages || []).filter(function (s) { return s.id === "klaviyo"; })[0] || {};
     var form = document.querySelector("[data-form]");
@@ -237,6 +260,9 @@
             : "Campaign not created — supply a Klaviyo segment id to also create the draft campaign."
         ];
         (k.warnings || []).forEach(function (warning) { lines.push(warning); });
+        var imgs = k.images || {};
+        if (imgs.hero_url) lines.push("Product image hosted in Klaviyo: " + imgs.hero_url);
+        if (imgs.logo_url) lines.push("Logo hosted in Klaviyo: " + imgs.logo_url);
         lines.push("Nothing was scheduled or sent. A person schedules the campaign inside Klaviyo.");
         setResult("klaviyo", true, "Klaviyo draft content created.", lines);
         renderState(data.state || {});

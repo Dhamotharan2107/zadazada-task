@@ -6,10 +6,29 @@
       <div>
         <p class="eyebrow">{{ icons.icon('package') }} Product content</p>
         <h2>Check product details and search content</h2>
-        <p>Choose a flavor and we’ll bring up its product details, search information and review checklist.</p>
+        <p>Choose a flavor and we'll bring up its product details, search information and review checklist.</p>
       </div>
       <span class="time-note">{{ icons.icon('clock') }} Takes less than a minute</span>
     </div>
+
+    <ul class="steps-strip" aria-label="Product content steps">
+      <li id="step-product-1" class="step-active">
+        <span aria-hidden="true">1</span>
+        <div><b>Choose &amp; check</b><small>Pick a flavor, verify details, run the check</small></div>
+      </li>
+      <li id="step-product-2">
+        <span aria-hidden="true">2</span>
+        <div><b>Review the report</b><small>See what passed and what needs attention</small></div>
+      </li>
+      <li id="step-product-3">
+        <span aria-hidden="true">3</span>
+        <div><b>Record approvals</b><small>Gate G1–G6 sign-off before anything is published</small></div>
+      </li>
+      <li id="step-product-4">
+        <span aria-hidden="true">4</span>
+        <div><b>Download deliverables</b><small>Get the product content and schema files</small></div>
+      </li>
+    </ul>
 
     <form method="post" action="/run" id="contentForm">
       <input type="hidden" name="workflow" value="products">
@@ -21,7 +40,7 @@
               <div class="task-title"><span class="task-icon product">{{ icons.icon('package') }}</span><div><span class="task-overline">PRODUCT CONTENT</span><h3>Product details and search content</h3></div></div>
               <span class="filled-pill">{{ icons.icon('check-circle') }} Example filled in</span>
             </div>
-            <p class="task-intro">Flavors belong to the same main product, so you won’t create duplicates. Pick the one you want to review.</p>
+            <p class="task-intro">Flavors belong to the same main product, so you won't create duplicates. Pick the one you want to review.</p>
 
             <div class="form-block">
               <h4><span>1</span> Choose a product and flavor</h4>
@@ -43,7 +62,7 @@
               </div>
               <label class="confirmation-row source-confirmation" for="source_verified">
                 <input id="source_verified" name="source_verified" type="checkbox" checked>
-                <span><b>I’ve checked the product details against the manufacturer’s website</b><small>Not sure? Leave this unchecked and we’ll clearly flag it for review.</small></span>
+                <span><b>I've checked the product details against the manufacturer's website</b><small>Not sure? Leave this unchecked and we'll clearly flag it for review.</small></span>
               </label>
             </div>
           </fieldset>
@@ -54,7 +73,7 @@
             <span class="summary-icon">{{ icons.icon('shield') }}</span>
             <p class="summary-overline">YOUR REVIEW</p>
             <h3 id="reviewSummaryTitle">Product content</h3>
-            <p>We’ll check the product details and search content, then show you what needs a person.</p>
+            <p>We'll check the product details and search content, then show you what needs a person.</p>
             <div class="summary-divider"></div>
             <h4>Your report will show</h4>
             <ul class="report-promises">
@@ -74,13 +93,19 @@
             </button>
             <span class="submit-note">{{ icons.icon('clock') }} Uses your configured Groq key. Draft only — never published automatically.</span>
           </div>
-          <div class="safe-note">{{ icons.icon('lock') }} <p><b>You’re in safe draft mode.</b><br>Nothing will be emailed, uploaded, or published.</p></div>
+          <div class="safe-note">{{ icons.icon('lock') }} <p><b>You're in safe draft mode.</b><br>Nothing will be emailed, uploaded, or published.</p></div>
         </aside>
       </div>
     </form>
 
     <div id="productAiResult" class="ai-result" hidden aria-live="polite"></div>
 
-    <p class="page-switch">Looking for an email campaign instead? <a href="/email-campaign">Open the email campaign page {{ icons.icon('arrow') }}</a></p>
+    <div class="next-step-block">
+      <p class="next-step-label">Next steps</p>
+      <a class="button button-primary" href="/run">Step 2 — Review the QA report {{ icons.icon('arrow') }}</a>
+      <a class="button button-quiet" href="/approvals">Step 3 — Record human approvals G1–G6 {{ icons.icon('arrow') }}</a>
+      <a class="button button-quiet" href="/files">Step 4 — Download the deliverables {{ icons.icon('arrow') }}</a>
+      <p class="page-switch">Looking for an email campaign instead? <a href="/email-campaign">Open the email campaign page {{ icons.icon('arrow') }}</a></p>
+    </div>
   </section>
 {% endblock %}

@@ -243,8 +243,8 @@ def pipeline_state(draft_id: str | None = None) -> dict:
     }
 
 
-def build_klaviyo_html(draft: dict, physical_address: str) -> str:
-    """Compose a responsive, Klaviyo-ready HTML email from the approved draft."""
+def build_klaviyo_html(draft: dict, physical_address: str, logo_url: str = "", hero_url: str = "") -> str:
+    """Compose a responsive, image-rich, Klaviyo-ready HTML email from the approved draft."""
     address = str(physical_address or "").strip()
     escape = html_lib.escape
 
@@ -258,6 +258,52 @@ def build_klaviyo_html(draft: dict, physical_address: str) -> str:
     headline = esc(draft.get("headline"))
     cta = draft.get("cta") or {}
     sections = draft.get("body_sections") or []
+    logo_url = str(logo_url or "").strip()
+    hero_url = str(hero_url or "").strip()
+
+    original_price = draft.get("original_price")
+    sale_price = draft.get("sale_price")
+    try:
+        original_value = float(original_price)
+    except (TypeError, ValueError):
+        original_value = None
+    try:
+        sale_value = float(sale_price)
+    except (TypeError, ValueError):
+        sale_value = None
+    savings = None
+    if original_value is not None and sale_value is not None and original_value > sale_value:
+        savings = original_value - sale_value
+
+    price_block = ""
+    if sale_value is not None:
+        price_block = (
+            "<p style=\"font-family:Arial,Helvetica,sans-serif;font-size:16px;color:#444;margin:0 0 18px;\">"
+        )
+        if original_value is not None and original_value > sale_value:
+            price_block += (
+                "<span style=\"text-decoration:line-through;color:#888;\">$" + f"{original_value:.2f}" + "</span> "
+                "<span style=\"display:inline-block;background:#0f6c46;color:#ffffff;font-weight:bold;"
+                "font-size:20px;padding:6px 14px;border-radius:8px;margin:0 6px;\">$" + f"{sale_value:.2f}" + "</span>"
+            )
+            if savings is not None:
+                price_block += "<span style=\"color:#0f6c46;font-weight:bold;\">You save $" + f"{savings:.2f}" + "</span>"
+        else:
+            price_block += "<span style=\"font-weight:bold;font-size:20px;\">$" + f"{sale_value:.2f}" + "</span>"
+        price_block += "</p>"
+
+    logo_html = (
+        "<img src=\"" + escape(logo_url, quote=True) + "\" alt=\"Vape Bar USA\" width=\"150\" "
+        "style=\"display:block;margin:0 auto 4px;border:0;height:auto;\">"
+        if logo_url else
+        "<span style=\"font-size:20px;letter-spacing:2px;\">VAPE BAR USA</span>"
+    )
+    hero_html = (
+        "<tr><td style=\"padding:0;\"><a href=\"" + escape(str(cta.get("primary_url") or draft.get("product_url") or ""), quote=True) + "\">"
+        "<img src=\"" + escape(hero_url, quote=True) + "\" alt=\"" + esc(draft.get("product")) + "\" width=\"600\" "
+        "style=\"display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:10px 10px 0 0;\"></a></td></tr>"
+        if hero_url else ""
+    )
 
     body_html = []
     for section in sections:
@@ -275,7 +321,7 @@ def build_klaviyo_html(draft: dict, physical_address: str) -> str:
         buttons += (
             "<p style=\"margin:0 0 10px;\"><a href=\"" + escape(primary_url, quote=True) + "\" "
             "style=\"display:inline-block;background:#0f6c46;color:#ffffff;font-family:Arial,Helvetica,sans-serif;"
-            "font-size:16px;font-weight:bold;padding:14px 22px;border-radius:8px;text-decoration:none;\">"
+            "font-size:18px;font-weight:bold;padding:16px 34px;border-radius:10px;text-decoration:none;\">"
             + esc(cta.get("primary_label") or "Shop now") + "</a></p>"
         )
     if secondary_url:
@@ -295,20 +341,23 @@ def build_klaviyo_html(draft: dict, physical_address: str) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{subject_a}</title>
 </head>
-<body style="margin:0;padding:0;background:#f4f6f5;">
+<body style="margin:0;padding:0;background:#eef2f0;">
 <div style="display:none;max-height:0;overflow:hidden;">{preview}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f5;">
-<tr><td align="center" style="padding:16px;">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:10px;">
-<tr><td style="padding:20px 24px;background:#111;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:bold;">
-VAPE BAR USA <span style="float:right;font-size:13px;font-weight:normal;">21+ only</span>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2f0;">
+<tr><td align="center" style="padding:20px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(15,34,30,.12);">
+{hero_html}
+<tr><td align="center" style="padding:22px 24px 8px;background:#111;color:#ffffff;font-family:Arial,Helvetica,sans-serif;">
+{logo_html}
+<span style="display:block;font-size:12px;letter-spacing:1px;color:#cfe6da;margin-top:6px;\">21+ ONLY &middot; VAPEBARUSA.COM</span>
 </td></tr>
-<tr><td style="padding:24px;">
-<h1 style="font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.3;margin:0 0 16px;color:#111;">{headline}</h1>
+<tr><td style="padding:28px 28px 8px;font-family:Arial,Helvetica,sans-serif;">
+<h1 style="font-family:Arial,Helvetica,sans-serif;font-size:26px;line-height:1.25;margin:0 0 12px;color:#0f2d20;\">{headline}</h1>
+{price_block}
 {''.join(body_html)}
 {buttons}
-<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;margin:24px 0 0;padding:12px;background:#f4f6f5;border-left:4px solid #0f6c46;color:#111;">{escape(warning)}</p>
-<p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#555;margin:16px 0 0;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;margin:26px 0 0;padding:14px;background:#f4f6f5;border-left:5px solid #0f6c46;border-radius:6px;color:#111;font-weight:bold;\">{escape(warning)}</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#555;margin:18px 0 0;">
 Vape Bar USA &middot; {escape(address)}<br>
 21+ only. Shipping restrictions apply. Price shown at checkout; offer valid while supplies last.<br>
 You are receiving this email because you opted in at vapebarusa.com.<br>

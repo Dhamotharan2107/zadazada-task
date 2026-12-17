@@ -70,6 +70,25 @@ EMAIL_ASSETS = {
  "strawberry-shortcake-fruitia-x-fifty-bar-20k.jpg": BASE/"test1_email_marketing/assets/strawberry-shortcake-fruitia-x-fifty-bar-20k.jpg",
 }
 
+LOGO_ASSET = BASE/"test1_email_marketing/assets/vapebarusa_logo.webp"
+HERO_ASSET = BASE/"test1_email_marketing/assets/strawberry-shortcake-fruitia-x-fifty-bar-20k.jpg"
+
+
+def _convert_webp_to_png_bytes(path) -> bytes | None:
+    """Convert the webp logo to png because Klaviyo uploads accept jpeg/png/gif only."""
+    try:
+        import io
+        from PIL import Image
+    except ImportError:
+        return None
+    try:
+        with Image.open(path) as image:
+            buffer = io.BytesIO()
+            image.convert("RGBA").save(buffer, "PNG")
+            return buffer.getvalue()
+    except Exception:
+        return None
+
 def _rewrite_mockup_assets(html_text: str) -> str:
     """Point relative assets/*.ext references in the mockup at the dashboard asset route."""
     return _re.sub(
@@ -162,9 +181,25 @@ async def settings_test(request: Request):
         ok, msg = test_groq_connection(settings)
     return templates.TemplateResponse(request=request, name="settings.html", context=_settings_context(msg, "ok" if ok else "bad"))
 
+class _EmptyForm:
+    """Form shim for GET /run: no fields, so build_report uses its defaults."""
+
+    def get(self, key, default=None):
+        return default
+
+    def getlist(self, key):
+        return []
+
+
+@app.get("/run", response_class=HTMLResponse)
 @app.post("/run", response_class=HTMLResponse)
 async def run_report(request: Request):
-    form = await request.form()
+    """Render the QA report page.
+
+    GET renders the report for the locked default campaign inputs so the page
+    works as the pipeline's next step; POST re-runs it with the submitted form.
+    """
+    form = await request.form() if request.method == "POST" else _EmptyForm()
     context = build_report(form)
     context["page"] = "report"
     return templates.TemplateResponse(request=request, name="report.html", context=context)
@@ -389,7 +424,31 @@ def pipeline_klaviyo_push(data: dict | None = None):
             "state": pipeline.pipeline_state(draft_id=draft_id or None),
             "auto_send": False,
         })
-    html_text = pipeline.build_klaviyo_html(draft, address)
+    images: dict = {}
+    upload_warnings: list[str] = []
+    if HERO_ASSET.is_file():
+        try:
+            uploaded = klaviyo_client.upload_image_file(api_key, HERO_ASSET, "Strawberry Shortcake hero")
+            images["hero_url"] = uploaded["url"]
+        except KlaviyoError as err:
+            upload_warnings.append("Hero image upload failed: " + err.message)
+    else:
+        upload_warnings.append("Hero image asset missing, so the email template has no product image.")
+    logo_bytes = _convert_webp_to_png_bytes(LOGO_ASSET)
+    if logo_bytes:
+        try:
+            uploaded = klaviyo_client.upload_image_bytes(
+                api_key, "vapebarusa_logo.png", logo_bytes, "image/png", "Vape Bar USA logo")
+            images["logo_url"] = uploaded["url"]
+        except KlaviyoError as err:
+            upload_warnings.append("Logo upload failed: " + err.message)
+    else:
+        upload_warnings.append("Logo could not be converted to PNG for Klaviyo upload; the template uses a text logo.")
+    html_text = pipeline.build_klaviyo_html(
+        draft, address,
+        logo_url=str(images.get("logo_url") or ""),
+        hero_url=str(images.get("hero_url") or ""),
+    )
     try:
         result = klaviyo_client.push_campaign_draft(api_key, draft, html_text, segment_id=segment_id)
     except KlaviyoError as err:
@@ -398,6 +457,9 @@ def pipeline_klaviyo_push(data: dict | None = None):
             "state": pipeline.pipeline_state(draft_id=draft_id or None),
             "auto_send": False,
         })
+    result.setdefault("warnings", [])
+    result["warnings"] = upload_warnings + list(result["warnings"])
+    result["images"] = images
     entry = pipeline.record_push({
         "pushed_at": result.get("pushed_at"),
         "draft_id": draft_id,
@@ -405,6 +467,7 @@ def pipeline_klaviyo_push(data: dict | None = None):
         "template": result.get("template"),
         "campaign": result.get("campaign"),
         "segment_id": segment_id,
+        "images": images,
         "physical_address_used": True,
         "gates_approved": summary.get("approved") or [],
         "auto_send": False,

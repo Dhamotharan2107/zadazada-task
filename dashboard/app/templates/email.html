@@ -6,10 +6,33 @@
       <div>
         <p class="eyebrow">{{ icons.icon('mail') }} Email campaign</p>
         <h2>Check an email campaign</h2>
-        <p>Start with the filled-in example. Change any detail and we’ll re-check it.</p>
+        <p>Start with the filled-in example. Change any detail and we'll re-check it.</p>
       </div>
       <span class="time-note">{{ icons.icon('clock') }} Takes less than a minute</span>
     </div>
+
+    <ul class="steps-strip" aria-label="Email campaign steps">
+      <li id="step-email-1" class="step-active">
+        <span aria-hidden="true">1</span>
+        <div><b>Write &amp; check</b><small>Fill in campaign details and run the check</small></div>
+      </li>
+      <li id="step-email-2">
+        <span aria-hidden="true">2</span>
+        <div><b>Review the report</b><small>See what passed and what needs attention</small></div>
+      </li>
+      <li id="step-email-3">
+        <span aria-hidden="true">3</span>
+        <div><b>Record approvals</b><small>Gate G1–G6 sign-off before sending</small></div>
+      </li>
+      <li id="step-email-4">
+        <span aria-hidden="true">4</span>
+        <div><b>Send to Klaviyo</b><small>Create the draft campaign in Klaviyo</small></div>
+      </li>
+      <li id="step-email-5">
+        <span aria-hidden="true">5</span>
+        <div><b>Download deliverables</b><small>Get the email files and campaign assets</small></div>
+      </li>
+    </ul>
 
     <form method="post" action="/run" id="contentForm">
       <input type="hidden" name="workflow" value="email">
@@ -48,26 +71,26 @@
             </div>
 
             <div class="form-block">
-              <h4><span>2</span> Add the sender’s mailing address</h4>
+              <h4><span>2</span> Add the sender's mailing address</h4>
               <div class="field">
                 <label for="physical_address">Physical mailing address <span class="optional">Required by CAN-SPAM before sending</span></label>
                 <input id="physical_address" name="physical_address" type="text" maxlength="180" autocomplete="street-address" placeholder="Real business street address, city, state, ZIP" aria-describedby="physicalAddressHint">
-                <span class="hint" id="physicalAddressHint">Use a real business street address — not a placeholder. We’ll include it in the footer preview and re-run the physical-address check. Leave it blank and the report will flag the missing address.</span>
+                <span class="hint" id="physicalAddressHint">Use a real business street address — not a placeholder. We'll include it in the footer preview and re-run the physical-address check. Leave it blank and the report will flag the missing address.</span>
               </div>
             </div>
 
             <div class="form-block audience-block">
               <h4><span>3</span> Choose who should receive it</h4>
-              <p class="field-intro">Select the customer groups to include. We’ll check that your choices make sense for this offer.</p>
+              <p class="field-intro">Select the customer groups to include. We'll check that your choices make sense for this offer.</p>
               <div class="audience-options">
                 <label class="audience-option"><input type="checkbox" name="segments" value="Engaged 120D" checked><span><b>Recently engaged customers</b><small>Opened or clicked an email in the last 120 days</small></span></label>
                 <label class="audience-option"><input type="checkbox" name="segments" value="Active on site" checked><span><b>Recent website visitors</b><small>People who have recently browsed your website</small></span></label>
                 <label class="audience-option"><input type="checkbox" name="segments" value="Potential Purchasers"><span><b>Potential customers</b><small>People who may be interested in buying</small></span></label>
-                <label class="audience-option"><input type="checkbox" name="segments" value="Recent Purchasers - 7 Days"><span><b>Bought in the last 7 days</b><small>We’ll flag this group for an extra price-drop review</small></span></label>
+                <label class="audience-option"><input type="checkbox" name="segments" value="Recent Purchasers - 7 Days"><span><b>Bought in the last 7 days</b><small>We'll flag this group for an extra price-drop review</small></span></label>
               </div>
               <label class="confirmation-row" for="exclude_unengaged">
                 <input id="exclude_unengaged" name="exclude_unengaged" type="checkbox" checked>
-                <span><b>Leave out people who haven’t engaged recently</b><small>Recommended to protect your sender reputation.</small></span>
+                <span><b>Leave out people who haven't engaged recently</b><small>Recommended to protect your sender reputation.</small></span>
               </label>
             </div>
           </fieldset>
@@ -78,7 +101,7 @@
             <span class="summary-icon">{{ icons.icon('shield') }}</span>
             <p class="summary-overline">YOUR REVIEW</p>
             <h3 id="reviewSummaryTitle">Email campaign</h3>
-            <p>We’ll check the offer, audience and wording, then show you what needs a person.</p>
+            <p>We'll check the offer, audience and wording, then show you what needs a person.</p>
             <div class="summary-divider"></div>
             <h4>Your report will show</h4>
             <ul class="report-promises">
@@ -98,13 +121,20 @@
             </button>
             <span class="submit-note">{{ icons.icon('clock') }} Uses your configured Groq key. Draft only — never sent automatically.</span>
           </div>
-          <div class="safe-note">{{ icons.icon('lock') }} <p><b>You’re in safe draft mode.</b><br>Nothing will be emailed, uploaded, or published.</p></div>
+          <div class="safe-note">{{ icons.icon('lock') }} <p><b>You're in safe draft mode.</b><br>Nothing will be emailed, uploaded, or published.</p></div>
         </aside>
       </div>
     </form>
 
     <div id="emailAiResult" class="ai-result" hidden aria-live="polite"></div>
 
-    <p class="page-switch">Looking for a product instead? <a href="/product-content">Open the product content page {{ icons.icon('arrow') }}</a></p>
+    <div class="next-step-block">
+      <p class="next-step-label">Next steps</p>
+      <a class="button button-primary" href="/run">Step 2 — Review the QA report {{ icons.icon('arrow') }}</a>
+      <a class="button button-quiet" href="/approvals">Step 3 — Record human approvals G1–G6 {{ icons.icon('arrow') }}</a>
+      <a class="button button-quiet" href="/pipeline">Step 4 — Send to Klaviyo {{ icons.icon('arrow') }}</a>
+      <a class="button button-quiet" href="/files">Step 5 — Download the deliverables {{ icons.icon('arrow') }}</a>
+      <p class="page-switch">Looking for a product instead? <a href="/product-content">Open the product content page {{ icons.icon('arrow') }}</a></p>
+    </div>
   </section>
 {% endblock %}

@@ -41,6 +41,7 @@ What the UI does:
 - The report shows totals, a QA summary table, the draft on the left and the QA checks on the right.
 - Every item has a verdict: **Pass**, **Needs review** or **Fail**.
 - Download links give the email mockup, plain text, CSVs, SEO sheet, schemas and flow diagrams.
+- **Pipeline page** (`/pipeline`): one connected flow — "Generate draft + run checks" runs every automatic step in one click, the approval stage shows live G1–G6 chips and links to the approval page, and the Klaviyo step stays visibly locked (with the exact blockers listed) until every gate is approved, a real CAN-SPAM mailing address is entered and a Klaviyo key is configured. After that it creates the Klaviyo template (and a draft campaign when a Klaviyo segment id is pasted) — it still never sends or schedules.
 - The old JSON endpoints still work under `/email/*`, `/products/*` and `/qa/*` (see `/docs`).
 
 The dashboard only creates drafts. There is no send or publish endpoint.
@@ -126,6 +127,9 @@ Both tasks follow the same rules:
 | Change the product responses | `dashboard/app/products_data.py` |
 | Add or edit a validation rule | `dashboard/app/validators.py` |
 | Change downloadable files | `DOWNLOADS` in `dashboard/app/main.py` |
+| Change the pipeline stages or Klaviyo push rules | `dashboard/app/pipeline.py` |
+| Change what gets created in Klaviyo | `dashboard/app/klaviyo_client.py` |
+| Change the pipeline page layout | `dashboard/app/templates/pipeline.html` + `dashboard/app/static/js/pipeline.js` |
 | Change the SEO sheet or CSV | Files under `test2_product_seo/data/` |
 
 ## Known limits
@@ -156,6 +160,10 @@ Other notes:
 Keep the `assets/` folders inside each task folder - the email mockup and product images need them.
 
 ## Recent additions (this session)
+- **Connected pipeline page + Klaviyo draft push (`/pipeline`)** — "Generate draft + run checks" runs the AI draft and every automated check in one click; the Klaviyo stage is locked until all six human gates are APPROVED for the draft, a real CAN-SPAM address is entered and a Klaviyo key exists; it then creates only template/draft-campaign content in Klaviyo (no send/schedule/activate call exists). Routes: `GET /pipeline`, `GET /api/pipeline`, `POST /pipeline/email/run`, `POST /pipeline/klaviyo/push`; new modules `dashboard/app/pipeline.py` and `dashboard/app/klaviyo_client.py`; page `templates/pipeline.html` + `static/js/pipeline.js`.
+- **H1 added to every completed product description** (`test2_product_seo/content/` and `submission/Test_2_Product_SEO/content/`), so the "H1" deliverable claim now matches the files.
+- **Email asset content-type fix** — `/email-assets/vapebarusa_logo.webp` now serves `image/webp`, so the mockup's images render through the dashboard; two previously failing tests now pass.
+- **Windows-safe settings permission test** — the POSIX `0o600` assertion is skipped on Windows (ACLs, not POSIX modes); the Groq connection helper import no longer gets collected as a pytest item. Suite result: **122 passed**.
 - `requirements_comparison_matrix.md` — explicit note that brief PDF/workflow doc is absent from workspace.
 - `test1_email_marketing/tools_assumptions.md` and `test2_product_seo/tools_assumptions.md` — per-test tools/assumptions notes.
 - `test2_product_seo/helpful_content_rubric.md` — 10-point self-assessment rubric.

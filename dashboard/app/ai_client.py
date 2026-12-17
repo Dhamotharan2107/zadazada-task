@@ -141,14 +141,16 @@ def chat_json(
     settings: dict | None = None,
     validator: Callable[[dict], None] | None = None,
     max_retries: int = 2,
-    timeout: float = 45.0,
+    correction_rounds: int = 1,
+    timeout: float = 60.0,
     temperature: float = 0.4,
     max_tokens: int = 4000,
 ) -> tuple[dict, dict]:
     """Call Groq chat completions and return (parsed_json, metadata).
 
-    ``validator`` may raise ValueError to trigger one controlled correction
-    round-trip. Raises AIError on any failure. The API key is never returned.
+    ``validator`` may raise ValueError to trigger controlled correction
+    round-trips (up to ``correction_rounds``). Raises AIError on any failure.
+    The API key is never returned.
     """
     cfg = settings if settings is not None else load_settings()
     api_key = (cfg.get("groq_api_key") or "").strip()
@@ -165,7 +167,7 @@ def chat_json(
         {"role": "user", "content": user_prompt},
     ]
     use_json_mode = True
-    correction_used = False
+    corrections_used = 0
     last_error: AIError | None = None
     total_attempts = 0
     started = time.monotonic()
@@ -255,7 +257,7 @@ def chat_json(
                 "model": model,
                 "usage": body.get("usage") if isinstance(body, dict) else None,
                 "attempts": total_attempts,
-                "correction_rounds": 1 if correction_used else 0,
+                "correction_rounds": corrections_used,
                 "duration_ms": int((time.monotonic() - started) * 1000),
                 # Raw model text (scrubbed) so callers can save/audit the actual
                 # model output, model name, timing and token usage.
@@ -264,9 +266,22 @@ def chat_json(
             return parsed, metadata
         except ValueError as exc:
             problem = _scrub(str(exc), api_key)
-            if not correction_used:
-                correction_used = True
+            if corrections_used < max(0, correction_rounds):
+                corrections_used += 1
                 bad_content = raw_text if "raw_text" in locals() else ""
+                finish_reason = ""
+                try:
+                    choice = (body.get("choices") or [{}])[0] if isinstance(body, dict) else {}
+                    finish_reason = str(choice.get("finish_reason") or "")
+                except Exception:
+                    finish_reason = ""
+                truncation_note = ""
+                if finish_reason == "length":
+                    truncation_note = (
+                        " Your previous output was cut off by the token limit: make the JSON "
+                        "measurably shorter (trim description_html wording, keep all sections) "
+                        "so every required key fits, and end with a closing brace."
+                    )
                 messages = messages[:2] + [
                     {"role": "assistant", "content": bad_content[:6000]},
                     {
@@ -275,7 +290,9 @@ def chat_json(
                             "Your previous response failed validation: "
                             f"{problem}\n\nReturn ONLY a corrected JSON object that fixes this "
                             "problem and still follows every instruction in the original brief. "
-                            "Do not include prose or code fences."
+                            "Include every required key, including faqs (3-5 items) and "
+                            "image_alt_text." + truncation_note +
+                            " Do not include prose or code fences."
                         ),
                     },
                 ]
@@ -283,7 +300,7 @@ def chat_json(
                 continue
             raise AIError(
                 "invalid_ai_output",
-                "The AI response could not be used after one correction attempt.",
+                f"The AI response could not be used after {corrections_used} correction attempt(s).",
                 details={"reason": problem},
             ) from exc
         except AIError:

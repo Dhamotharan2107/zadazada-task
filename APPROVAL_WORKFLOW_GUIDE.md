@@ -120,3 +120,12 @@ flowchart TD
 ---
 
 *Feel free to copy this markdown into your project wiki, or let me know if you’d like a PDF or an embedded diagram in the dashboard UI.*
+
+## Dashboard pipeline gating (new)
+
+The dashboard's Pipeline page (/pipeline) connects the steps end-to-end:
+
+1. POST /pipeline/email/run runs the AI draft plus every automated check in one click.
+2. The approval stage shows live G1-G6 chips and stops the flow until a person records each decision.
+3. POST /pipeline/klaviyo/push refuses to run unless ALL gates G1-G6 are APPROVED for the draft, a real CAN-SPAM physical mailing address is supplied (placeholders are rejected), and a Klaviyo API key is configured. It then creates only template/draft-campaign content in Klaviyo and logs the attempt to dashboard/generated/klaviyo_push_log.json.
+4. There is no send, schedule or activate endpoint anywhere in the dashboard. A named person still schedules the campaign manually inside Klaviyo.

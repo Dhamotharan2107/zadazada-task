@@ -4,6 +4,29 @@
 {% import "_icons.html" as icons %}
 <section class="report-page" id="report">
   <div class="shell report-shell">
+
+    <div class="flow-steps-wrap">
+      <div class="flow-steps-row">
+        <span class="flow-steps-label">{{ icons.icon('mail') }} Email</span>
+        <ul class="steps-strip steps-strip-inline" aria-label="Email campaign steps">
+          <li id="step-report-email-1"><span aria-hidden="true">1</span><div><b>Write &amp; check</b></div></li>
+          <li id="step-report-email-2" class="step-active"><span aria-hidden="true">2</span><div><b>Review report</b><small>You are here</small></div></li>
+          <li id="step-report-email-3"><span aria-hidden="true">3</span><div><b>Record approvals</b></div></li>
+          <li id="step-report-email-4"><span aria-hidden="true">4</span><div><b>Send to Klaviyo</b></div></li>
+          <li id="step-report-email-5"><span aria-hidden="true">5</span><div><b>Download</b></div></li>
+        </ul>
+      </div>
+      <div class="flow-steps-row">
+        <span class="flow-steps-label">{{ icons.icon('package') }} Product</span>
+        <ul class="steps-strip steps-strip-inline" aria-label="Product content steps">
+          <li id="step-report-product-1"><span aria-hidden="true">1</span><div><b>Choose &amp; check</b></div></li>
+          <li id="step-report-product-2" class="step-active"><span aria-hidden="true">2</span><div><b>Review report</b><small>You are here</small></div></li>
+          <li id="step-report-product-3"><span aria-hidden="true">3</span><div><b>Record approvals</b></div></li>
+          <li id="step-report-product-4"><span aria-hidden="true">4</span><div><b>Download</b></div></li>
+        </ul>
+      </div>
+    </div>
+
     <header class="report-hero">
       <div class="report-hero-top">
         <div>
@@ -221,8 +244,8 @@
                 <div class="body">
                   <h4>{{ card.email.headline }}</h4>
                   {% for section in card.email.body_sections %}
-                  <h4>{{ section.heading }}</h4>
-                  <p>{{ section.copy }}</p>
+                  <h4>{{ section["heading"] }}</h4>
+                  <p>{{ section["copy"] }}</p>
                   {% endfor %}
                   <div class="cta-row">
                     <a class="cta" href="{{ card.email.cta.primary_url }}" target="_blank" rel="noopener">{{ card.email.cta.primary_label }}</a>
@@ -288,12 +311,17 @@
     </article>
     {% endfor %}
 
-    <div class="report-cta" id="next-steps">
-      <div>
-        <b>Want to test another flavor or campaign?</b>
-        <p>Go back, change one field and run a fresh QA report.</p>
-      </div>
-      <a class="button button-primary" href="/">Run another check {{ icons.icon('arrow') }}</a>
+    <div class="next-step-block" id="next-steps">
+      <p class="next-step-label">Email campaign — next steps</p>
+      <a class="button button-primary" href="/approvals">Step 3 — Record human approvals G1–G6 {{ icons.icon('arrow') }}</a>
+      <a class="button button-quiet" href="/pipeline">Step 4 — Send to Klaviyo {{ icons.icon('arrow') }}</a>
+      <a class="button button-quiet" href="/files">Step 5 — Download the deliverables {{ icons.icon('arrow') }}</a>
+    </div>
+
+    <div class="next-step-block" style="margin-top:10px">
+      <p class="next-step-label">Product content — next steps</p>
+      <a class="button button-primary" href="/approvals">Step 3 — Record human approvals G1–G6 {{ icons.icon('arrow') }}</a>
+      <a class="button button-quiet" href="/files">Step 4 — Download the deliverables {{ icons.icon('arrow') }}</a>
     </div>
 
     <footer class="report-footnote">The source of truth is the locked product facts / manufacturer data. Anything not supported by that data is treated as an unsupported claim. Automated checks, heuristic checks and estimates are labelled separately; none replace human, legal, or external-service review.</footer>

@@ -828,6 +828,19 @@ class ReportBuilderIntegrationTests(unittest.TestCase):
         self.assertIn("Pending", r.text)
         self.assertNotIn("All gates approved (local log)", r.text)
 
+    def test_run_route_renders_body_section_text_not_dict_methods(self):
+        """Body sections must render their copy, never dict method reprs."""
+        campaign_path = Path(__file__).resolve().parents[2] / "test1_email_marketing/data/campaign_output.json"
+        campaign = json.loads(campaign_path.read_text(encoding="utf-8"))
+        sections = [s for s in campaign.get("body_sections", []) if isinstance(s, dict)]
+        r = client.get("/run")
+        self.assertEqual(r.status_code, 200)
+        self.assertNotIn("built-in method", r.text)
+        self.assertNotIn("dict object at 0x", r.text)
+        for section in sections:
+            self.assertIn(str(section.get("heading", "")), r.text)
+            self.assertIn(str(section.get("copy", ""))[:40], r.text)
+
 
 class ProviderSettingsTests(unittest.TestCase):
     def setUp(self):
@@ -994,6 +1007,21 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("Create the Klaviyo draft", r.text)
         self.assertIn("Nothing is sent automatically", r.text)
 
+    def test_guided_next_step_buttons_present_on_pages(self):
+        expected = {
+            "/": "/pipeline",
+            "/email-campaign": "/run",
+            "/product-content": "/files",
+            "/approvals": "/pipeline",
+            "/pipeline": "/files",
+            "/files": "/pipeline",
+            "/safety-checks": "/pipeline",
+        }
+        for path, target in expected.items():
+            r = client.get(path)
+            self.assertEqual(r.status_code, 200, path)
+            self.assertIn(f'href="{target}"', r.text, path)
+
     def test_pipeline_api_lists_stages_and_klaviyo_blockers_without_draft(self):
         state = client.get("/api/pipeline").json()
         stage_ids = [s["id"] for s in state["stages"]]
@@ -1063,6 +1091,12 @@ class PipelineTests(unittest.TestCase):
         draft_id = self._write_draft()
         self._approve_all_gates(draft_id)
         settings_store.save_settings(klaviyo_api_key="pk_test_pipe_key_123")
+        hero_upload = MagicMock(status_code=201)
+        hero_upload.json.return_value = {"data": {"id": "img_hero",
+                                                  "attributes": {"image_url": "https://klaviyo-cdn/hero.jpg"}}}
+        logo_upload = MagicMock(status_code=201)
+        logo_upload.json.return_value = {"data": {"id": "img_logo",
+                                                  "attributes": {"image_url": "https://klaviyo-cdn/logo.png"}}}
         template_response = MagicMock(status_code=201)
         template_response.json.return_value = {"data": {"id": "tpl_pipe"}}
         campaign_response = MagicMock(status_code=201)
@@ -1074,7 +1108,9 @@ class PipelineTests(unittest.TestCase):
         }
         assign_response = MagicMock(status_code=201)
         assign_response.json.return_value = {"data": {"id": "msg_pipe"}}
-        with patch("httpx.post", side_effect=[template_response, campaign_response, assign_response]) as mock_post:
+        with patch("app.main._convert_webp_to_png_bytes", return_value=b"PNGBYTES"), \
+             patch("httpx.post", side_effect=[hero_upload, logo_upload, template_response,
+                                              campaign_response, assign_response]) as mock_post:
             r = client.post("/pipeline/klaviyo/push", json={
                 "draft_id": draft_id,
                 "physical_address": "123 Main St, Austin, TX 78701",
@@ -1091,6 +1127,8 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(campaign["message_id"], "msg_pipe")
         self.assertTrue(campaign["template_assigned"])
         called_urls = [call.args[0] if call.args else call.kwargs.get("url") for call in mock_post.call_args_list]
+        self.assertTrue(any("/image-upload/" in str(url) for url in called_urls), called_urls)
+        self.assertEqual(sum("/image-upload/" in str(url) for url in called_urls), 2)
         self.assertTrue(any("/templates/" in str(url) for url in called_urls), called_urls)
         self.assertTrue(any("/campaigns/" in str(url) for url in called_urls), called_urls)
         self.assertTrue(any("/campaign-message-assign-template" in str(url) for url in called_urls), called_urls)
@@ -1101,7 +1139,14 @@ class PipelineTests(unittest.TestCase):
         state = body["state"]
         self.assertEqual(state["push_log"][0]["draft_id"], draft_id)
         self.assertEqual(state["push_log"][0]["segment_id"], "SEG123")
-        template_payload = json.loads(mock_post.call_args_list[0].kwargs["content"])
+        self.assertEqual(state["push_log"][0]["images"]["hero_url"], "https://klaviyo-cdn/hero.jpg")
+        self.assertEqual(state["push_log"][0]["images"]["logo_url"], "https://klaviyo-cdn/logo.png")
+        hero_call = mock_post.call_args_list[0]
+        self.assertIn("strawberry-shortcake-fruitia-x-fifty-bar-20k.jpg",
+                      str(hero_call.kwargs.get("files")))
+        logo_call = mock_post.call_args_list[1]
+        self.assertIn("vapebarusa_logo.png", str(logo_call.kwargs.get("files")))
+        template_payload = json.loads(mock_post.call_args_list[2].kwargs["content"])
         template_attributes = template_payload["data"]["attributes"]
         self.assertEqual(template_payload["data"]["type"], "template")
         self.assertEqual(template_attributes["editor_type"], "CODE")
@@ -1110,7 +1155,10 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("123 Main St, Austin, TX 78701", pushed_html)
         self.assertIn(REQUIRED_WARNING, pushed_html)
         self.assertIn("<h1", pushed_html)
-        campaign_payload = json.loads(mock_post.call_args_list[1].kwargs["content"])
+        self.assertIn('src="https://klaviyo-cdn/hero.jpg"', pushed_html)
+        self.assertIn('src="https://klaviyo-cdn/logo.png"', pushed_html)
+        self.assertIn("text-decoration:line-through", pushed_html)
+        campaign_payload = json.loads(mock_post.call_args_list[3].kwargs["content"])
         campaign_attributes = campaign_payload["data"]["attributes"]
         self.assertEqual(campaign_payload["data"]["type"], "campaign")
         self.assertEqual(campaign_attributes["audiences"], {"included": ["SEG123"]})
@@ -1121,7 +1169,7 @@ class PipelineTests(unittest.TestCase):
                          "Strawberry Shortcake Vape – Now $5 Off!")
         self.assertEqual(messages[0]["attributes"]["content"]["preview_text"],
                          "Strawberry Shortcake 20K is now $16.99 — save $5 today.")
-        assign_payload = json.loads(mock_post.call_args_list[2].kwargs["content"])
+        assign_payload = json.loads(mock_post.call_args_list[4].kwargs["content"])
         self.assertEqual(assign_payload["data"]["type"], "campaign-message")
         self.assertEqual(assign_payload["data"]["id"], "msg_pipe")
         self.assertEqual(assign_payload["data"]["relationships"]["template"]["data"],
@@ -1129,15 +1177,23 @@ class PipelineTests(unittest.TestCase):
         for call in mock_post.call_args_list:
             headers = call.kwargs.get("headers") or {}
             self.assertEqual(headers["revision"], settings_store.KLAVIYO_REVISION)
-            self.assertEqual(headers["content-type"], "application/vnd.api+json")
+        template_headers = mock_post.call_args_list[2].kwargs["headers"]
+        self.assertEqual(template_headers["content-type"], "application/vnd.api+json")
 
     def test_klaviyo_push_without_segment_creates_template_only(self):
         draft_id = self._write_draft()
         self._approve_all_gates(draft_id)
         settings_store.save_settings(klaviyo_api_key="pk_test_pipe_key_123")
+        hero_upload = MagicMock(status_code=201)
+        hero_upload.json.return_value = {"data": {"id": "img_hero",
+                                                  "attributes": {"image_url": "https://klaviyo-cdn/hero.jpg"}}}
+        logo_upload = MagicMock(status_code=201)
+        logo_upload.json.return_value = {"data": {"id": "img_logo",
+                                                  "attributes": {"image_url": "https://klaviyo-cdn/logo.png"}}}
         template_response = MagicMock(status_code=201)
         template_response.json.return_value = {"data": {"id": "tpl_only"}}
-        with patch("httpx.post", side_effect=[template_response]) as mock_post:
+        with patch("app.main._convert_webp_to_png_bytes", return_value=b"PNGBYTES"), \
+             patch("httpx.post", side_effect=[hero_upload, logo_upload, template_response]) as mock_post:
             r = client.post("/pipeline/klaviyo/push", json={
                 "draft_id": draft_id,
                 "physical_address": "123 Main St, Austin, TX 78701",
@@ -1147,10 +1203,11 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(body["klaviyo"]["campaign"], None)
         warnings = " ".join(body["klaviyo"]["warnings"])
         self.assertIn("No Klaviyo segment id supplied", warnings)
-        self.assertEqual(len(mock_post.call_args_list), 1)
+        self.assertEqual(len(mock_post.call_args_list), 3)
         log_entry = body["state"]["push_log"][0]
         self.assertEqual(log_entry["campaign"], None)
         self.assertEqual(log_entry["segment_id"], None)
+        self.assertEqual(log_entry["images"]["hero_url"], "https://klaviyo-cdn/hero.jpg")
 
     def test_klaviyo_segments_endpoint_requires_key(self):
         r = client.get("/api/klaviyo/segments")

@@ -587,6 +587,8 @@ Rules:
             user_prompt,
             validator=_validate,
             temperature=0.4,
+            max_tokens=6000,
+            correction_rounds=2,
         )
     except AIError as exc:
         raise WorkflowError(exc.code, exc.message, _status_for_ai_error(exc), exc.details)
@@ -723,10 +725,12 @@ def _spec_numbers(text: str) -> set[float]:
 def _product_qa_errors(candidate: dict, facts: dict, allowed_prices: list[float]) -> list[str]:
     errors: list[str] = []
     meta_title = str(candidate.get("meta_title") or candidate.get("page_title") or "").strip()
-    meta_desc = str(candidate.get("meta_description") or "").strip()
-    description = str(candidate.get("description_html") or "").strip()
-    faqs = candidate.get("faqs")
-    image_alt = str(candidate.get("image_alt_text") or "").strip()
+    meta_desc = str(candidate.get("meta_description") or candidate.get("meta_desc") or "").strip()
+    description = str(candidate.get("description_html") or candidate.get("description") or "").strip()
+    faqs = candidate.get("faqs") or candidate.get("faq")
+    image_alt = str(
+        candidate.get("image_alt_text") or candidate.get("image_alt") or candidate.get("alt_text") or ""
+    ).strip()
 
     if not meta_title:
         errors.append("meta_title is required.")
@@ -748,7 +752,7 @@ def _product_qa_errors(candidate: dict, facts: dict, allowed_prices: list[float]
         errors.append("faqs must contain 3-5 items.")
     else:
         for i, faq in enumerate(faqs, 1):
-            if not isinstance(faq, dict) or not str(faq.get("question", "")).strip() or not str(faq.get("answer", "")).strip():
+            if not isinstance(faq, dict) or not str(faq.get("question") or faq.get("q") or "").strip() or not str(faq.get("answer") or faq.get("a") or "").strip():
                 errors.append(f"FAQ #{i} needs a non-empty question and answer.")
     if not image_alt:
         errors.append("image_alt_text is required.")
@@ -767,7 +771,8 @@ def _product_qa_errors(candidate: dict, facts: dict, allowed_prices: list[float]
 
     description_text = _strip_html(description)
     faq_text = " ".join(
-        f"{f.get('question', '')} {f.get('answer', '')}" for f in faqs if isinstance(f, dict)
+        f"{f.get('question') or f.get('q') or ''} {f.get('answer') or f.get('a') or ''}"
+        for f in faqs if isinstance(f, dict)
     ) if isinstance(faqs, list) else ""
     full_text = "\n".join([meta_title, meta_desc, description_text, faq_text])
 
@@ -943,20 +948,25 @@ Rules:
             user_prompt,
             validator=_validate,
             temperature=0.4,
-            max_tokens=4500,
+            max_tokens=7000,
+            correction_rounds=2,
         )
     except AIError as exc:
         raise WorkflowError(exc.code, exc.message, _status_for_ai_error(exc), exc.details)
 
     generated_at = _now_iso()
     meta_title = str(content.get("meta_title") or content.get("page_title") or "").strip()
-    meta_description = str(content.get("meta_description") or "").strip()
-    description_html = str(content.get("description_html") or "").strip()
+    meta_description = str(content.get("meta_description") or content.get("meta_desc") or "").strip()
+    description_html = str(content.get("description_html") or content.get("description") or "").strip()
+    raw_faqs = content.get("faqs") or content.get("faq") or []
     faqs = [
-        {"question": str(f.get("question", "")).strip(), "answer": str(f.get("answer", "")).strip()}
-        for f in content.get("faqs", []) if isinstance(f, dict)
+        {"question": str(f.get("question") or f.get("q") or "").strip(),
+         "answer": str(f.get("answer") or f.get("a") or "").strip()}
+        for f in raw_faqs if isinstance(f, dict)
     ][:5]
-    image_alt_text = str(content.get("image_alt_text") or "").strip()
+    image_alt_text = str(
+        content.get("image_alt_text") or content.get("image_alt") or content.get("alt_text") or ""
+    ).strip()
     category_recommendations = [str(c).strip() for c in content.get("category_recommendations", []) if str(c).strip()][:10]
     internal_links_raw = content.get("internal_links", [])
     internal_links = []

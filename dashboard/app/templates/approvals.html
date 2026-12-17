@@ -11,10 +11,40 @@
       <span class="time-note">{{ icons.icon('lock') }} Local assessment demo</span>
     </div>
 
+    <div class="flow-steps-wrap">
+      <div class="flow-steps-row">
+        <span class="flow-steps-label">{{ icons.icon('mail') }} Email</span>
+        <ul class="steps-strip steps-strip-inline" aria-label="Email campaign steps">
+          <li id="step-approvals-email-1"><span aria-hidden="true">1</span><div><b>Write &amp; check</b></div></li>
+          <li id="step-approvals-email-2"><span aria-hidden="true">2</span><div><b>Review report</b></div></li>
+          <li id="step-approvals-email-3" class="step-active"><span aria-hidden="true">3</span><div><b>Record approvals</b><small>You are here</small></div></li>
+          <li id="step-approvals-email-4"><span aria-hidden="true">4</span><div><b>Send to Klaviyo</b></div></li>
+          <li id="step-approvals-email-5"><span aria-hidden="true">5</span><div><b>Download</b></div></li>
+        </ul>
+      </div>
+      <div class="flow-steps-row">
+        <span class="flow-steps-label">{{ icons.icon('package') }} Product</span>
+        <ul class="steps-strip steps-strip-inline" aria-label="Product content steps">
+          <li id="step-approvals-product-1"><span aria-hidden="true">1</span><div><b>Choose &amp; check</b></div></li>
+          <li id="step-approvals-product-2"><span aria-hidden="true">2</span><div><b>Review report</b></div></li>
+          <li id="step-approvals-product-3" class="step-active"><span aria-hidden="true">3</span><div><b>Record approvals</b><small>You are here</small></div></li>
+          <li id="step-approvals-product-4"><span aria-hidden="true">4</span><div><b>Download</b></div></li>
+        </ul>
+      </div>
+    </div>
+
     {% if message %}
     <div class="settings-alert {{ alert_type }}">{{ message }}</div>
     {% endif %}
-    <div class="note">{{ demo_note }} No gate is pre-approved; original pending rows are preserved.</div>
+
+    <div class="demo-info-banner">
+      {{ icons.icon('lock') }}
+      <ul>
+        <li><b>Local demo only</b> — approvals are stored in a CSV file on this server, not a secure system.</li>
+        <li><b>No identity check</b> — anyone can type any name. This is not a verified sign-off.</li>
+        <li><b>Nothing is pre-approved</b> — every gate starts pending and must be recorded manually.</li>
+      </ul>
+    </div>
 
     <div class="approval-card">
       <h3>Linked email draft</h3>
@@ -23,7 +53,7 @@
         <p><b>Subjects:</b></p>
         <ul>
           {% for s in linked_draft.subjects %}
-            <li><b>{{ s.id }}:</b> {{ s.text }}</li>
+            <li><b>{{ s["id"] }}:</b> {{ s["text"] }}</li>
           {% endfor %}
         </ul>
         <div class="linked-draft-body">
@@ -121,14 +151,27 @@
           if (btn) {
             btn.addEventListener('click', function() {
               var select = document.getElementById('approval_gate');
-              if (select) {
-                select.value = btn.dataset.gate;
-              }
+              if (select) { select.value = btn.dataset.gate; }
             });
           }
         });
         </script>
       </div>
+    </div>
+
+    <div class="next-step-block">
+      <p class="next-step-label">Email campaign — next steps</p>
+      <a class="button button-primary" href="/pipeline">Step 4 — Send to Klaviyo {{ icons.icon('arrow') }}</a>
+      <a class="button button-quiet" href="/files">Step 5 — Download the deliverables {{ icons.icon('arrow') }}</a>
+    </div>
+
+    <div class="next-step-block" style="margin-top:10px">
+      <p class="next-step-label">Product content — next steps</p>
+      <a class="button button-primary" href="/files">Step 4 — Download the deliverables {{ icons.icon('arrow') }}</a>
+      <p class="page-switch">
+        <a href="/email-campaign">Back to email campaign</a> ·
+        <a href="/product-content">Back to product content</a>
+      </p>
     </div>
   </section>
 {% endblock %}

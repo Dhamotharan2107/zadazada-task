@@ -18,12 +18,16 @@ Payloads below follow the Klaviyo OpenAPI spec pinned to revision
                              -> data: campaign-message id plus a template
                                relationship, which clones the reusable
                                template onto the message.
+- POST /api/image-upload/   -> multipart file upload (jpeg/png/gif only,
+                               max 5MB) hosting the email's logo and hero
+                               images inside Klaviyo's asset library.
 """
 
 from __future__ import annotations
 
 import json
 from datetime import datetime, timezone
+from pathlib import Path
 
 try:
     import httpx
@@ -35,6 +39,12 @@ from app.settings_store import KLAVIYO_REVISION
 API_BASE = "https://a.klaviyo.com/api"
 JSON_API = "application/vnd.api+json"
 REQUEST_TIMEOUT = 20.0
+UPLOAD_MEDIA_TYPES = {
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".gif": "image/gif",
+}
 
 
 class KlaviyoError(Exception):
@@ -158,6 +168,84 @@ def list_segments(api_key: str, max_pages: int = 10) -> list[dict]:
         if not cursor:
             break
     return segments
+
+
+def _error_for_response(response, action: str) -> KlaviyoError | None:
+    detail = ""
+    try:
+        detail = json.dumps(response.json())[:1200]
+    except ValueError:
+        detail = (response.text or "")[:1200]
+    status = response.status_code
+    if status == 401:
+        return KlaviyoError("invalid_api_key", "Klaviyo rejected the API key (401). Check the key and try again.", 502, detail)
+    if status == 403:
+        return KlaviyoError(
+            "insufficient_scope",
+            f"Klaviyo accepted the key but denied access (403) while {action}. Check the key's scopes.",
+            502,
+            detail,
+        )
+    if status == 429:
+        return KlaviyoError("rate_limited", "Klaviyo rate-limited the request (429). Try again later.", 502, detail)
+    if status >= 500:
+        return KlaviyoError("api_error", f"Klaviyo returned HTTP {status} while {action}.", 502, detail)
+    return KlaviyoError("api_error", f"Klaviyo returned HTTP {status} while {action}.", 400, detail)
+
+
+def upload_image_bytes(api_key: str, filename: str, content: bytes, media_type: str, name: str) -> dict:
+    """Upload one image file to Klaviyo's asset library and host it there.
+
+    Draft content only: uploading an image asset has no send semantics.
+    Returns the Klaviyo image id and the hosted image URL to embed in the
+    email template HTML.
+    """
+    if httpx is None:
+        raise KlaviyoError("httpx_missing", "httpx is not installed on the server.", 500)
+    if len(content) > 5 * 1024 * 1024:
+        raise KlaviyoError("image_too_large", f"Image '{filename}' exceeds Klaviyo's 5MB upload limit.", 400)
+    headers = {
+        "Authorization": f"Klaviyo-API-Key {api_key}",
+        "revision": KLAVIYO_REVISION,
+        "accept": JSON_API,
+    }
+    try:
+        response = httpx.post(
+            f"{API_BASE}/image-upload/",
+            headers=headers,
+            files={"file": (filename, content, media_type)},
+            data={"name": name},
+            timeout=REQUEST_TIMEOUT,
+        )
+    except Exception as exc:
+        raise KlaviyoError("network_error", f"Could not reach Klaviyo: {exc}", 502)
+    if response.status_code not in (200, 201):
+        err = _error_for_response(response, f"uploading image '{filename}'")
+        raise err or KlaviyoError("api_error", f"Klaviyo returned HTTP {response.status_code} while uploading '{filename}'.", 400)
+    try:
+        data = response.json().get("data") or {}
+    except ValueError:
+        raise KlaviyoError("invalid_response", "Klaviyo returned a non-JSON response while uploading the image.", 502)
+    attributes = data.get("attributes") or {}
+    url = str(attributes.get("image_url") or "")
+    if not url:
+        raise KlaviyoError("invalid_response", f"Klaviyo did not return an image URL for '{filename}'.", 502)
+    return {"image_id": str(data.get("id") or ""), "url": url, "name": name}
+
+
+def upload_image_file(api_key: str, path, name: str) -> dict:
+    """Upload an image file from disk (jpeg/png/gif) to Klaviyo's library."""
+    file_path = Path(path)
+    media_type = UPLOAD_MEDIA_TYPES.get(file_path.suffix.lower())
+    if media_type is None:
+        raise KlaviyoError(
+            "unsupported_image_format",
+            f"Klaviyo image uploads accept jpeg, png and gif only (got '{file_path.name}').",
+            400,
+        )
+    if not file_path.is_file():
+        raise KlaviyoError("image_missing", f"Image file '{file_path.name}' was not found.", 400)
+    return upload_image_bytes(api_key, file_path.name, file_path.read_bytes(), media_type, name)
 
 
 def _first_message_id(campaign_response: dict) -> str:
