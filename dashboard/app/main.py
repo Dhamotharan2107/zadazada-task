@@ -12,6 +12,10 @@ from app.settings_store import load_settings, save_settings, mask_key, test_groq
 from app.ai_workflows import WorkflowError, generate_email_campaign, generate_product_content, GENERATED_DIR
 from app import approvals
 from app.approvals import ApprovalError, record_approval, approval_summary, DEMO_NOTE
+from app import klaviyo_client
+from app.klaviyo_client import KlaviyoError
+from app import pipeline
+from app.pipeline import PipelineError
 import re as _re
 
 app = FastAPI(title="Zada Zada AI Automation", description="AI Email Marketing and Product SEO Assessment Workspace — drafts only, human approval required, never sends/publishes.", version="2.0.0")
@@ -252,21 +256,169 @@ def content_qa(data: dict):
 
 def _load_latest_email_draft() -> dict | None:
     """Return the newest generated email draft that carries a draft_id."""
-    if not GENERATED_DIR.exists():
-        return None
-    candidates = sorted(
-        GENERATED_DIR.glob("email_*.json"),
-        key=lambda p: (p.stat().st_mtime, p.name),
-        reverse=True,
+    return pipeline.latest_email_draft()
+
+
+# ---------------------------------------------------------------------
+# Connected pipeline: AI draft -> automated checks -> human gates -> Klaviyo
+# ---------------------------------------------------------------------
+@app.get("/pipeline", response_class=HTMLResponse)
+def pipeline_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="pipeline.html",
+        context={"page": "pipeline", "state": pipeline.pipeline_state(), "gates": approvals.GATES},
     )
-    for path in candidates:
-        try:
-            payload = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        if isinstance(payload, dict) and payload.get("draft_id"):
-            return payload
-    return None
+
+
+@app.get("/api/pipeline")
+def pipeline_api(draft_id: str = ""):
+    return pipeline.pipeline_state(draft_id=draft_id or None)
+
+
+@app.get("/api/klaviyo/segments")
+def klaviyo_segments_api():
+    """List the account's Klaviyo segments so a reviewer can pick one.
+
+    Read-only lookup behind the saved Klaviyo key; needs the segments:read
+    scope. Returns an error payload instead of raising so the pipeline page
+    can keep working and fall back to pasting a segment id by hand.
+    """
+    settings = load_settings()
+    api_key = settings.get("klaviyo_api_key", "")
+    if not api_key:
+        return {"segments": [], "error": {
+            "code": "klaviyo_not_configured",
+            "message": "No Klaviyo API key configured. Save one on the Settings page first.",
+        }}
+    try:
+        segments = klaviyo_client.list_segments(api_key)
+    except KlaviyoError as err:
+        return {"segments": [], "error": err.to_dict()}
+    return {"segments": segments, "error": None}
+
+
+def _draft_summary(campaign: dict) -> dict:
+    subjects = campaign.get("subjects") or []
+    previews = campaign.get("preview_texts") or []
+    generated_by = campaign.get("generated_by") or {}
+    return {
+        "draft_id": campaign.get("draft_id"),
+        "campaign_id": campaign.get("campaign_id"),
+        "product": campaign.get("product"),
+        "headline": campaign.get("headline"),
+        "subjects": [s.get("text") for s in subjects if isinstance(s, dict)],
+        "preview_texts": [p.get("text") for p in previews if isinstance(p, dict)],
+        "original_price": campaign.get("original_price"),
+        "sale_price": campaign.get("sale_price"),
+        "model": generated_by.get("model"),
+        "download": campaign.get("download"),
+    }
+
+
+@app.post("/pipeline/email/run")
+def pipeline_email_run(data: dict | None = None):
+    """Run every automatic step (AI draft + deterministic QA) in one call.
+
+    The run stops before the human gates on purpose: gates G1-G6 must be
+    recorded by a person before the Klaviyo step unlocks.
+    """
+    payload = data if isinstance(data, dict) else {}
+    locked_input = {
+        "campaign_name": str(payload.get("campaign_name") or "Strawberry Shortcake Price Drop").strip(),
+        "product_name": str(payload.get("product_name") or "Strawberry Shortcake Fruitia x Fifty Bar 20K").strip(),
+        "original_price": payload.get("original_price") if payload.get("original_price") is not None else 21.99,
+        "discounted_price": payload.get("discounted_price") if payload.get("discounted_price") is not None else 16.99,
+        "audience_segments": payload.get("audience_segments") or ["Engaged 120D", "Active on site"],
+        "minimum_age": 21,
+        "exclude_unengaged": True,
+    }
+    try:
+        campaign = generate_email_campaign(locked_input)
+    except WorkflowError as err:
+        return JSONResponse(status_code=err.status_code, content={
+            "passed": False,
+            "error": err.to_dict(),
+            "state": pipeline.pipeline_state(),
+            "auto_send": False,
+        })
+    return {
+        "passed": True,
+        "stage": "ai_draft_and_checks_complete",
+        "next_step": "Record human approvals G1-G6, then push the Klaviyo draft.",
+        "campaign": _draft_summary(campaign),
+        "state": pipeline.pipeline_state(draft_id=campaign.get("draft_id", "")),
+        "auto_send": False,
+        "auto_publish": False,
+    }
+
+
+@app.post("/pipeline/klaviyo/push")
+def pipeline_klaviyo_push(data: dict | None = None):
+    """Create the Klaviyo template (and draft campaign) after all gates pass.
+
+    Blocking rules, enforced before any API call:
+      - the draft must exist,
+      - every human gate G1-G6 must be APPROVED for that draft,
+      - a real CAN-SPAM physical mailing address must be supplied,
+      - a Klaviyo API key must be configured.
+    The dashboard never calls any Klaviyo send/schedule/activate endpoint.
+    """
+    payload = data if isinstance(data, dict) else {}
+    latest = pipeline.latest_email_draft()
+    draft_id = str(payload.get("draft_id") or "").strip() or (str(latest.get("draft_id")) if latest else "")
+    draft = pipeline.load_draft(draft_id) or latest
+    summary = approval_summary(draft_id=draft_id)
+    address = str(payload.get("physical_address") or "").strip()
+    segment_id = str(payload.get("segment_id") or "").strip() or None
+    try:
+        pipeline.validate_push_request(draft, summary, address)
+    except PipelineError as err:
+        return JSONResponse(status_code=err.status_code, content={
+            "passed": False, "error": err.to_dict(),
+            "state": pipeline.pipeline_state(draft_id=draft_id or None),
+            "auto_send": False, "auto_publish": False,
+        })
+    settings = load_settings()
+    api_key = settings.get("klaviyo_api_key", "")
+    if not api_key:
+        return JSONResponse(status_code=409, content={
+            "passed": False,
+            "error": {"code": "klaviyo_not_configured",
+                      "message": "No Klaviyo API key configured. Save one on the Settings page first."},
+            "state": pipeline.pipeline_state(draft_id=draft_id or None),
+            "auto_send": False,
+        })
+    html_text = pipeline.build_klaviyo_html(draft, address)
+    try:
+        result = klaviyo_client.push_campaign_draft(api_key, draft, html_text, segment_id=segment_id)
+    except KlaviyoError as err:
+        return JSONResponse(status_code=err.status_code, content={
+            "passed": False, "error": err.to_dict(),
+            "state": pipeline.pipeline_state(draft_id=draft_id or None),
+            "auto_send": False,
+        })
+    entry = pipeline.record_push({
+        "pushed_at": result.get("pushed_at"),
+        "draft_id": draft_id,
+        "campaign_id": draft.get("campaign_id") if isinstance(draft, dict) else "",
+        "template": result.get("template"),
+        "campaign": result.get("campaign"),
+        "segment_id": segment_id,
+        "physical_address_used": True,
+        "gates_approved": summary.get("approved") or [],
+        "auto_send": False,
+    })
+    return {
+        "passed": True,
+        "pushed": True,
+        "klaviyo": result,
+        "record": entry,
+        "state": pipeline.pipeline_state(draft_id=draft_id or None),
+        "auto_send": False,
+        "auto_publish": False,
+        "note": "Klaviyo draft content created only. A person still schedules the campaign inside Klaviyo; this dashboard has no send endpoint.",
+    }
 
 
 @app.post("/approval/record")
@@ -369,14 +521,23 @@ def generated_download(filename: str):
         raise HTTPException(status_code=404, detail=f"Generated draft '{filename}' not found.")
     return FileResponse(path, filename=filename, media_type="application/json")
 
+EMAIL_ASSET_MEDIA_TYPES = {
+    ".webp": "image/webp",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".svg": "image/svg+xml",
+}
+
 @app.get("/email-assets/{filename}")
 def email_asset(filename: str):
     """Serve only the two whitelisted email mockup assets (no arbitrary filesystem access)."""
     path = EMAIL_ASSETS.get(filename)
     if path is None or not path.is_file():
         raise HTTPException(status_code=404, detail="Unknown email asset.")
-    # Serve inline (no attachment disposition) so the mockup's <img> tags render.
-    return FileResponse(path)
+    media_type = EMAIL_ASSET_MEDIA_TYPES.get(path.suffix.lower(), "application/octet-stream")
+    # Serve inline with an explicit image media type so the mockup's <img> tags render.
+    return FileResponse(path, media_type=media_type)
 
 @app.get("/downloads/{name}")
 def download(name: str):

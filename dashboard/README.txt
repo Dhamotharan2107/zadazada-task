@@ -17,8 +17,14 @@ Starter endpoints kept compatible: POST /email/validate, POST /products/validate
 Also: POST /email/generate, POST /products/generate, GET /products, GET /prompts,
 POST /approval/record and GET/POST /approvals (approval records persist to the local CSV
 approval log; the approval interface/API is unauthenticated and demo-only, not production-grade
-auth), GET /api/approvals, GET /downloads/<name>, GET /email-assets/<filename>,
-GET /generated/<filename>, GET /health
+auth), GET /api/approvals, GET /downloads/<name>, GET /email-assets/<filename>
+(now with correct image/webp content types), GET /generated/<filename>, GET /health.
+Connected pipeline: GET /pipeline (page), GET /api/pipeline (state),
+POST /pipeline/email/run (runs the AI draft + every automated check in one call),
+POST /pipeline/klaviyo/push (creates the Klaviyo template and, when a segment id is
+supplied, a draft campaign — blocked unless all gates G1-G6 are APPROVED, a real CAN-SPAM
+address is supplied and a Klaviyo key is configured; push attempts are logged to
+dashboard/generated/klaviyo_push_log.json).
 Form report endpoint: POST /run
 
 IMPORTANT: Drafts only. There is deliberately NO send or publish endpoint (auto_send=false,
@@ -26,6 +32,11 @@ auto_publish=false). A named human must complete approval gates, run Quetext, an
 Automated checks do not replace human/legal review.
 
 Recent additions (this session):
+- Connected pipeline page (/pipeline) with one-click draft+checks, live G1-G6 gate chips and a
+  Klaviyo stage that unlocks only after full human approval; Klaviyo push creates template/
+  draft-campaign content only and is logged locally. New modules: app/pipeline.py,
+  app/klaviyo_client.py; new page template pipeline.html + static/js/pipeline.js.
+- H1 headings added to the three completed product description files (root + submission copies).
 - tools_assumptions.md files in both test1 and test2 folders.
 - requirements_comparison_matrix.md at repo root — notes that brief PDF/workflow doc is absent.
 - helpful_content_rubric.md and all_10_names_coverage.md in test2_product_seo.

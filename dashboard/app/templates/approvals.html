@@ -29,7 +29,7 @@
         <div class="linked-draft-body">
           {% if linked_draft.headline %}<p><b>Headline:</b> {{ linked_draft.headline }}</p>{% endif %}
           {% for section in linked_draft.body_sections %}
-            <p><b>{{ section.heading }}</b><br>{{ section.copy }}</p>
+            <p><b>{{ section["heading"] }}</b><br>{{ section["copy"] }}</p>
           {% endfor %}
         </div>
         <p class="muted">A new generated draft gets a new draft ID and starts PENDING; earlier decisions stay linked to their own draft ID.</p>

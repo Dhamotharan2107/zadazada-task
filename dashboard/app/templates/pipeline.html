@@ -1,0 +1,160 @@
+{% extends "_base.html" %}
+{% block title %}Connected pipeline — draft, checks, approval, Klaviyo{% endblock %}
+{% block content %}
+<style>
+  .pl-wrap{max-width:860px;margin:24px auto 0;display:flex;flex-direction:column;gap:0}
+  .pl-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:0 2px 6px rgba(15,34,30,.06);position:relative}
+  .pl-card.locked{background:#FBFCFC}
+  .pl-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+  .pl-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--pine);color:#fff;font-weight:700}
+  .pl-title{font-size:17px;font-weight:700;color:var(--ink);margin:4px 0 2px}
+  .pl-sub{font-size:13.5px;color:var(--muted);line-height:1.5;max-width:560px}
+  .pl-chip{margin-left:auto;align-self:flex-start;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;border:1px solid var(--line);background:#F6F9F8;color:var(--muted);white-space:nowrap}
+  .pl-chip.done{background:var(--pass-bg);color:var(--pass);border-color:#B9E0CB}
+  .pl-chip.ready{background:var(--pass-bg);color:var(--pass);border-color:#B9E0CB}
+  .pl-chip.pending{background:var(--warn-bg);color:var(--warn);border-color:#EED9A2}
+  .pl-chip.locked{background:var(--fail-bg);color:var(--fail);border-color:#F0C2BC}
+  .pl-body{margin-top:12px}
+  .pl-blockers{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--fail)}
+  .pl-blockers li{margin-bottom:4px}
+  .pl-notes{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted)}
+  .pl-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .pl-arrow{display:flex;justify-content:center;color:var(--muted);font-size:22px;line-height:1;margin:6px 0}
+  .pl-gates{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .pl-gate{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;border:1px solid var(--line);background:#F6F9F8;color:var(--muted)}
+  .pl-gate.approved{background:var(--pass-bg);color:var(--pass);border-color:#B9E0CB}
+  .pl-gate.rejected{background:var(--fail-bg);color:var(--fail);border-color:#F0C2BC}
+  .pl-gate.pending{background:var(--warn-bg);color:var(--warn);border-color:#EED9A2}
+  .pl-form{display:grid;gap:10px;margin-top:12px;max-width:560px}
+  .pl-form label{font-size:13px;font-weight:600;color:var(--ink);display:block;margin-bottom:4px}
+  .pl-form input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+  .pl-hint{font-size:12px;color:var(--muted);margin-top:2px}
+  .pl-draft{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:#F8FBF9;padding:12px 14px;font-size:13.5px;line-height:1.6}
+  .pl-draft b{color:var(--ink)}
+  .pl-result{margin-top:12px;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.6}
+  .pl-result.ok{background:var(--pass-bg);border:1px solid #B9E0CB;color:#14532D}
+  .pl-result.bad{background:var(--fail-bg);border:1px solid #F0C2BC;color:#7F1D1D}
+  .pl-logs{margin-top:12px;font-size:12.5px;color:var(--muted)}
+  .pl-logs ul{margin:6px 0 0;padding-left:18px}
+  .pl-refresh{font-size:12.5px;color:var(--muted)}
+</style>
+
+<section class="workspace-section shell page-section">
+  <div class="section-heading workspace-heading">
+    <div>
+      <p class="eyebrow">{{ icons.icon('flow') }} Connected pipeline</p>
+      <h2>One flow from idea to Klaviyo draft</h2>
+      <p>The dashboard runs every automatic step for you, in order. It always stops at the human approval gates, and Klaviyo only unlocks after all six gates are approved.</p>
+    </div>
+    <span class="time-note">{{ icons.icon('lock') }} Nothing is sent automatically</span>
+  </div>
+
+  <div class="pl-wrap">
+
+    <div class="pl-card" id="stage-generate" data-stage="generate">
+      <div class="pl-head">
+        <span class="pl-num">1</span>
+        <div>
+          <p class="pl-title">Generate the draft with AI</p>
+          <p class="pl-sub">Uses the locked Strawberry Shortcake facts (prices, specs, links), writes the A/B subjects, preview text and body copy, then saves the draft.</p>
+        </div>
+        <span class="pl-chip pending" data-chip>Checking…</span>
+      </div>
+      <div class="pl-body">
+        <ul class="pl-blockers" data-blockers hidden></ul>
+        <div class="pl-draft" data-draft hidden></div>
+        <div class="pl-actions">
+          <button class="button button-primary" type="button" id="runAutoSteps">Generate draft + run checks</button>
+          <button class="button button-quiet" type="button" id="refreshPipeline">Refresh status</button>
+          <span class="pl-refresh">Uses your Groq key from Settings.</span>
+        </div>
+        <div class="pl-result" data-result hidden></div>
+      </div>
+    </div>
+
+    <div class="pl-arrow">↓ <small>runs automatically</small></div>
+
+    <div class="pl-card" id="stage-qa" data-stage="qa">
+      <div class="pl-head">
+        <span class="pl-num">2</span>
+        <div>
+          <p class="pl-title">Run the automated checks</p>
+          <p class="pl-sub">Fact and price consistency, nicotine warning, 21+ statement, prohibited-claim scan, subject/preview lengths and UTM links.</p>
+        </div>
+        <span class="pl-chip pending" data-chip>Checking…</span>
+      </div>
+      <div class="pl-body">
+        <ul class="pl-blockers" data-blockers hidden></ul>
+        <ul class="pl-notes" data-warnings hidden></ul>
+      </div>
+    </div>
+
+    <div class="pl-arrow">↓ <small>stops here on purpose</small></div>
+
+    <div class="pl-card" id="stage-approve" data-stage="approve">
+      <div class="pl-head">
+        <span class="pl-num">3</span>
+        <div>
+          <p class="pl-title">Human approval gates G1–G6</p>
+          <p class="pl-sub">A person signs the brief, copy, design, segment, QA and final send. Each decision is recorded with a name and timestamp.</p>
+        </div>
+        <span class="pl-chip pending" data-chip>Checking…</span>
+      </div>
+      <div class="pl-body">
+        <div class="pl-gates" data-gates></div>
+        <ul class="pl-blockers" data-blockers hidden></ul>
+        <div class="pl-actions">
+          <a class="button button-primary" id="approvalsLink" href="/approvals">Open the approval page</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pl-arrow">↓ <small>unlocks only when every gate is approved</small></div>
+
+    <div class="pl-card" id="stage-klaviyo" data-stage="klaviyo">
+      <div class="pl-head">
+        <span class="pl-num">4</span>
+        <div>
+          <p class="pl-title">Create the Klaviyo draft</p>
+          <p class="pl-sub">Creates the email template and a draft campaign aimed at the segment you pick, with the approved copy and the real mailing address. Scheduling stays manual in Klaviyo.</p>
+        </div>
+        <span class="pl-chip locked" data-chip>Locked</span>
+      </div>
+      <div class="pl-body">
+        <ul class="pl-blockers" data-blockers hidden></ul>
+        <div class="pl-form" data-form hidden>
+          <div>
+            <label for="physical_address">Physical mailing address (CAN-SPAM)</label>
+            <input id="physical_address" name="physical_address" type="text" maxlength="180" placeholder="123 Main St, Austin, TX 78701" autocomplete="street-address">
+            <p class="pl-hint">The real sender address. Placeholders are rejected.</p>
+          </div>
+          <div>
+            <label for="segment_id">Klaviyo segment id <span class="optional">optional</span></label>
+            <input id="segment_id" name="segment_id" type="text" list="segmentOptions" maxlength="60" placeholder="Pick your approved segment" autocomplete="off">
+            <datalist id="segmentOptions"></datalist>
+            <p class="pl-hint" id="segmentHint">Loads the segments from your Klaviyo account once the key is saved in Settings; the one you pick becomes the campaign audience.</p>
+          </div>
+          <div class="pl-actions">
+            <button class="button button-primary" type="button" id="klaviyoPush">Create Klaviyo draft</button>
+            <span class="pl-refresh">Needs the Klaviyo key from Settings.</span>
+          </div>
+        </div>
+        <div class="pl-result" data-result hidden></div>
+        <div class="pl-logs" data-logs hidden>
+          <b>Recent Klaviyo drafts created from this dashboard</b>
+          <ul></ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="page-switch">
+    <a href="/workflow-guide">See the approval flow diagram</a> ·
+    <a href="/files">Download deliverable files</a> ·
+    <a href="/">Return home</a>
+  </p>
+</section>
+
+<script src="/static/js/pipeline.js?v=1" defer></script>
+{% endblock %}

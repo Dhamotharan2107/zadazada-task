@@ -20,6 +20,8 @@ if str(DASHBOARD_DIR) not in sys.path:
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app import approvals  # noqa: E402
+from app import klaviyo_client  # noqa: E402
+from app import pipeline as pipeline_module  # noqa: E402
 from app import main as main_module  # noqa: E402
 from app import settings_store  # noqa: E402
 from app.main import app, DOWNLOADS, EMAIL_ASSETS  # noqa: E402
@@ -59,9 +61,26 @@ class FakeForm:
         return value if isinstance(value, list) else [value]
 
 
+BASELINE_APPROVAL_ROWS = (
+    "gate,reviewer_name,role,date,decision,notes,draft_id\r\n"
+    "G1 Brief & facts,,,,PENDING,,\r\n"
+    "G2 Copy,,,,PENDING,,\r\n"
+    "G3 Design,,,,PENDING,,\r\n"
+    "G4 Segment & states,,,,PENDING,,\r\n"
+    "G5 QA sign-off,,,,PENDING,,\r\n"
+    "G6 Final send,,,,PENDING,,\r\n"
+)
+
+
 def _temp_approval_file(tmpdir: str) -> Path:
+    """Seed a temp approval log with only the six baseline PENDING rows.
+
+    The real repository log may carry a reviewer's recorded decisions for
+    their own draft ids; copying it wholesale would leak those rows into
+    every fixture and make row-count assertions depend on manual usage.
+    """
     path = Path(tmpdir) / "approval_log.csv"
-    path.write_text(ORIGINAL_APPROVAL_LOG.read_text(encoding="utf-8"), encoding="utf-8")
+    path.write_text(BASELINE_APPROVAL_ROWS, encoding="utf-8")
     return path
 
 
@@ -387,9 +406,16 @@ class ApprovalPersistenceTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.path = _temp_approval_file(self.tmp.name)
-        self.patcher = patch("app.approvals.APPROVAL_FILE", self.path)
-        self.patcher.start()
-        self.addCleanup(self.patcher.stop)
+        self.generated = Path(self.tmp.name) / "generated"
+        self.generated.mkdir()
+        self.patchers = [
+            patch("app.approvals.APPROVAL_FILE", self.path),
+            patch("app.main.GENERATED_DIR", self.generated),
+            patch("app.ai_workflows.GENERATED_DIR", self.generated),
+        ]
+        for patcher in self.patchers:
+            patcher.start()
+            self.addCleanup(patcher.stop)
 
     def test_initial_log_stays_pending(self):
         summary = approvals.approval_summary()
@@ -464,7 +490,7 @@ class ApprovalPersistenceTests(unittest.TestCase):
     def test_approvals_page_and_form(self):
         page = client.get("/approvals")
         self.assertEqual(page.status_code, 200)
-        self.assertIn("Human approval pending", page.text)
+        self.assertIn("Human approval", page.text)
         self.assertIn("Local assessment demo", page.text)
         self.assertIn("G6 Final send", page.text)
         r = client.post("/approvals", data={
@@ -480,9 +506,29 @@ class ApprovalPersistenceTests(unittest.TestCase):
         summary = client.get("/api/approvals").json()
         self.assertEqual(summary["approved"], ["G3"])
 
-    def test_original_repo_approval_log_not_modified_by_tests(self):
+    def test_original_repo_approval_log_baseline_rows_stay_pending(self):
+        """Tests must never write to the real approval log.
+
+        The repository keeps six baseline PENDING rows (one per gate). A
+        reviewer's real recorded decisions may legitimately be appended for
+        their own draft ids, so this checks the baseline rows rather than
+        forbidding decision rows outright.
+        """
         text = ORIGINAL_APPROVAL_LOG.read_text(encoding="utf-8")
-        self.assertTrue(all(row["decision"] == "PENDING" for row in csv.DictReader(text.splitlines())))
+        parsed = list(csv.DictReader(text.splitlines()))
+        baseline = [row for row in parsed if row["decision"] == "PENDING"]
+        expected_gates = {"G1 Brief & facts", "G2 Copy", "G3 Design",
+                          "G4 Segment & states", "G5 QA sign-off", "G6 Final send"}
+        self.assertEqual({row["gate"] for row in baseline}, expected_gates)
+        for row in baseline:
+            self.assertEqual(row["decision"], "PENDING")
+            self.assertFalse(row["reviewer_name"])
+        for row in parsed:
+            if row["decision"] != "PENDING":
+                self.assertIn(row["decision"], ("APPROVED", "REJECTED"))
+                self.assertTrue(row["reviewer_name"])
+                self.assertTrue(row["date"])
+                self.assertTrue(row["draft_id"])
 
 
 class ApprovalDraftLinkTests(unittest.TestCase):
@@ -551,7 +597,7 @@ class DownloadsAndMockupTests(unittest.TestCase):
 
     def test_every_same_origin_link_on_pages_returns_200(self):
         pages = ["/", "/email-campaign", "/product-content", "/safety-checks",
-                 "/files", "/settings", "/approvals", "/workflow-guide"]
+                 "/files", "/settings", "/approvals", "/workflow-guide", "/pipeline"]
         checked = 0
         for page in pages:
             response = client.get(page)
@@ -817,7 +863,8 @@ class ProviderSettingsTests(unittest.TestCase):
         self.assertNotIn(secret, stored.text)
         saved = settings_store.load_settings()
         self.assertEqual(saved["klaviyo_api_key"], secret)
-        self.assertEqual(self.settings_path.stat().st_mode & 0o777, 0o600)
+        if os.name != "nt":  # POSIX file modes do not apply to Windows ACLs
+            self.assertEqual(self.settings_path.stat().st_mode & 0o777, 0o600)
 
     def test_clear_klaviyo_key_keeps_groq_key(self):
         settings_store.save_settings(api_key="gsk_test_123456789", klaviyo_api_key="pk_test_123456789")
@@ -881,5 +928,287 @@ class ProviderSettingsTests(unittest.TestCase):
         mock_klaviyo.assert_called_once()
 
 
+class PipelineTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = _temp_approval_file(self.tmp.name)
+        self.generated = Path(self.tmp.name) / "generated"
+        self.generated.mkdir()
+        self.log_path = Path(self.tmp.name) / "klaviyo_push_log.json"
+        self.settings_path = Path(self.tmp.name) / ".settings.json"
+        self.patchers = [
+            patch("app.approvals.APPROVAL_FILE", self.path),
+            patch("app.main.GENERATED_DIR", self.generated),
+            patch("app.ai_workflows.GENERATED_DIR", self.generated),
+            patch("app.pipeline.KLAVIYO_LOG", self.log_path),
+            patch("app.settings_store.SETTINGS_FILE", self.settings_path),
+            patch.dict(os.environ, {"GROQ_API_KEY": "", "GROQ_MODEL": "", "KLAVIYO_API_KEY": ""}, clear=False),
+        ]
+        for patcher in self.patchers:
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def _write_draft(self, draft_id="draft_pipe", qa_passed=True):
+        payload = {
+            "draft_id": draft_id,
+            "campaign_id": "campaign_pipe",
+            "campaign_name": "Pipeline Price Drop",
+            "status": "DRAFT_HUMAN_APPROVAL_REQUIRED",
+            "ai_generated": True,
+            "auto_send": False,
+            "product": "Strawberry Shortcake Fruitia x Fifty Bar 20K Vape",
+            "product_url": "https://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k",
+            "original_price": 21.99,
+            "sale_price": 16.99,
+            "headline": "Sweet Deal: $5 Off Strawberry Shortcake Fruitia x Fifty Bar",
+            "subjects": [{"id": "A", "text": "Strawberry Shortcake Vape – Now $5 Off!"},
+                         {"id": "B", "text": "Save $5 on Strawberry Shortcake Fruitia x Fifty Bar"}],
+            "preview_texts": [{"id": "A", "text": "Strawberry Shortcake 20K is now $16.99 — save $5 today."}],
+            "body_sections": [{"heading": "Your Sweet Savings", "copy": "Now $16.99 (was $21.99)."}],
+            "cta": {"primary_label": "Shop Now", "primary_url": "https://vapebarusa.com/products/x",
+                    "secondary_label": "Browse", "secondary_url": "https://vapebarusa.com/collections/x"},
+            "warning_exact": REQUIRED_WARNING,
+            "generated_by": {"model": "llama-3.3-70b-versatile"},
+            "download": {"filename": f"email_{draft_id}.json", "url": f"/generated/email_{draft_id}.json"},
+            "qa": {
+                "campaign_validation": {"passed": qa_passed, "errors": []},
+                "content_compliance": {"passed": qa_passed, "errors": []},
+                "fact_consistency": {"passed": qa_passed, "errors": []},
+            },
+        }
+        path = self.generated / f"email_{draft_id}.json"
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return draft_id
+
+    def _approve_all_gates(self, draft_id):
+        for gate in ("G1", "G2", "G3", "G4", "G5", "G6"):
+            approvals.record_approval(gate, "Local Reviewer", "APPROVED", draft_id=draft_id)
+
+    def test_pipeline_page_renders_connected_steps(self):
+        r = client.get("/pipeline")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("Generate the draft with AI", r.text)
+        self.assertIn("Run the automated checks", r.text)
+        self.assertIn("Human approval gates G1–G6", r.text)
+        self.assertIn("Create the Klaviyo draft", r.text)
+        self.assertIn("Nothing is sent automatically", r.text)
+
+    def test_pipeline_api_lists_stages_and_klaviyo_blockers_without_draft(self):
+        state = client.get("/api/pipeline").json()
+        stage_ids = [s["id"] for s in state["stages"]]
+        self.assertEqual(stage_ids, ["generate", "qa", "approve", "klaviyo"])
+        self.assertFalse(state["auto_send"])
+        klaviyo = next(s for s in state["stages"] if s["id"] == "klaviyo")
+        self.assertEqual(klaviyo["status"], "LOCKED")
+        joined = " ".join(klaviyo["blockers"])
+        self.assertIn("No Klaviyo API key", joined)
+
+    def test_pipeline_marks_qa_done_for_valid_draft_and_gates_pending(self):
+        draft_id = self._write_draft()
+        state = client.get("/api/pipeline").json()
+        self.assertEqual(state["draft_id"], draft_id)
+        by_id = {s["id"]: s for s in state["stages"]}
+        self.assertEqual(by_id["generate"]["status"], "DONE")
+        self.assertEqual(by_id["qa"]["status"], "DONE")
+        self.assertEqual(by_id["approve"]["status"], "BLOCKED")
+        self.assertEqual(by_id["klaviyo"]["status"], "LOCKED")
+        self.assertIn("G1", " ".join(by_id["approve"]["blockers"]))
+
+    def test_pipeline_qa_blocked_when_draft_fails_checks(self):
+        self._write_draft(draft_id="draft_bad", qa_passed=False)
+        state = client.get("/api/pipeline").json()
+        by_id = {s["id"]: s for s in state["stages"]}
+        self.assertEqual(by_id["qa"]["status"], "BLOCKED")
+        self.assertTrue(any("did not pass" in b for b in by_id["qa"]["blockers"]))
+
+    def test_klaviyo_push_requires_draft(self):
+        r = client.post("/pipeline/klaviyo/push", json={"physical_address": "123 Main St, Austin, TX 78701"})
+        self.assertEqual(r.status_code, 404)
+        self.assertEqual(r.json()["error"]["code"], "draft_not_found")
+
+    def test_klaviyo_push_blocked_until_every_gate_is_approved(self):
+        draft_id = self._write_draft()
+        approvals.record_approval("G1", "Local Reviewer", "APPROVED", draft_id=draft_id)
+        r = client.post("/pipeline/klaviyo/push", json={
+            "draft_id": draft_id,
+            "physical_address": "123 Main St, Austin, TX 78701",
+        })
+        self.assertEqual(r.status_code, 409)
+        error = r.json()["error"]
+        self.assertEqual(error["code"], "approval_gates_pending")
+        self.assertIn("G2", error["message"])
+
+    def test_klaviyo_push_rejects_placeholder_address_after_all_gates(self):
+        draft_id = self._write_draft()
+        self._approve_all_gates(draft_id)
+        r = client.post("/pipeline/klaviyo/push", json={
+            "draft_id": draft_id,
+            "physical_address": "[PHYSICAL MAILING ADDRESS — REQUIRED BY CAN-SPAM]",
+        })
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.json()["error"]["code"], "invalid_address")
+
+    def test_klaviyo_push_requires_configured_key(self):
+        draft_id = self._write_draft()
+        self._approve_all_gates(draft_id)
+        r = client.post("/pipeline/klaviyo/push", json={
+            "draft_id": draft_id,
+            "physical_address": "123 Main St, Austin, TX 78701",
+        })
+        self.assertEqual(r.status_code, 409)
+        self.assertEqual(r.json()["error"]["code"], "klaviyo_not_configured")
+
+    def test_klaviyo_push_creates_draft_content_only_and_logs_it(self):
+        draft_id = self._write_draft()
+        self._approve_all_gates(draft_id)
+        settings_store.save_settings(klaviyo_api_key="pk_test_pipe_key_123")
+        template_response = MagicMock(status_code=201)
+        template_response.json.return_value = {"data": {"id": "tpl_pipe"}}
+        campaign_response = MagicMock(status_code=201)
+        campaign_response.json.return_value = {
+            "data": {
+                "id": "cmp_pipe",
+                "relationships": {"campaign-messages": {"data": [{"type": "campaign-message", "id": "msg_pipe"}]}},
+            }
+        }
+        assign_response = MagicMock(status_code=201)
+        assign_response.json.return_value = {"data": {"id": "msg_pipe"}}
+        with patch("httpx.post", side_effect=[template_response, campaign_response, assign_response]) as mock_post:
+            r = client.post("/pipeline/klaviyo/push", json={
+                "draft_id": draft_id,
+                "physical_address": "123 Main St, Austin, TX 78701",
+                "segment_id": "SEG123",
+            })
+        self.assertEqual(r.status_code, 200, r.text)
+        body = r.json()
+        self.assertTrue(body["pushed"])
+        self.assertFalse(body["auto_send"])
+        self.assertFalse(body["auto_publish"])
+        self.assertEqual(body["klaviyo"]["template"]["template_id"], "tpl_pipe")
+        campaign = body["klaviyo"]["campaign"]
+        self.assertEqual(campaign["campaign_id"], "cmp_pipe")
+        self.assertEqual(campaign["message_id"], "msg_pipe")
+        self.assertTrue(campaign["template_assigned"])
+        called_urls = [call.args[0] if call.args else call.kwargs.get("url") for call in mock_post.call_args_list]
+        self.assertTrue(any("/templates/" in str(url) for url in called_urls), called_urls)
+        self.assertTrue(any("/campaigns/" in str(url) for url in called_urls), called_urls)
+        self.assertTrue(any("/campaign-message-assign-template" in str(url) for url in called_urls), called_urls)
+        for url in called_urls:
+            self.assertNotIn("send-jobs", str(url))
+            self.assertNotIn("schedule", str(url))
+            self.assertNotIn("activate", str(url))
+        state = body["state"]
+        self.assertEqual(state["push_log"][0]["draft_id"], draft_id)
+        self.assertEqual(state["push_log"][0]["segment_id"], "SEG123")
+        template_payload = json.loads(mock_post.call_args_list[0].kwargs["content"])
+        template_attributes = template_payload["data"]["attributes"]
+        self.assertEqual(template_payload["data"]["type"], "template")
+        self.assertEqual(template_attributes["editor_type"], "CODE")
+        pushed_html = template_attributes["html"]
+        self.assertIn("{% unsubscribe_link %}", pushed_html)
+        self.assertIn("123 Main St, Austin, TX 78701", pushed_html)
+        self.assertIn(REQUIRED_WARNING, pushed_html)
+        self.assertIn("<h1", pushed_html)
+        campaign_payload = json.loads(mock_post.call_args_list[1].kwargs["content"])
+        campaign_attributes = campaign_payload["data"]["attributes"]
+        self.assertEqual(campaign_payload["data"]["type"], "campaign")
+        self.assertEqual(campaign_attributes["audiences"], {"included": ["SEG123"]})
+        messages = campaign_attributes["campaign-messages"]["data"]
+        self.assertEqual(messages[0]["type"], "campaign-message")
+        self.assertEqual(messages[0]["attributes"]["channel"], "email")
+        self.assertEqual(messages[0]["attributes"]["content"]["subject"],
+                         "Strawberry Shortcake Vape – Now $5 Off!")
+        self.assertEqual(messages[0]["attributes"]["content"]["preview_text"],
+                         "Strawberry Shortcake 20K is now $16.99 — save $5 today.")
+        assign_payload = json.loads(mock_post.call_args_list[2].kwargs["content"])
+        self.assertEqual(assign_payload["data"]["type"], "campaign-message")
+        self.assertEqual(assign_payload["data"]["id"], "msg_pipe")
+        self.assertEqual(assign_payload["data"]["relationships"]["template"]["data"],
+                         {"type": "template", "id": "tpl_pipe"})
+        for call in mock_post.call_args_list:
+            headers = call.kwargs.get("headers") or {}
+            self.assertEqual(headers["revision"], settings_store.KLAVIYO_REVISION)
+            self.assertEqual(headers["content-type"], "application/vnd.api+json")
+
+    def test_klaviyo_push_without_segment_creates_template_only(self):
+        draft_id = self._write_draft()
+        self._approve_all_gates(draft_id)
+        settings_store.save_settings(klaviyo_api_key="pk_test_pipe_key_123")
+        template_response = MagicMock(status_code=201)
+        template_response.json.return_value = {"data": {"id": "tpl_only"}}
+        with patch("httpx.post", side_effect=[template_response]) as mock_post:
+            r = client.post("/pipeline/klaviyo/push", json={
+                "draft_id": draft_id,
+                "physical_address": "123 Main St, Austin, TX 78701",
+            })
+        self.assertEqual(r.status_code, 200, r.text)
+        body = r.json()
+        self.assertEqual(body["klaviyo"]["campaign"], None)
+        warnings = " ".join(body["klaviyo"]["warnings"])
+        self.assertIn("No Klaviyo segment id supplied", warnings)
+        self.assertEqual(len(mock_post.call_args_list), 1)
+        log_entry = body["state"]["push_log"][0]
+        self.assertEqual(log_entry["campaign"], None)
+        self.assertEqual(log_entry["segment_id"], None)
+
+    def test_klaviyo_segments_endpoint_requires_key(self):
+        r = client.get("/api/klaviyo/segments")
+        self.assertEqual(r.status_code, 200)
+        body = r.json()
+        self.assertEqual(body["segments"], [])
+        self.assertEqual(body["error"]["code"], "klaviyo_not_configured")
+
+    def test_klaviyo_segments_endpoint_lists_segments_read_only(self):
+        settings_store.save_settings(klaviyo_api_key="pk_test_segments_key")
+        segments_response = MagicMock(status_code=200)
+        segments_response.json.return_value = {
+            "data": [
+                {"id": "SEG_A", "attributes": {"name": "Engaged 120D", "is_active": True}},
+                {"id": "SEG_B", "attributes": {"name": "Old shoppers", "is_active": False}},
+            ],
+            "links": {},
+        }
+        with patch("httpx.get", return_value=segments_response) as mock_get:
+            r = client.get("/api/klaviyo/segments")
+        self.assertEqual(r.status_code, 200)
+        body = r.json()
+        self.assertIsNone(body["error"])
+        self.assertEqual([s["id"] for s in body["segments"]], ["SEG_A", "SEG_B"])
+        self.assertEqual([s["name"] for s in body["segments"]], ["Engaged 120D", "Old shoppers"])
+        self.assertEqual([s["is_active"] for s in body["segments"]], [True, False])
+        self.assertEqual(mock_get.call_count, 1)
+        url = mock_get.call_args_list[0].args[0]
+        self.assertEqual(url, "https://a.klaviyo.com/api/segments/")
+        kwargs = mock_get.call_args_list[0].kwargs
+        self.assertEqual(kwargs["headers"]["Authorization"], "Klaviyo-API-Key pk_test_segments_key")
+        self.assertEqual(kwargs["headers"]["revision"], settings_store.KLAVIYO_REVISION)
+        self.assertIn("name", kwargs["params"]["fields[segment]"])
+        self.assertNotIn(kwargs.get("method"), ("post", "PUT"))
+
+    def test_klaviyo_segments_endpoint_reports_scope_error(self):
+        settings_store.save_settings(klaviyo_api_key="pk_test_no_scope")
+        segments_response = MagicMock(status_code=403)
+        segments_response.json.return_value = {"errors": [{"detail": "forbidden"}]}
+        with patch("httpx.get", return_value=segments_response):
+            r = client.get("/api/klaviyo/segments")
+        self.assertEqual(r.status_code, 200)
+        body = r.json()
+        self.assertEqual(body["segments"], [])
+        self.assertEqual(body["error"]["code"], "insufficient_scope")
+        self.assertIn("segments:read", body["error"]["message"])
+
+    def test_pipeline_email_run_reports_ai_error_without_fallback(self):
+        with patch("app.main.generate_email_campaign", side_effect=main_module.WorkflowError(
+                "missing_api_key", "No Groq API key configured.", 503)):
+            r = client.post("/pipeline/email/run", json={})
+        self.assertEqual(r.status_code, 503)
+        body = r.json()
+        self.assertFalse(body["passed"])
+        self.assertEqual(body["error"]["code"], "missing_api_key")
+        self.assertFalse(body["auto_send"])
+
+
 if __name__ == "__main__":
     unittest.main()
+

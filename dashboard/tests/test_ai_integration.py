@@ -25,7 +25,7 @@ from app.ai_client import AIError  # noqa: E402
 from app import ai_workflows  # noqa: E402
 from app.main import app  # noqa: E402
 from app.products_data import WARNING  # noqa: E402
-from app.settings_store import test_groq_connection  # noqa: E402
+from app import settings_store as settings_store_module  # noqa: E402
 from app.validators import validate_product_content_quality, validate_product_seo  # noqa: E402
 
 client = TestClient(app)
@@ -165,14 +165,14 @@ class AIClientTests(unittest.TestCase):
         resp = MagicMock(status_code=200)
         resp.json.return_value = {"data": [{"id": "llama-3.3-70b-versatile"}]}
         with patch("httpx.get", return_value=resp):
-            ok, msg = test_groq_connection(TEST_SETTINGS)
+            ok, msg = settings_store_module.test_groq_connection(TEST_SETTINGS)
         self.assertTrue(ok)
         self.assertIn("Key works", msg)
 
     def test_connection_invalid_key(self):
         resp = MagicMock(status_code=401)
         with patch("httpx.get", return_value=resp):
-            ok, msg = test_groq_connection(TEST_SETTINGS)
+            ok, msg = settings_store_module.test_groq_connection(TEST_SETTINGS)
         self.assertFalse(ok)
         self.assertIn("401", msg)
 
