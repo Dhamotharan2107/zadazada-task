@@ -1,0 +1,86 @@
+{% extends "_base.html" %}
+{% block title %}Product content check — Zada Studio{% endblock %}
+{% block content %}
+  <section class="workspace-section shell page-section">
+    <div class="section-heading workspace-heading">
+      <div>
+        <p class="eyebrow">{{ icons.icon('package') }} Product content</p>
+        <h2>Check product details and search content</h2>
+        <p>Choose a flavor and we’ll bring up its product details, search information and review checklist.</p>
+      </div>
+      <span class="time-note">{{ icons.icon('clock') }} Takes less than a minute</span>
+    </div>
+
+    <form method="post" action="/run" id="contentForm">
+      <input type="hidden" name="workflow" value="products">
+      <div class="editor-layout">
+        <div class="editor-main">
+          <fieldset id="productFields" class="task-fields">
+            <legend class="sr-only">Product content details</legend>
+            <div class="task-header">
+              <div class="task-title"><span class="task-icon product">{{ icons.icon('package') }}</span><div><span class="task-overline">PRODUCT CONTENT</span><h3>Product details and search content</h3></div></div>
+              <span class="filled-pill">{{ icons.icon('check-circle') }} Example filled in</span>
+            </div>
+            <p class="task-intro">Flavors belong to the same main product, so you won’t create duplicates. Pick the one you want to review.</p>
+
+            <div class="form-block">
+              <h4><span>1</span> Choose a product and flavor</h4>
+              <div class="field">
+                <label for="product_flavor">Product flavor</label>
+                <div class="select-wrap">
+                  <select id="product_flavor" name="product_flavor" aria-describedby="flavorHint">
+                    {% for p in parents %}
+                    <optgroup label="{{ p.line }}{% if not p.verified %} — VERIFY BEFORE GENERATION{% endif %}">
+                      {% for f in p.flavors %}
+                      <option value="{{ f }}" data-sku="{{ p.sku }}" {% if f == 'Polar Mint' %}selected{% endif %}>{{ f }}</option>
+                      {% endfor %}
+                    </optgroup>
+                    {% endfor %}
+                  </select>
+                  {{ icons.icon('chevron') }}
+                </div>
+                <span class="hint" id="flavorHint">{{ parents|length }} main products are included, with their flavors grouped under each one.</span>
+              </div>
+              <label class="confirmation-row source-confirmation" for="source_verified">
+                <input id="source_verified" name="source_verified" type="checkbox" checked>
+                <span><b>I’ve checked the product details against the manufacturer’s website</b><small>Not sure? Leave this unchecked and we’ll clearly flag it for review.</small></span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="review-sidebar" aria-labelledby="reviewSummaryTitle">
+          <div class="review-summary">
+            <span class="summary-icon">{{ icons.icon('shield') }}</span>
+            <p class="summary-overline">YOUR REVIEW</p>
+            <h3 id="reviewSummaryTitle">Product content</h3>
+            <p>We’ll check the product details and search content, then show you what needs a person.</p>
+            <div class="summary-divider"></div>
+            <h4>Your report will show</h4>
+            <ul class="report-promises">
+              <li>{{ icons.icon('check-circle') }} What looks good</li>
+              <li>{{ icons.icon('alert') }} What needs your attention</li>
+              <li>{{ icons.icon('users') }} What a person must approve</li>
+              <li>{{ icons.icon('download') }} Files you can download</li>
+            </ul>
+            <button class="button button-primary submit-button" type="submit">
+              <span class="button-label">Check this product</span>
+              <span class="button-spinner" aria-hidden="true"></span>
+              {{ icons.icon('arrow', 'button-arrow') }}
+            </button>
+            <button class="button button-quiet submit-button ai-generate-button" type="button" id="productAiButton" data-ai-generate="product">
+              <span class="button-label">Generate draft with AI</span>
+              <span class="button-spinner button-spinner-dark" aria-hidden="true"></span>
+            </button>
+            <span class="submit-note">{{ icons.icon('clock') }} Uses your configured Groq key. Draft only — never published automatically.</span>
+          </div>
+          <div class="safe-note">{{ icons.icon('lock') }} <p><b>You’re in safe draft mode.</b><br>Nothing will be emailed, uploaded, or published.</p></div>
+        </aside>
+      </div>
+    </form>
+
+    <div id="productAiResult" class="ai-result" hidden aria-live="polite"></div>
+
+    <p class="page-switch">Looking for an email campaign instead? <a href="/email-campaign">Open the email campaign page {{ icons.icon('arrow') }}</a></p>
+  </section>
+{% endblock %}

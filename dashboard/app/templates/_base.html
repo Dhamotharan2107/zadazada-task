@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Prepare and review email campaigns and product content with clear, plain-language checks.">
+<title>{% block title %}Zada Studio — Content checks made simple{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/styles.css?v=6">
+<script defer src="/static/js/app.js?v=6"></script>
+</head>
+<body class="home-page">
+{% import "_icons.html" as icons %}
+<a class="skip-link" href="#main">Skip to main content</a>
+{% include "_nav.html" %}
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <a class="nav-brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true"><span>Z</span>{{ icons.icon('sparkles', 'brand-spark') }}</span><span class="brand-text"><strong>Zada Studio</strong><small>Content checks made simple</small></span></a>
+    <p>Clear drafts. Clear checks. Clear next steps.</p>
+    <span class="footer-safe">{{ icons.icon('shield') }} Human approval always required</span>
+  </div>
+</footer>
+</body>
+</html>

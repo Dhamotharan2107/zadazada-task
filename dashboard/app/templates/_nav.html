@@ -1,0 +1,36 @@
+{% import "_icons.html" as icons %}
+<header class="site-nav">
+  <div class="nav-inner shell">
+    <a class="nav-brand" href="/" aria-label="Zada Studio home">
+      <span class="brand-mark" aria-hidden="true"><span>Z</span>{{ icons.icon('sparkles', 'brand-spark') }}</span>
+      <span class="brand-text"><strong>Zada Studio</strong><small>Content checks made simple</small></span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="primaryNav" aria-label="Main navigation">
+      {% if page == "report" %}
+        <a href="/">Home</a>
+        <a href="#next-steps">Next steps</a>
+        <a href="#summary">Results</a>
+        <a href="#details">Drafts</a>
+        <a href="/files">Files</a>
+        <a href="/settings">Settings</a>
+        <a class="nav-cta" href="/">Start a new check {{ icons.icon('arrow') }}</a>
+      {% else %}
+        <a href="/#how-it-works"{% if page == "home" %} aria-current="page"{% endif %}>How it works</a>
+        <a href="/email-campaign"{% if page == "email" %} aria-current="page"{% endif %}>Email campaign</a>
+        <a href="/product-content"{% if page == "products" %} aria-current="page"{% endif %}>Product content</a>
+        <a href="/safety-checks"{% if page == "checks" %} aria-current="page"{% endif %}>Safety checks</a>
+        <a href="/files"{% if page == "files" %} aria-current="page"{% endif %}>Files</a>
+        <a href="/approvals"{% if page == "approvals" %} aria-current="page"{% endif %}>Approvals</a>
+        <a href="/settings"{% if page == "settings" %} aria-current="page"{% endif %}>Settings</a>
+        <a class="nav-cta" href="/#start">Start a check {{ icons.icon('arrow') }}</a>
+      {% endif %}
+    </nav>
+
+    <span class="nav-status"><i></i> Safe draft mode</span>
+  </div>
+</header>

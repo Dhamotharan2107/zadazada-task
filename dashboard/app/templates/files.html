@@ -1,0 +1,36 @@
+{% extends "_base.html" %}
+{% block title %}Files and downloads — Zada Studio{% endblock %}
+{% block content %}
+  <section class="files-section shell page-files" id="downloads" aria-labelledby="downloadsTitle">
+    <div class="files-panel">
+      <div class="files-heading">
+        <p class="eyebrow light">{{ icons.icon('download') }} Finished examples</p>
+        <h2 id="downloadsTitle">Your files, ready when you are.</h2>
+        <p>Open a finished design, download a spreadsheet, or share the source files with your team.</p>
+        <a href="/#start" class="text-link-light">Check the content first {{ icons.icon('arrow') }}</a>
+      </div>
+      <div class="file-groups">
+        <article class="file-group">
+          <div class="file-group-title"><span class="file-group-icon">{{ icons.icon('mail') }}</span><div><h3>Email campaign</h3><p>Strawberry Shortcake price drop</p></div></div>
+          <a href="/downloads/email_mockup_html" target="_blank" rel="noopener" class="file-link"><span>{{ icons.icon('file') }} <span><b>Email design</b><small>Open the finished visual example</small></span></span>{{ icons.icon('external') }}</a>
+          <a href="/downloads/email_plain_text" class="file-link"><span>{{ icons.icon('file') }} <span><b>Email text</b><small>A simple text version to copy or share</small></span></span>{{ icons.icon('download') }}</a>
+          <a href="/downloads/test1_flow" class="file-link"><span>{{ icons.icon('list') }} <span><b>Campaign process map</b><small>See how the campaign comes together</small></span></span>{{ icons.icon('download') }}</a>
+          <a href="/downloads/approval_log" class="file-link"><span>{{ icons.icon('file') }} <span><b>Approval log</b><small>Gate status and recorded decisions (CSV)</small></span></span>{{ icons.icon('download') }}</a>
+          <a href="/downloads/campaign_results_template" class="file-link"><span>{{ icons.icon('file') }} <span><b>Campaign results template</b><small>Fill from Klaviyo after a human sends</small></span></span>{{ icons.icon('download') }}</a>
+          <a href="/approvals" class="file-link"><span>{{ icons.icon('shield') }} <span><b>Record a human approval</b><small>Pending gates stay pending until signed</small></span></span>{{ icons.icon('arrow') }}</a>
+        </article>
+        <article class="file-group">
+          <div class="file-group-title"><span class="file-group-icon product">{{ icons.icon('package') }}</span><div><h3>Product content</h3><p>Product details and search information</p></div></div>
+          <a href="/downloads/seo_sheet_xlsx" class="file-link"><span>{{ icons.icon('file') }} <span><b>Product content spreadsheet</b><small>Search titles, descriptions, and categories</small></span></span>{{ icons.icon('download') }}</a>
+          <a href="/downloads/bigcommerce_csv" class="file-link"><span>{{ icons.icon('file') }} <span><b>Store import file</b><small>For your store administrator to test</small></span></span>{{ icons.icon('download') }}</a>
+          <a href="/downloads/test2_flow" class="file-link"><span>{{ icons.icon('list') }} <span><b>Product process map</b><small>See how product content is prepared</small></span></span>{{ icons.icon('download') }}</a>
+          {% for d in [('raz', 'RAZ RYL Vue 70K'), ('lm', 'Lost Mary MT35000 Turbo'), ('geek', 'Geek Bar Pulse X2')] %}
+          <a href="/downloads/description_{{ d[0] }}" class="file-link"><span>{{ icons.icon('file') }} <span><b>{{ d[1] }} description</b><small>Product description HTML</small></span></span>{{ icons.icon('download') }}</a>
+          <a href="/downloads/schema_html_{{ d[0] }}" class="file-link"><span>{{ icons.icon('file') }} <span><b>{{ d[1] }} schema snippet</b><small>JSON-LD HTML snippet</small></span></span>{{ icons.icon('download') }}</a>
+          <a href="/downloads/plagiarism_{{ d[0] }}" class="file-link"><span>{{ icons.icon('file') }} <span><b>{{ d[1] }} originality report</b><small>Internal comparison report — not a Quetext score</small></span></span>{{ icons.icon('download') }}</a>
+          {% endfor %}
+        </article>
+      </div>
+    </div>
+  </section>
+{% endblock %}

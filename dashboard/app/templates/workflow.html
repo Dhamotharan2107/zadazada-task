@@ -1,0 +1,139 @@
+{% extends "_base.html" %}
+{% block title %}Approval Workflow Diagram — G1–G6{% endblock %}
+{% block content %}
+<style>
+  .wf-wrap{max-width:760px;margin:24px auto 0;display:flex;flex-direction:column;align-items:center}
+  .wf-node{width:100%;max-width:620px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;text-align:center;box-shadow:0 2px 6px rgba(15,34,30,.06);position:relative}
+  .wf-node b{display:block;font-size:16px;color:var(--ink);line-height:1.3}
+  .wf-node small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.4}
+  .wf-step{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--pine);color:#fff;font-size:13px;font-weight:700;margin-bottom:6px}
+  .wf-start{border-top:4px solid var(--pine)}
+  .wf-decision{border-top:4px solid var(--lake)}
+  .wf-approval{border-top:4px solid var(--warn)}
+  .wf-final{border-top:4px solid var(--pass)}
+  .wf-done{border-top:4px solid var(--pass);background:#F2FAF5}
+  .wf-done .wf-step{background:var(--pass)}
+  .wf-arrow{display:flex;flex-direction:column;align-items:center;color:var(--muted);font-size:22px;line-height:1;margin:6px 0}
+  .wf-arrow small{font-size:11px;color:var(--muted);margin-top:2px;max-width:320px;text-align:center}
+  .wf-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:620px}
+  .wf-branch{display:flex;flex-direction:column;align-items:center}
+  .wf-branch-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .wf-branch .wf-node{max-width:none}
+  .wf-gates{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+  .wf-gate{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;border:1px solid var(--line);background:#F6F9F8;color:var(--muted)}
+  .wf-gate.approved{background:var(--pass-bg);color:var(--pass);border-color:#B9E0CB}
+  .wf-gate.rejected{background:var(--fail-bg);color:var(--fail);border-color:#F0C2BC}
+  .wf-gate.pending{background:var(--warn-bg);color:var(--warn);border-color:#EED9A2}
+  .wf-legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:18px;font-size:12px;color:var(--muted)}
+  .wf-legend span{display:inline-flex;align-items:center;gap:6px}
+  .wf-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .wf-dot.approved{background:var(--pass)}
+  .wf-dot.pending{background:var(--warn)}
+  .wf-dot.rejected{background:var(--fail)}
+  @media (max-width:560px){
+    .wf-split{grid-template-columns:1fr}
+  }
+</style>
+
+<section class="workspace-section shell page-section">
+  <div class="section-heading workspace-heading">
+    <div>
+      <p class="eyebrow">{{ icons.icon('flow') }} Approval workflow diagram</p>
+      <h2>G1 through G6 human approval flow</h2>
+      <p>Follow the visual flow from knowledge page to final Klaviyo send. All six gates must be approved before any campaign is sent.</p>
+    </div>
+    <span class="time-note">{{ icons.icon('lock') }} Nothing is sent automatically</span>
+  </div>
+
+  <div class="wf-wrap">
+    <div class="wf-node wf-start">
+      <span class="wf-step">1</span>
+      <b>Start – Knowledge Page</b>
+      <small>Explains approval gates G1–G6 and how the workflow works</small>
+    </div>
+
+    <div class="wf-arrow">↓</div>
+
+    <div class="wf-node wf-decision">
+      <span class="wf-step">2</span>
+      <b>Choose your workflow</b>
+      <small>Email campaign or Product content</small>
+    </div>
+
+    <div class="wf-arrow">↓</div>
+
+    <div class="wf-split">
+      <div class="wf-branch">
+        <span class="wf-branch-label">Email path</span>
+        <div class="wf-node">
+          <b>Email Campaign Draft</b>
+          <small>AI-assist or manual draft</small>
+        </div>
+      </div>
+      <div class="wf-branch">
+        <span class="wf-branch-label">Product path</span>
+        <div class="wf-node">
+          <b>Product Content Draft</b>
+          <small>AI-assist or manual draft</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-arrow">↓</div>
+
+    <div class="wf-node">
+      <span class="wf-step">3</span>
+      <b>QA Check Page</b>
+      <small>Technical validation + heuristic warnings<br>Fix any failures and re-run QA</small>
+    </div>
+
+    <div class="wf-arrow">↓</div>
+
+    <div class="wf-node wf-approval">
+      <span class="wf-step">4</span>
+      <b>Human Approval Gates G1–G6</b>
+      <small>Record each gate decision via /approvals → approval_log.csv</small>
+      <div class="wf-gates">
+        {% for g in summary.gates %}
+        <span class="wf-gate {{ 'approved' if g.status == 'APPROVED' else ('rejected' if g.status == 'REJECTED' else 'pending') }}">{{ g.id }} {{ g.name }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="wf-arrow">↓ <small>All G1–G6 approved + CAN-SPAM address filled</small></div>
+
+    <div class="wf-node">
+      <span class="wf-step">5</span>
+      <b>Klaviyo Moving Page</b>
+      <small>Verify live Klaviyo segment counts and restricted-state exclusions</small>
+    </div>
+
+    <div class="wf-arrow">↓</div>
+
+    <div class="wf-node wf-final">
+      <span class="wf-step">6</span>
+      <b>G6 Final Send Approval</b>
+      <small>Named approver + timestamp recorded</small>
+    </div>
+
+    <div class="wf-arrow">↓</div>
+
+    <div class="wf-node wf-done">
+      <span class="wf-step">✓</span>
+      <b>Send / Schedule via Klaviyo</b>
+      <small>Campaign sent – approval log preserved</small>
+    </div>
+
+    <div class="wf-legend">
+      <span><i class="wf-dot approved"></i> Approved</span>
+      <span><i class="wf-dot pending"></i> Pending</span>
+      <span><i class="wf-dot rejected"></i> Rejected</span>
+    </div>
+  </div>
+
+  <p class="page-switch">
+    <a href="/approvals">Record a gate decision</a> ·
+    <a href="/">Return to home</a>
+  </p>
+</section>
+{% endblock %}

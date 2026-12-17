@@ -1,0 +1,110 @@
+{% extends "_base.html" %}
+{% block title %}Email campaign check — Zada Studio{% endblock %}
+{% block content %}
+  <section class="workspace-section shell page-section">
+    <div class="section-heading workspace-heading">
+      <div>
+        <p class="eyebrow">{{ icons.icon('mail') }} Email campaign</p>
+        <h2>Check an email campaign</h2>
+        <p>Start with the filled-in example. Change any detail and we’ll re-check it.</p>
+      </div>
+      <span class="time-note">{{ icons.icon('clock') }} Takes less than a minute</span>
+    </div>
+
+    <form method="post" action="/run" id="contentForm">
+      <input type="hidden" name="workflow" value="email">
+      <div class="editor-layout">
+        <div class="editor-main">
+          <fieldset id="emailFields" class="task-fields">
+            <legend class="sr-only">Email campaign details</legend>
+            <div class="task-header">
+              <div class="task-title"><span class="task-icon email">{{ icons.icon('mail') }}</span><div><span class="task-overline">EMAIL CAMPAIGN</span><h3>Strawberry Shortcake price drop</h3></div></div>
+              <span class="filled-pill">{{ icons.icon('check-circle') }} Example filled in</span>
+            </div>
+            <p class="task-intro">A ready-to-review email announcing a lower price. Use it as-is, or make the details your own.</p>
+
+            <div class="form-block">
+              <h4><span>1</span> Check the campaign details</h4>
+              <div class="field">
+                <label for="campaign_name">Campaign name <span class="optional">For your reference</span></label>
+                <input id="campaign_name" name="campaign_name" value="Strawberry Shortcake Price Drop" required autocomplete="off">
+                <span class="hint">A short name that helps you recognize this campaign.</span>
+              </div>
+              <div class="field">
+                <label for="product_name">Product name</label>
+                <input id="product_name" name="product_name" value="Strawberry Shortcake Fruitia X Fifty Bar 20K" required autocomplete="off">
+              </div>
+              <div class="two-col price-fields">
+                <div class="field">
+                  <label for="original_price">Original price</label>
+                  <div class="money-input"><span aria-hidden="true">$</span><input id="original_price" name="original_price" type="number" step="0.01" min="0" value="21.99" required aria-describedby="savingsMessage"></div>
+                </div>
+                <div class="field">
+                  <label for="discounted_price">New sale price</label>
+                  <div class="money-input"><span aria-hidden="true">$</span><input id="discounted_price" name="discounted_price" type="number" step="0.01" min="0" value="16.99" required aria-describedby="savingsMessage"></div>
+                </div>
+              </div>
+              <p class="savings-message" id="savingsMessage" aria-live="polite">{{ icons.icon('check-circle') }} <span data-savings-text>Customers save $5.00 (23%).</span></p>
+            </div>
+
+            <div class="form-block">
+              <h4><span>2</span> Add the sender’s mailing address</h4>
+              <div class="field">
+                <label for="physical_address">Physical mailing address <span class="optional">Required by CAN-SPAM before sending</span></label>
+                <input id="physical_address" name="physical_address" type="text" maxlength="180" autocomplete="street-address" placeholder="Real business street address, city, state, ZIP" aria-describedby="physicalAddressHint">
+                <span class="hint" id="physicalAddressHint">Use a real business street address — not a placeholder. We’ll include it in the footer preview and re-run the physical-address check. Leave it blank and the report will flag the missing address.</span>
+              </div>
+            </div>
+
+            <div class="form-block audience-block">
+              <h4><span>3</span> Choose who should receive it</h4>
+              <p class="field-intro">Select the customer groups to include. We’ll check that your choices make sense for this offer.</p>
+              <div class="audience-options">
+                <label class="audience-option"><input type="checkbox" name="segments" value="Engaged 120D" checked><span><b>Recently engaged customers</b><small>Opened or clicked an email in the last 120 days</small></span></label>
+                <label class="audience-option"><input type="checkbox" name="segments" value="Active on site" checked><span><b>Recent website visitors</b><small>People who have recently browsed your website</small></span></label>
+                <label class="audience-option"><input type="checkbox" name="segments" value="Potential Purchasers"><span><b>Potential customers</b><small>People who may be interested in buying</small></span></label>
+                <label class="audience-option"><input type="checkbox" name="segments" value="Recent Purchasers - 7 Days"><span><b>Bought in the last 7 days</b><small>We’ll flag this group for an extra price-drop review</small></span></label>
+              </div>
+              <label class="confirmation-row" for="exclude_unengaged">
+                <input id="exclude_unengaged" name="exclude_unengaged" type="checkbox" checked>
+                <span><b>Leave out people who haven’t engaged recently</b><small>Recommended to protect your sender reputation.</small></span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="review-sidebar" aria-labelledby="reviewSummaryTitle">
+          <div class="review-summary">
+            <span class="summary-icon">{{ icons.icon('shield') }}</span>
+            <p class="summary-overline">YOUR REVIEW</p>
+            <h3 id="reviewSummaryTitle">Email campaign</h3>
+            <p>We’ll check the offer, audience and wording, then show you what needs a person.</p>
+            <div class="summary-divider"></div>
+            <h4>Your report will show</h4>
+            <ul class="report-promises">
+              <li>{{ icons.icon('check-circle') }} What looks good</li>
+              <li>{{ icons.icon('alert') }} What needs your attention</li>
+              <li>{{ icons.icon('users') }} What a person must approve</li>
+              <li>{{ icons.icon('download') }} Files you can download</li>
+            </ul>
+            <button class="button button-primary submit-button" type="submit">
+              <span class="button-label">Check this campaign</span>
+              <span class="button-spinner" aria-hidden="true"></span>
+              {{ icons.icon('arrow', 'button-arrow') }}
+            </button>
+            <button class="button button-quiet submit-button ai-generate-button" type="button" id="emailAiButton" data-ai-generate="email">
+              <span class="button-label">Generate draft with AI</span>
+              <span class="button-spinner button-spinner-dark" aria-hidden="true"></span>
+            </button>
+            <span class="submit-note">{{ icons.icon('clock') }} Uses your configured Groq key. Draft only — never sent automatically.</span>
+          </div>
+          <div class="safe-note">{{ icons.icon('lock') }} <p><b>You’re in safe draft mode.</b><br>Nothing will be emailed, uploaded, or published.</p></div>
+        </aside>
+      </div>
+    </form>
+
+    <div id="emailAiResult" class="ai-result" hidden aria-live="polite"></div>
+
+    <p class="page-switch">Looking for a product instead? <a href="/product-content">Open the product content page {{ icons.icon('arrow') }}</a></p>
+  </section>
+{% endblock %}

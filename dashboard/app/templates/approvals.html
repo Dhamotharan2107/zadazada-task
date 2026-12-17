@@ -1,0 +1,111 @@
+{% extends "_base.html" %}
+{% block title %}Human approvals — Zada Studio{% endblock %}
+{% block content %}
+  <section class="workspace-section shell page-section">
+    <div class="section-heading workspace-heading">
+      <div>
+        <p class="eyebrow">{{ icons.icon('shield') }} Human approval log</p>
+        <h2>Approve drafts gate by gate</h2>
+        <p>Gates G1–G6 stay pending until a named reviewer records a decision. Nothing here sends email or publishes products.</p>
+      </div>
+      <span class="time-note">{{ icons.icon('lock') }} Local assessment demo</span>
+    </div>
+
+    {% if message %}
+    <div class="settings-alert {{ alert_type }}">{{ message }}</div>
+    {% endif %}
+    <div class="note">{{ demo_note }} No gate is pre-approved; original pending rows are preserved.</div>
+
+    <div class="approval-layout">
+      <div class="approval-card">
+        <h3>Gate status</h3>
+        <p class="approval-summary">
+          {% if summary.all_approved %}
+            <span class="badge PASS">All gates recorded approved</span>
+          {% else %}
+            <span class="badge REVIEW">Human approval pending: {{ summary.pending|join(', ') if summary.pending else '—' }}</span>
+          {% endif %}
+        </p>
+        <table class="matrix approval-table">
+          <thead><tr><th>Gate</th><th>Status</th><th>Latest record</th></tr></thead>
+          <tbody>
+          {% for g in summary.gates %}
+            <tr>
+              <td><b>{{ g.label }}</b></td>
+              <td><span class="badge {{ 'PASS' if g.status == 'APPROVED' else ('FAIL' if g.status == 'REJECTED' else 'REVIEW') }}">{{ g.status }}</span></td>
+              <td>
+                {% if g.record %}
+                  {{ g.record.reviewer_name }}{% if g.record.role %} ({{ g.record.role }}){% endif %} · {{ g.record.date }}{% if g.record.notes %}<br><small>{{ g.record.notes }}</small>{% endif %}
+                {% else %}
+                  <span class="muted">No decision recorded</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="approval-card">
+        <h3>Record a decision</h3>
+        <form method="post" action="/approvals" class="approval-form">
+          <div class="field">
+            <label for="approval_gate">Gate</label>
+            <select id="approval_gate" name="gate" required>
+              {% for g in gate_options %}
+              <option value="{{ g.id }}">{{ g.label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="approval_reviewer">Reviewer name</label>
+            <input id="approval_reviewer" name="reviewer_name" type="text" required maxlength="120" autocomplete="off" placeholder="Your full name">
+          </div>
+          <div class="field">
+            <label for="approval_role">Role <span class="optional">Optional</span></label>
+            <input id="approval_role" name="role" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Marketing lead">
+          </div>
+          <div class="field">
+            <label for="approval_decision">Decision</label>
+            <select id="approval_decision" name="decision" required>
+              {% for d in decisions %}
+              <option value="{{ d }}">{{ d.title() }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="approval_notes">Notes <span class="optional">Optional</span></label>
+            <textarea id="approval_notes" name="notes" rows="3" maxlength="1000"></textarea>
+          </div>
+          <button class="button button-primary submit-button" type="submit">
+            <span class="button-label">Record decision</span>
+            <span class="button-spinner" aria-hidden="true"></span>
+            {{ icons.icon('arrow', 'button-arrow') }}
+          </button>
+          <p class="submit-note">{{ icons.icon('lock') }} Human approval only. The dashboard never adds fake reviewer identities or auto-approves gates.</p>
+        </form>
+        {% if next_gate %}
+          <button class="button button-quiet" id="next-gate-btn" data-gate="{{ next_gate }}">
+            Move to next gate ({{ next_gate }})
+          </button>
+        {% else %}
+          <p class="muted">All gates are already recorded.</p>
+        {% endif %}
+        <p class="page-switch"><a href="/downloads/approval_log">Download approval log (CSV)</a> · <a href="/api/approvals">View JSON</a></p>
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          var btn = document.getElementById('next-gate-btn');
+          if (btn) {
+            btn.addEventListener('click', function() {
+              var select = document.getElementById('approval_gate');
+              if (select) {
+                select.value = btn.dataset.gate;
+              }
+            });
+          }
+        });
+        </script>
+      </div>
+    </div>
+  </section>
+{% endblock %}

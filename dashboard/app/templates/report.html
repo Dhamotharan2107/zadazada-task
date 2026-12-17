@@ -1,0 +1,302 @@
+{% extends "_base.html" %}
+{% block title %}QA report — Zada Studio{% endblock %}
+{% block content %}
+{% import "_icons.html" as icons %}
+<section class="report-page" id="report">
+  <div class="shell report-shell">
+    <header class="report-hero">
+      <div class="report-hero-top">
+        <div>
+          <p class="eyebrow">{{ icons.icon('shield') }} QA report ready</p>
+          <h1>Your QA report</h1>
+          <p class="report-lead">{{ description }}. <span>Generated {{ generated_at }}.</span></p>
+        </div>
+        <span class="time-note">{{ icons.icon('clock') }} Draft only</span>
+      </div>
+      <p class="report-safe-banner">{{ icons.icon('lock') }} <span><b>Drafts only.</b> Nothing sends email or publishes products automatically — a named person must approve every item first.</span></p>
+      <div class="report-stats" aria-label="Report totals">
+        <div class="report-stat"><b>{{ stats.tasks }}</b><span>Workflows run</span></div>
+        <div class="report-stat"><b>{{ stats.checks }}</b><span>Checks run</span></div>
+        <div class="report-stat pass"><b>{{ stats.pass }}</b><span>Pass</span></div>
+        <div class="report-stat review"><b>{{ stats.review }}</b><span>Need review</span></div>
+        <div class="report-stat fail"><b>{{ stats.fail }}</b><span>Fail</span></div>
+      </div>
+    </header>
+
+    <section class="report-section" id="summary" aria-labelledby="summaryTitle">
+      <div class="report-section-head">
+        <div>
+          <p class="eyebrow">At a glance</p>
+          <h2 id="summaryTitle">QA results at a glance</h2>
+        </div>
+        <div class="verdict-legend" aria-label="Verdict guide">
+          <span><i class="legend-dot pass"></i> <b>Pass</b> — technical checks passed</span>
+          <span><i class="legend-dot review"></i> <b>Needs review</b> — a person should read it</span>
+          <span><i class="legend-dot fail"></i> <b>Fail</b> — fix before use</span>
+        </div>
+      </div>
+      <div class="matrix-wrap report-matrix-wrap">
+        <table class="matrix">
+          <thead>
+            <tr><th>Workflow</th><th>Item</th><th>Technical QA (automated)</th><th>Human approval status</th></tr>
+          </thead>
+          <tbody>
+          {% for row in rows %}
+            <tr>
+              <td>{{ row.workflow }}</td>
+              <td class="sku">{{ row.item }}</td>
+              <td><a class="badge {{ row.technical_verdict }}" href="#{{ row.anchor }}">{{ row.technical_label }}</a></td>
+              <td><a class="badge {{ 'PASS' if row.human_status == 'APPROVED' else ('FAIL' if row.human_status == 'REJECTED' else 'REVIEW') }}" href="#{{ row.anchor }}">{{ row.human_label }}</a></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="report-toolbar" id="details">
+      <div>
+        <p class="eyebrow">Details by workflow</p>
+        <h2>Drafts and checks</h2>
+      </div>
+      <div class="report-tools">
+        <label class="report-filter"><input type="checkbox" id="only-issues"> Show only items that need attention</label>
+        <button class="button button-quiet report-expand" type="button" id="toggleReportDetails" aria-expanded="false">Expand all details</button>
+      </div>
+    </div>
+
+    {% for card in cards %}
+    <article class="product report-card" id="{{ card.id }}" data-worst="{{ card.verdict }}">
+      <header class="report-card-head">
+        <div class="report-card-title">
+          <p class="kicker">{{ card.workflow }}</p>
+          <h2>{{ card.title }}</h2>
+          <dl class="facts">
+            {% for label, value in card.facts %}
+            <div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+            {% endfor %}
+          </dl>
+          <p class="desc"><b>Source of truth:</b> {{ card.desc }}{% if card.source_url %} <a href="{{ card.source_url }}" target="_blank" rel="noopener">{{ card.source_url }}</a>{% endif %}</p>
+          {% if card.note %}<p class="report-note">{{ card.note }}</p>{% endif %}
+        </div>
+        <div class="report-card-verdicts">
+          <div class="report-verdict technical {{ card.technical_verdict }}">
+            <span class="report-verdict-label">Technical QA</span>
+            <strong>{{ verdict_label[card.technical_verdict] }}</strong>
+            <small>{{ verdict_help[card.technical_verdict] }}</small>
+          </div>
+          <div class="report-verdict human {{ 'pass' if card.human_approval.status == 'APPROVED' else ('fail' if card.human_approval.status == 'REJECTED' else 'warn') }}">
+            <span class="report-verdict-label">Human approval</span>
+            <strong>{{ card.human_approval.label }}</strong>
+          </div>
+        </div>
+      </header>
+
+      <div class="report-card-body">
+        <p class="report-status-line"><b>Technical QA:</b> <span class="badge {{ card.technical_verdict }}">{{ verdict_label[card.technical_verdict] }}</span> <span class="status-sep">·</span> <b>Human approval:</b> <span class="badge {{ 'PASS' if card.human_approval.status == 'APPROVED' else ('FAIL' if card.human_approval.status == 'REJECTED' else 'REVIEW') }}">{{ card.human_approval.label }}</span></p>
+        <p class="report-separation-note">Pending human gates are shown separately and do not change the technical QA result.</p>
+
+        {% if card.type == "error" %}
+        <div class="report-callout fail">
+          <span class="callout-icon">{{ icons.icon('alert') }}</span>
+          <div>
+            <b>We could not check this item</b>
+            <p>{{ card.error_message }}</p>
+          </div>
+        </div>
+        {% elif card.blockers %}
+        <div class="report-callout fail" role="status">
+          <span class="callout-icon">{{ icons.icon('alert') }}</span>
+          <div>
+            <b>Fix before this draft can pass</b>
+            <ul>
+              {% for b in card.blockers %}
+              <li>
+                <span>{{ b.summary }}</span>
+                {% if b.next_action %}<small>{{ b.next_action }}</small>{% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+            <div class="callout-actions">
+              {% if card.type == "email" %}<a class="button button-quiet callout-button" href="/email-campaign">Update email campaign {{ icons.icon('arrow') }}</a>{% endif %}
+              {% if card.type == "product" %}<a class="button button-quiet callout-button" href="/product-content">Update product content {{ icons.icon('arrow') }}</a>{% endif %}
+            </div>
+          </div>
+        </div>
+        {% elif card.technical_verdict == "REVIEW" %}
+        <div class="report-callout warn" role="status">
+          <span class="callout-icon">{{ icons.icon('alert') }}</span>
+          <div>
+            <b>{{ card.technical_warnings|length }} technical check{{ '' if card.technical_warnings|length == 1 else 's' }} need a person to review</b>
+            <p>Open the check groups below to see what was flagged. Warnings do not mean the draft failed.</p>
+          </div>
+        </div>
+        {% endif %}
+
+        <details class="report-disclosure report-checks-disclosure">
+          <summary>
+            <span class="disclosure-title">{{ icons.icon('shield') }} <span>QA checks</span></span>
+            <span class="disclosure-meta">
+              {% if card.technical_summary.fail %}<span class="badge fail">{{ card.technical_summary.fail }} fail</span>{% endif %}
+              {% if card.technical_summary.warn %}<span class="badge warn">{{ card.technical_summary.warn }} to review</span>{% endif %}
+              <span class="badge pass">{{ card.technical_summary.pass }} pass</span>
+              <span class="disclosure-hint">Open</span>{{ icons.icon('chevron') }}
+            </span>
+          </summary>
+          <div class="report-disclosure-body">
+            <p class="report-disclosure-note">Automated, heuristic and not-performed checks are labelled separately. Open a group to see each individual check and its details.</p>
+            {% for group in card.technical_check_groups %}
+            <details class="check-group" {% if group.worst == 'fail' %}open{% endif %}>
+              <summary>
+                <span class="check-group-title">{{ group.name }}</span>
+                <span class="check-group-meta">
+                  {% if group.counts.fail %}<span class="badge fail">{{ group.counts.fail }} fail</span>{% endif %}
+                  {% if group.counts.warn %}{% if group.not_performed == group.counts.warn %}<span class="badge warn">{{ group.not_performed }} not performed</span>{% else %}<span class="badge warn">{{ group.counts.warn }} to review</span>{% endif %}{% endif %}
+                  {% if group.counts.pass %}<span class="badge pass">{{ group.counts.pass }} pass</span>{% endif %}
+                  {{ icons.icon('chevron') }}
+                </span>
+              </summary>
+              <ul class="checks-list">
+                {% for c in group.checks %}
+                <li>
+                  <div class="row"><b>{{ c.display_name }}</b><span class="badge {{ c.status }}">{{ check_label[c.status] }}</span></div>
+                  <p class="sum"><small><b>{{ kind_label.get(c.kind, 'Automated check') }}</b></small> — {{ c.summary }}</p>
+                  {% if c.details %}
+                  <ul>{% for d in c.details %}<li>{{ d }}</li>{% endfor %}</ul>
+                  {% endif %}
+                </li>
+                {% endfor %}
+              </ul>
+            </details>
+            {% endfor %}
+            {% for group in card.human_check_groups %}
+            <details class="check-group check-group-human" {% if group.worst == 'fail' %}open{% endif %}>
+              <summary>
+                <span class="check-group-title">{{ icons.icon('users') }} {{ group.name }}</span>
+                <span class="check-group-meta">
+                  {% if group.counts.fail %}<span class="badge fail">{{ group.counts.fail }} rejected</span>{% endif %}
+                  {% if group.counts.warn and group.counts.pass == 0 %}<span class="badge warn">Pending</span>{% endif %}
+                  {% if group.counts.pass %}<span class="badge pass">{{ group.counts.pass }} approved</span>{% endif %}
+                  {{ icons.icon('chevron') }}
+                </span>
+              </summary>
+              <ul class="checks-list">
+                {% for c in group.checks %}
+                <li>
+                  <div class="row"><b>{{ c.display_name }}</b><span class="badge {{ c.status }}">{{ check_label[c.status] }}</span></div>
+                  <p class="sum"><small><b>{{ kind_label.get(c.kind, 'Human check') }}</b></small> — {{ c.summary }}</p>
+                  {% if c.details %}
+                  <ul>{% for d in c.details %}<li>{{ d }}</li>{% endfor %}</ul>
+                  {% endif %}
+                </li>
+                {% endfor %}
+              </ul>
+            </details>
+            {% endfor %}
+          </div>
+        </details>
+
+        {% if card.type != "error" %}
+        <details class="report-disclosure report-draft-disclosure">
+          <summary>
+            <span class="disclosure-title">{{ icons.icon('mail' if card.type == 'email' else 'package') }} <span>{{ 'Email draft preview' if card.type == 'email' else 'Product content preview' }}</span></span>
+            <span class="disclosure-meta"><span class="disclosure-hint">Open</span>{{ icons.icon('chevron') }}</span>
+          </summary>
+          <div class="report-disclosure-body">
+            <div class="mail report-draft">
+              {% if card.type == "email" %}
+                <h3>Subject line options</h3>
+                <ul class="subjects">
+                  {% for s in card.email.subjects %}
+                  <li><span><b>{{ s.id }}:</b> {{ s.text }}</span><span class="n">{{ s.characters }} characters</span></li>
+                  {% endfor %}
+                </ul>
+
+                <h3>Preview text</h3>
+                {% for p in card.email.previews %}
+                <p class="preview"><b>{{ p.id }}:</b> {{ p.text }}</p>
+                {% endfor %}
+
+                <h3>Email draft</h3>
+                <div class="body">
+                  <h4>{{ card.email.headline }}</h4>
+                  {% for section in card.email.body_sections %}
+                  <h4>{{ section.heading }}</h4>
+                  <p>{{ section.copy }}</p>
+                  {% endfor %}
+                  <div class="cta-row">
+                    <a class="cta" href="{{ card.email.cta.primary_url }}" target="_blank" rel="noopener">{{ card.email.cta.primary_label }}</a>
+                    <a class="inline-link" href="{{ card.email.cta.secondary_url }}" target="_blank" rel="noopener">{{ card.email.cta.secondary_label }} &rarr;</a>
+                  </div>
+                </div>
+                <p class="warning-box">{{ card.email.warning_exact }}</p>
+                <p class="desc" style="margin-top:8px">{{ card.email.compliance_footer }}</p>
+                {% if card.email.mailing_address %}<p class="desc" style="margin-top:4px"><b>Mailing address:</b> {{ card.email.mailing_address }}</p>{% endif %}
+                {% if card.email.address_note %}<p class="report-note">{{ card.email.address_note }}</p>{% endif %}
+
+              {% elif card.type == "product" %}
+                <h3>Meta title</h3>
+                <p class="preview">{{ card.product.meta_title }}</p>
+
+                <h3>Meta description</h3>
+                <p class="preview">{{ card.product.meta_description }}</p>
+
+                <h3>Variants ({{ card.product.variants|length }})</h3>
+                <ul class="variant-list">
+                  {% for v in card.product.variants %}
+                  <li><span>{{ v.flavor }}</span><span class="sku">{{ v.sku }}</span></li>
+                  {% endfor %}
+                </ul>
+
+                <h3>Locked manufacturer specs</h3>
+                <dl class="spec-grid">
+                  {% for label, value in card.product.specs %}
+                  <div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+                  {% endfor %}
+                </dl>
+
+                {% if card.product.keyword or card.product.collections %}
+                <h3>SEO placement</h3>
+                <ul class="meta-list">
+                  {% if card.product.keyword %}<li><b>Primary keyword:</b> {{ card.product.keyword }}</li>{% endif %}
+                  {% if card.product.collections %}<li><b>Collections:</b> {{ card.product.collections }}</li>{% endif %}
+                  {% if card.product.image_alt %}<li><b>Image alt text:</b> {{ card.product.image_alt }}</li>{% endif %}
+                </ul>
+                {% endif %}
+
+                <p class="report-note">{{ card.product.verified_note }}</p>
+                <p class="report-note">{{ card.product.keyword_note }}</p>
+                <p class="warning-box">{{ card.product.warning }}</p>
+                <p class="desc" style="margin-top:8px">{{ card.product.restricted_note }}</p>
+              {% endif %}
+            </div>
+          </div>
+        </details>
+        {% endif %}
+
+        {% if card.downloads %}
+        <div class="report-downloads">
+          <h3 class="downloads-title">Downloads for this item</h3>
+          <div class="downloads">
+            {% for d in card.downloads %}
+            <a href="{{ d.href }}" target="_blank" rel="noopener">{{ icons.icon('download') }} {{ d.label }}</a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+
+    <div class="report-cta" id="next-steps">
+      <div>
+        <b>Want to test another flavor or campaign?</b>
+        <p>Go back, change one field and run a fresh QA report.</p>
+      </div>
+      <a class="button button-primary" href="/">Run another check {{ icons.icon('arrow') }}</a>
+    </div>
+
+    <footer class="report-footnote">The source of truth is the locked product facts / manufacturer data. Anything not supported by that data is treated as an unsupported claim. Automated checks, heuristic checks and estimates are labelled separately; none replace human, legal, or external-service review.</footer>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "_base.html" %}
+{% block title %}Safety checks — Zada Studio{% endblock %}
+{% block content %}
+  <section class="page-head shell">
+    <div class="section-heading">
+      <p class="eyebrow">{{ icons.icon('shield') }} Built-in peace of mind</p>
+      <h2>The important checks, explained simply</h2>
+      <p>We look for common problems and make the results easy to understand. Automated checks help, but a person always makes the final decision.</p>
+    </div>
+  </section>
+
+  <section class="checks-section page-checks" id="checks" aria-labelledby="checksTitle">
+    <div class="shell">
+      <div class="info-grid">
+        <article><span class="info-icon">{{ icons.icon('users') }}</span><h3>Adults only</h3><p>Checks that the audience and content are restricted to adults aged 21 and over.</p><span class="check-tag">Audience safety</span></article>
+        <article><span class="info-icon">{{ icons.icon('alert') }}</span><h3>Required warning</h3><p>Looks for the exact nicotine warning wherever the product appears.</p><span class="check-tag">Required wording</span></article>
+        <article><span class="info-icon">{{ icons.icon('shield') }}</span><h3>No unsupported claims</h3><p>Flags health promises, quitting claims, or wording that says a product is safer.</p><span class="check-tag">Content safety</span></article>
+        <article><span class="info-icon">{{ icons.icon('search') }}</span><h3>Accurate details</h3><p>Checks that prices and product details match the approved source information.</p><span class="check-tag">Source accuracy</span></article>
+        <article><span class="info-icon">{{ icons.icon('globe') }}</span><h3>Shipping restrictions</h3><p>Highlights location restrictions that your team needs to confirm before use.</p><span class="check-tag">Needs confirmation</span></article>
+        <article><span class="info-icon">{{ icons.icon('check-circle') }}</span><h3>Human approval</h3><p>Keeps a person in control. Nothing is sent or published automatically.</p><span class="check-tag">Final sign-off</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works shell page-faq" aria-labelledby="helpTitle">
+    <div class="section-heading">
+      <p class="eyebrow">Good to know</p>
+      <h2 id="helpTitle">Questions? You’re not alone.</h2>
+      <p>Here are the things most people want to know before they start.</p>
+    </div>
+    <div class="faq-list">
+      <details><summary>Do I need technical experience? {{ icons.icon('chevron') }}</summary><p>No. The examples are already filled in, and every result includes a plain-language explanation. You only need to choose what to review and follow the next steps.</p></details>
+      <details><summary>Will this send emails or change my store? {{ icons.icon('chevron') }}</summary><p>No. This workspace only prepares and checks drafts. It cannot send emails or publish products. A person must review and approve everything first.</p></details>
+      <details><summary>What does “Needs review” mean? {{ icons.icon('chevron') }}</summary><p>It means an automated check did not find a hard error, but a person still needs to confirm something—for example, manufacturer details, shipping rules, or final approval.</p></details>
+      <details><summary>Which file should I download? {{ icons.icon('chevron') }}</summary><p>Start with the email design to view the campaign, or the product content spreadsheet to review product information. The store import file is intended for your store administrator.</p></details>
+    </div>
+  </section>
+
+  <div class="shell page-cta">
+    <a class="button button-primary" href="/#start">Start a check {{ icons.icon('arrow') }}</a>
+    <a class="button button-quiet" href="/files">See finished files</a>
+  </div>
+{% endblock %}

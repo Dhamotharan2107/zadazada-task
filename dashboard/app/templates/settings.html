@@ -1,0 +1,124 @@
+{% extends "_base.html" %}
+{% block title %}Settings — Zada Studio{% endblock %}
+{% block content %}
+  <section class="workspace-section shell page-section settings-page">
+    <div class="section-heading">
+      <p class="eyebrow">{{ icons.icon('shield') }} Workspace settings</p>
+      <h2>Provider settings</h2>
+      <p>Connect Groq for AI draft generation and Klaviyo for read-only email platform checks. Keys are stored only on this server and are never shown back in full.</p>
+    </div>
+
+    {% if message %}
+    <p class="settings-alert {{ alert_type }}" role="status">{{ message }}</p>
+    {% endif %}
+
+    <div class="settings-layout">
+      <div class="settings-stack">
+        <form method="post" action="/settings" class="settings-card">
+          <div class="task-header">
+            <div class="task-title"><span class="task-icon email">{{ icons.icon('layers') }}</span><div><span class="task-overline">GROQ</span><h3>AI generation connection</h3></div></div>
+            {% if has_saved_key %}
+            <span class="filled-pill">{{ icons.icon('check-circle') }} Key saved</span>
+            {% else %}
+            <span class="filled-pill settings-empty">No key saved yet</span>
+            {% endif %}
+          </div>
+          <p class="task-intro">Used for the “Generate draft with AI” buttons. Outputs are drafts only and require human approval.</p>
+
+          <div class="field">
+            <label for="groq_api_key">Groq API key</label>
+            <input id="groq_api_key" name="groq_api_key" type="password" autocomplete="off"
+                   placeholder="{% if current_key_mask %}Saved: {{ current_key_mask }} — type a new key to replace it{% else %}gsk_...{% endif %}">
+            <span class="hint">Create a key at console.groq.com/keys. Leave blank to keep the saved key.</span>
+          </div>
+
+          <div class="field">
+            <label for="groq_model">Model</label>
+            <input id="groq_model" name="groq_model" type="text" value="{{ current_model }}" list="groqModels" autocomplete="off" required>
+            <datalist id="groqModels">
+              {% for m in suggested_models %}<option value="{{ m }}"></option>{% endfor %}
+            </datalist>
+            <span class="hint">Pick a suggested model or type any model ID available to your Groq account.</span>
+          </div>
+
+          {% if has_saved_key %}
+          <label class="confirmation-row" for="clear_key">
+            <input id="clear_key" name="clear_key" type="checkbox">
+            <span><b>Remove the saved Groq API key</b><small>The model choice and Klaviyo key will be kept.</small></span>
+          </label>
+          {% endif %}
+
+          <div class="settings-actions">
+            <button class="button button-primary submit-button" type="submit">
+              <span class="button-label">Save Groq settings</span>
+              <span class="button-spinner" aria-hidden="true"></span>
+              {{ icons.icon('arrow', 'button-arrow') }}
+            </button>
+            <a class="button button-quiet" href="/settings">Reset form</a>
+          </div>
+        </form>
+
+        <form method="post" action="/settings" class="settings-card" id="klaviyo-settings">
+          <div class="task-header">
+            <div class="task-title"><span class="task-icon email">{{ icons.icon('mail') }}</span><div><span class="task-overline">KLAVIYO</span><h3>Email platform connection</h3></div></div>
+            {% if has_saved_klaviyo_key %}
+            <span class="filled-pill">{{ icons.icon('check-circle') }} Key saved</span>
+            {% else %}
+            <span class="filled-pill settings-empty">No key saved yet</span>
+            {% endif %}
+          </div>
+          <p class="task-intro">Store a Klaviyo private API key for read-only connection and account checks. This dashboard never sends campaigns, activates flows, or changes Klaviyo data.</p>
+
+          <div class="field">
+            <label for="klaviyo_api_key">Klaviyo private API key</label>
+            <input id="klaviyo_api_key" name="klaviyo_api_key" type="password" autocomplete="off"
+                   placeholder="{% if current_klaviyo_key_mask %}Saved: {{ current_klaviyo_key_mask }} — type a new key to replace it{% else %}pk_...{% endif %}">
+            <span class="hint">Create a private API key in Klaviyo under Settings → API keys. Read-only scopes are enough for the connection test. Leave blank to keep the saved key.</span>
+          </div>
+
+          {% if has_saved_klaviyo_key %}
+          <label class="confirmation-row" for="clear_klaviyo_key">
+            <input id="clear_klaviyo_key" name="clear_klaviyo_key" type="checkbox">
+            <span><b>Remove the saved Klaviyo API key</b><small>Your Groq settings will be kept.</small></span>
+          </label>
+          {% endif %}
+
+          <div class="settings-actions">
+            <button class="button button-primary submit-button" type="submit">
+              <span class="button-label">Save Klaviyo settings</span>
+              <span class="button-spinner" aria-hidden="true"></span>
+              {{ icons.icon('arrow', 'button-arrow') }}
+            </button>
+            <a class="button button-quiet" href="/settings">Reset form</a>
+          </div>
+          <p class="submit-note settings-inline-note">{{ icons.icon('lock') }} Read-only test uses Klaviyo API revision {{ klaviyo_revision }}. No send or publish endpoint exists in this dashboard.</p>
+        </form>
+      </div>
+
+      <aside class="review-sidebar">
+        <div class="review-summary">
+          <span class="summary-icon">{{ icons.icon('shield') }}</span>
+          <p class="summary-overline">CURRENT SETTINGS</p>
+          <h3>What’s saved</h3>
+          <dl class="settings-facts">
+            <div><dt>Groq API key</dt><dd>{% if has_saved_key %}{{ current_key_mask }}{% else %}Not set{% endif %}</dd></div>
+            <div><dt>Groq model</dt><dd>{{ current_model }}</dd></div>
+            <div><dt>Klaviyo API key</dt><dd>{% if has_saved_klaviyo_key %}{{ current_klaviyo_key_mask }}{% else %}Not set{% endif %}</dd></div>
+            <div><dt>Klaviyo access</dt><dd>Read-only connection test</dd></div>
+            <div><dt>Storage</dt><dd>dashboard/.settings.json</dd></div>
+          </dl>
+          <div class="summary-divider"></div>
+          <form method="post" action="/settings/test" class="settings-test-form">
+            <input type="hidden" name="provider" value="groq">
+            <button class="button button-quiet settings-test-button" type="submit">Test Groq connection</button>
+          </form>
+          <form method="post" action="/settings/test" class="settings-test-form">
+            <input type="hidden" name="provider" value="klaviyo">
+            <button class="button button-quiet settings-test-button" type="submit">Test Klaviyo connection</button>
+          </form>
+          <div class="safe-note">{{ icons.icon('lock') }} <p><b>Keys stay on the server.</b><br>They are not added to downloads or reports, and the settings file is git-ignored.</p></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+{% endblock %}

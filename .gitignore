@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+
+# Local dashboard settings (Groq API key)
+dashboard/.settings.json
+
+# AI-generated draft outputs
+dashboard/generated/

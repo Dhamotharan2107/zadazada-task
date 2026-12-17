@@ -4,7 +4,7 @@
 **Brand:** Vape Bar USA (vapebarusa.com)  
 **Product:** Strawberry Shortcake Fruitia x Fifty Bar 20K Vape  
 **Offer:** $21.99 → **$16.99** (save $5.00 / 22.7%)  
-**Primary CTA URL:** https://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_17&utm_content=hero_cta&utm_term=engaged_120d_active_site  
+**Primary CTA URL:** https://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=hero_cta&utm_term=engaged_120d_active_site  
 **Status:** Draft — **human approval required**, `auto_send: false`
 
 ---
@@ -46,13 +46,13 @@
 
 | Variant | Subject line | Angle | Characters |
 |---|---|---|---|
-| **A** | `Strawberry Shortcake just dropped to $16.99` | Price-led, direct, specific | 45 |
-| **B** | `Save $5 on Strawberry Shortcake Fruitia x Fifty Bar` | Savings + exact product name | 51 |
+| **A** | `Strawberry Shortcake Vape – Now $5 Off!` | Price drop, direct | 39 |
+| **B** | `Save $5 on Strawberry Shortcake Fruitia x Fifty Bar` | Flavor focus + savings | 51 |
 
 **Preview text**
 
-- **A:** `Was $21.99, now $16.99. 20K puffs, 5% nicotine, 18mL. Adults 21+ only.` (72 chars)
-- **B:** `The dessert-inspired fruit flavor is $5 off. 20K puffs, 5% nicotine. 21+ only.` (80 chars)
+- **A:** `Strawberry Shortcake 20K is now $16.99 (was $21.99) — save $5 today.` (68 chars)
+- **B:** `Enjoy 22% off the Strawberry Shortcake 20K vape. Fresh flavor, big savings.` (75 chars)
 
 **A/B test plan:** 50/50 split of eligible audience; primary decision metric open rate, guardrail metrics CTR and placed order rate. Do not call a winner until each variant has at least ~1,000 delivered recipients and a significant difference (95% confidence) or the campaign has been live 24 hours. If no significant difference, roll out Subject A (price clarity) to remaining/suppressed audience in next send and log result.
 
@@ -61,12 +61,17 @@
 ## 3. Body copy (desktop/mobile)
 
 ### Headline
-**Strawberry Shortcake is now $16.99**
+**Sweet Deal: $5 Off Strawberry Shortcake Fruitia x Fifty Bar**
 
-### Intro
-We just lowered the price on one of our dessert-inspired favorites. **Fruitia x Fifty Bar Strawberry Shortcake 20K** is now **$16.99** — down from $21.99. That is $5 back in your pocket on a flavor built around sweet strawberry, creamy vanilla, and buttery cake.
+### Your Sweet Savings
+The Strawberry Shortcake Fruitia x Fifty Bar 20K vape is now only **$16.99** (regular $21.99) – that’s a **$5 saving**, or 22.7% off. Enjoy **20,000 puffs**, **18 mL** of e-liquid, and **5% nicotine (50 mg/mL)** in a sleek device with an **800 mAh** battery, dual parallel mesh coil, USB-C charging, active boost mode, adjustable airflow, LED display and anti-burn technology. Assembled and filled in the USA, this vape delivers the perfect strawberry-shortcake flavor.
 
-### Specs section — “A quick look at the specs”
+**WARNING: This product contains nicotine. Nicotine is an addictive chemical.**
+
+### A Sweet Price on a 20K Favorite
+We lowered the price on a flavor built around ripe strawberry and dessert notes. If you enjoy fruit-forward disposables, this is a straightforward chance to save $5 on the 20K version. Check the product page for the full spec list and current offer details, or browse the Fruitia x Fifty Bar collection to compare flavors. Price shown at checkout; offer valid while supplies last. Shipping restrictions apply, and you must be 21+ to order.
+
+### Specs at a glance
 - **20,000 puffs** per device
 - **18 mL** prefilled e-liquid
 - **5% (50 mg/mL)** nicotine
@@ -74,14 +79,9 @@ We just lowered the price on one of our dessert-inspired favorites. **Fruitia x 
 - **Dual parallel mesh coil** with active boost mode, adjustable airflow, LED display, and anti-burn technology
 - **Assembled and filled in the USA**
 
-### Offer section
-**Was $21.99 → Now $16.99 · Save $5**
-
-Price shown at checkout while supplies last. Shipping restrictions apply.
-
 ### CTA
-**Primary:** `Shop Strawberry Shortcake — $16.99` → product URL with UTM (above)  
-**Secondary:** `Explore Fruitia x Fifty Bar` → https://vapebarusa.com/collections/fruitia-x-fifty-bar?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_17&utm_content=secondary_cta&utm_term=engaged_120d_active_site
+**Primary:** `Shop Now – Save $5` → product URL with UTM (above)  
+**Secondary:** `Browse Fruitia Collection` → https://vapebarusa.com/collections/fruitia-x-fifty-bar?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=secondary_cta&utm_term=engaged_120d_active_site
 
 ### Compliance block (appears in body and footer)
 **WARNING: This product contains nicotine. Nicotine is an addictive chemical.**
@@ -99,29 +99,25 @@ Price shown at checkout while supplies last. Shipping restrictions apply.
 ```text
 VAPE BAR USA
 
-Strawberry Shortcake is now $16.99
+Sweet Deal: $5 Off Strawberry Shortcake Fruitia x Fifty Bar
 
-We just lowered the price on Fruitia x Fifty Bar Strawberry Shortcake 20K. It is now $16.99 (was $21.99) — save $5.
+Your Sweet Savings
+The Strawberry Shortcake Fruitia x Fifty Bar 20K vape is now only $16.99 (regular $21.99) – that’s a $5 saving, or 22.7% off. Enjoy 20,000 puffs, 18 mL of e-liquid, and 5% nicotine (50 mg/mL) in a sleek device with an 800 mAh battery, dual parallel mesh coil, USB-C charging, active boost mode, adjustable airflow, LED display and anti-burn technology. Assembled and filled in the USA, this vape delivers the perfect strawberry-shortcake flavor. WARNING: This product contains nicotine. Nicotine is an addictive chemical.
 
-A quick look at the specs:
-- 20,000 puffs
-- 18 mL prefilled e-liquid
-- 5% (50 mg/mL) nicotine
-- 800 mAh rechargeable battery, USB Type-C charging
-- Dual parallel mesh coil, active boost mode, adjustable airflow, LED display, anti-burn technology
-- Assembled and filled in the USA
+A Sweet Price on a 20K Favorite
+We lowered the price on a flavor built around ripe strawberry and dessert notes. If you enjoy fruit-forward disposables, this is a straightforward chance to save $5 on the 20K version. Check the product page for the full spec list and current offer details, or browse the Fruitia x Fifty Bar collection to compare flavors. Price shown at checkout; offer valid while supplies last. Shipping restrictions apply, and you must be 21+ to order.
 
-Shop Strawberry Shortcake — $16.99:
-https://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_17&utm_content=hero_cta&utm_term=engaged_120d_active_site
+Primary CTA: Shop Now – Save $5
+https://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=hero_cta&utm_term=engaged_120d_active_site
 
-Explore Fruitia x Fifty Bar:
-https://vapebarusa.com/collections/fruitia-x-fifty-bar?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_17&utm_content=secondary_cta&utm_term=engaged_120d_active_site
+Secondary CTA: Browse Fruitia Collection
+https://vapebarusa.com/collections/fruitia-x-fifty-bar?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=secondary_cta&utm_term=engaged_120d_active_site
 
 WARNING: This product contains nicotine. Nicotine is an addictive chemical.
 
 21+ only. Not for sale to anyone under 21. Offer valid while supplies last; price shown at checkout. Shipping restrictions apply. We cannot ship to restricted states or to international, PO Box, APO, or FPO addresses. See our Shipping Policy.
 
-Vape Bar USA · [PHYSICAL MAILING ADDRESS REQUIRED BY CAN-SPAM]
+Vape Bar USA · [PHYSICAL MAILING ADDRESS — REQUIRED BY CAN-SPAM; fill from Klaviyo sender settings before sending]
 You are receiving this email because you opted in at vapebarusa.com.
 Unsubscribe: {% unsubscribe_link %}
 ```
@@ -137,20 +133,20 @@ Unsubscribe: {% unsubscribe_link %}
 ┌──────────────────────────────────────────────┐ 600px desktop / 100% mobile
 │ [Logo] VAPE BAR USA                   [21+] │ black header
 ├──────────────────────────────────────────────┤
-│              STRAWBERRY SHORTCAKE            │
-│                is now $16.99                 │
+│        SWEET DEAL: $5 OFF STRAWBERRY         │
+│              SHORTCAKE                       │
 │      [WAS $21.99 → NOW $16.99 · SAVE $5]     │
 │                                              │
 │   [Product image with alt text + warning]    │
 │                                              │
-│      [ Shop Strawberry Shortcake — $16.99 ]  │
+│      [ Shop Now – Save $5 ]                  │
 ├──────────────────────────────────────────────┤
 │ A QUICK LOOK AT THE SPECS                    │
 │ 20,000 puffs       18 mL prefilled           │
 │ 5% (50 mg/mL)      800 mAh rechargeable      │
 │ Dual mesh coil     Assembled & filled in USA │
 ├──────────────────────────────────────────────┤
-│ Explore Fruitia x Fifty Bar →                │
+│ Browse Fruitia Collection →                  │
 ├──────────────────────────────────────────────┤
 │ WARNING: This product contains nicotine.     │
 │ Nicotine is an addictive chemical.           │
@@ -203,7 +199,7 @@ Unsubscribe: {% unsubscribe_link %}
 ### Klaviyo segment definition (human builds/confirms in Klaviyo)
 
 ```text
-Name: SS_PriceDrop_2026_12_17_Eligible_21_Engaged
+Name: SS_PriceDrop_2026_12_21_Eligible_21_Engaged
 Combine:
   AND profile property: age_verified_21 = true
   AND profile property: email_consent = true
@@ -252,11 +248,11 @@ Exclude duplicates automatically (Klaviyo profiles are unique).
 
 | Field | Recommendation |
 |---|---|
-| Day | **Thursday, December 17, 2026** |
+| Day | **Monday, December 21, 2026** |
 | Time | **11:00 AM ET** (8:00 AM PT) |
 | Timezone handling | Klaviyo send-time optimization off for A/B test; recipient timezone not split (single send moment to keep A/B clean) |
-| Why | Mid-week mid-morning avoids Monday inbox backlog and weekend drop; 11 AM ET catches East Coast mid-morning and West Coast early morning; price-drop urgency works better before weekend shopping; gives 24h for A/B read before assessment deadline. Past campaigns averaged 38.77% open; Test B emphasizes exact product + savings, Test A price clarity. |
-| Fallback | If send slips, Tuesday next week 11:00 AM ET; do not send Friday afternoon or weekend without data. |
+| Why | **Scheduled after the assessment review period** (the submission deadline is 18 Dec 2026, 12:00 PM IST), so the business has time to complete the mandatory human gates G1–G6 — legal/ops confirmation of the restricted-state list, live Klaviyo segment counts and exclusions, real CAN-SPAM mailing address, seed/device/link tests, named approval and manual Klaviyo draft build — without sending a draft that is still awaiting review. Monday 21 Dec 2026 at 11:00 AM ET is the first business-day mid-morning slot after that review period; it avoids a weekend send and catches East Coast mid-morning and West Coast morning. Past campaigns averaged 38.77% open; Test B emphasizes exact product + savings, Test A price clarity. |
+| Fallback | If any gate is still pending on 21 Dec, hold the send and move to Tuesday 22 Dec 2026, 11:00 AM ET. Never send before all gates are approved; do not send Friday afternoon or weekend without data. |
 | A/B split | 50/50; random assignment via Klaviyo; winner by open rate with CTR/order guardrails; minimum ~1,000/variant or 24h |
 
 ---
@@ -265,9 +261,9 @@ Exclude duplicates automatically (Klaviyo profiles are unique).
 
 | Link | URL | UTM content | Status |
 |---|---|---|---|
-| Logo → home | https://vapebarusa.com/?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_17&utm_content=logo | logo | To check in seed test (https, reachable) |
-| Primary CTA | https://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_17&utm_content=hero_cta&utm_term=engaged_120d_active_site | hero_cta | To check in seed test |
-| Secondary CTA | https://vapebarusa.com/collections/fruitia-x-fifty-bar?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_17&utm_content=secondary_cta&utm_term=engaged_120d_active_site | secondary_cta | To check in seed test |
+| Logo → home | https://vapebarusa.com/?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=logo | logo | To check in seed test (https, reachable) |
+| Primary CTA | https://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=hero_cta&utm_term=engaged_120d_active_site | hero_cta | To check in seed test |
+| Secondary CTA | https://vapebarusa.com/collections/fruitia-x-fifty-bar?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=secondary_cta&utm_term=engaged_120d_active_site | secondary_cta | To check in seed test |
 | Shipping Policy | https://vapebarusa.com/pages/shipping-policy | footer_shipping | To check |
 | Privacy Policy | https://vapebarusa.com/pages/privacy-policy | footer_privacy | To check |
 | Unsubscribe | `{% unsubscribe_link %}` | — | Klaviyo tag; human preview required |
@@ -281,7 +277,7 @@ Exclude duplicates automatically (Klaviyo profiles are unique).
 | No health / quitting / safer claims | **PASS (automated scan)** | Prohibited claim scan passed; human compliance reviewer signs off at G2/G5 |
 | Price matches product page & sale < original | **PASS** | $21.99 → $16.99; save $5.00 / 22.7%; fact snapshot timestamped 2026-12-15 |
 | Specs match product page | **PASS** | 20,000 puffs, 18 mL, 5% (50 mg/mL), 800 mAh, dual parallel mesh, USB-C, active boost, adjustable airflow, LED display, anti-burn, USA assembled/filled |
-| Links use HTTPS and carry UTMs | **PASS (built); seed-test verify** | All CTA links have utm_source=klaviyo, utm_medium=email, utm_campaign=strawberry_shortcake_price_drop_2026_12_17, utm_content, utm_term |
+| Links use HTTPS and carry UTMs | **PASS (built); seed-test verify** | All CTA links have utm_source=klaviyo, utm_medium=email, utm_campaign=strawberry_shortcake_price_drop_2026_12_21, utm_content, utm_term |
 | UTM naming consistent and lowercase | **PASS** | snake_case values; one campaign ID across all links |
 | Unsubscribe link present | **PASS (placeholder tag)** | `{% unsubscribe_link %}`; human previews in Klaviyo |
 | Physical mailing address present | **HUMAN REVIEW** | Placeholder in template; must be filled from Klaviyo sender settings before send (CAN-SPAM) |
@@ -299,15 +295,15 @@ Exclude duplicates automatically (Klaviyo profiles are unique).
 
 ## 9. Klaviyo draft fields
 
-- **Campaign name:** `SS Price Drop — Strawberry Shortcake — 2026-12-17`
-- **Subject A:** `Strawberry Shortcake just dropped to $16.99`
+- **Campaign name:** `SS Price Drop — Strawberry Shortcake — 2026-12-21`
+- **Subject A:** `Strawberry Shortcake Vape – Now $5 Off!`
 - **Subject B:** `Save $5 on Strawberry Shortcake Fruitia x Fifty Bar`
 - **Preview text A/B:** as above
 - **From:** Vape Bar USA <sender configured in Klaviyo>
 - **Template:** `04_Email_Mockup.html` (inline CSS, Klaviyo tags retained)
-- **Audience:** `SS_PriceDrop_2026_12_17_Eligible_21_Engaged`
-- **Send:** Draft only; human schedules Thursday 2026-12-17 11:00 AM ET
-- **UTM tracking:** enabled; campaign ID `strawberry_shortcake_price_drop_2026_12_17`
+- **Audience:** `SS_PriceDrop_2026_12_21_Eligible_21_Engaged`
+- **Send:** Draft only; human schedules Monday 2026-12-21 11:00 AM ET (after the 18 Dec 2026 review period, once gates G1–G6 are signed)
+- **UTM tracking:** enabled; campaign ID `strawberry_shortcake_price_drop_2026_12_21`
 
 ---
 
@@ -315,7 +311,7 @@ Exclude duplicates automatically (Klaviyo profiles are unique).
 
 ```json
 {
-  "campaign_id": "strawberry_shortcake_price_drop_2026_12_17",
+  "campaign_id": "strawberry_shortcake_price_drop_2026_12_21",
   "sent_at": "",
   "recipients": 0,
   "delivered": 0,

@@ -5,3 +5,10 @@ G3 Design,,,,PENDING,
 G4 Segment & states,,,,PENDING,
 G5 QA sign-off,,,,PENDING,
 G6 Final send,,,,PENDING,
+G1 Brief & facts,Test Reviewer,,2026-12-16T13:01:35Z,APPROVED,Brief and facts verified - product facts match manufacturer data
+G2 Copy,Test Reviewer,,2026-12-16T13:01:35Z,APPROVED,"Copy checked - brand phrases present, American English, we/you tone"
+G3 Design,as,as,2026-12-17T07:32:52Z,APPROVED,
+G1 Brief & facts,asS,as,2026-12-17T07:33:04Z,APPROVED,
+G4 Segment & states,sas,,2026-12-17T07:33:10Z,APPROVED,
+G5 QA sign-off,as,,2026-12-17T07:33:13Z,APPROVED,
+G6 Final send,as,,2026-12-17T07:33:16Z,APPROVED,

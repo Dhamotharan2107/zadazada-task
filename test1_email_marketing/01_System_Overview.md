@@ -42,8 +42,9 @@ The finished run in this folder is for the supplied campaign:
 5. **Send timing planner**
    - Recommends day/time with timezone and reasoning against benchmark performance; supports A/B split.
 6. **QA engine**
-   - Runs automated checks: link reachability, UTM parameters, required warnings, prohibited health/quit/safer claims, price/spec match against fact sheet, subject/preview length, mobile HTML structure, spam trigger scan, unsubscribe and physical address presence.
-   - Returns pass/fail + warnings + items requiring human approval.
+   - Runs deterministic automated checks and clearly labelled heuristics: link URL/HTTPS/UTM parameter format (static, **no live link reachability**), exact required nicotine warning and 21+ presence, prohibited health/quit/safer claim blocklist scan (no LLM classifier), price/spec consistency against locked facts, subject/preview length, basic HTML structure checks (viewport, responsive media query, alt text, CTA size), a simple spam-trigger heuristic, unsubscribe tag and physical-address placeholder detection.
+   - Each check returns `{check, status, message, severity}` and is labelled `automated`, `heuristic`, `not_performed` or `human`. Link reachability, inbox/spam placement, deliverability authentication (SPF/DKIM/DMARC) and real-client rendering are **not performed automatically** and remain human/external steps.
+   - Returns technical QA status separately from human approval status (G1–G6); warnings and pending human gates never count as technical failures, but pending gates still block sending.
 7. **Human approval gate**
    - Reviewer checklist in dashboard/QA file. Draft stays in “Draft / Ready for approval” state. No API send endpoint is exposed.
 8. **Klaviyo draft / export**
@@ -64,13 +65,13 @@ flowchart TD
     C --> D[Design/mockup builder\nHTML template + alt text]
     B --> E[Segmentation planner\ninclude/exclude rules]
     B --> F[Send timing planner]
-    C --> G[Automated QA\nlinks, UTM, warnings, claims, specs, spam, mobile]
+    C --> G[Technical QA\nstatic links/UTM, warnings, claims, specs, HTML heuristics]
     D --> G
     E --> G
     F --> G
     G -->|Fail| H[Fix brief / prompt / asset]
     H --> B
-    G -->|Pass + flags| I{Human approval gate}
+    G -->|Pass or warnings + flags| I{Human approval gates G1–G6\nincl. link clicks, seeds, deliverability}
     I -->|Reject or edit| H
     I -->|Approve| J[Klaviyo draft / export\nNO auto-send]
     J --> K[Human schedules/sends]
@@ -87,7 +88,7 @@ flowchart TD
 | G2 — Copy | Brand/marketing reviewer | Subject lines, preview text, body, claims, tone, 21+ and nicotine warning |
 | G3 — Design | Designer / marketing | Layout, logo, product image rights, alt text, mobile rendering, dark mode |
 | G4 — Segment & states | CRM owner + compliance/ops | Segment counts, exclusions, unengaged suppression, restricted-state exclusions |
-| G5 — QA sign-off | QA reviewer | Automated checks + test send on mobile/desktop + spam/deliverability check |
+| G5 — QA sign-off | QA reviewer | Automated/heuristic QA results + **manual** click-through of every link, test sends on real clients (mobile/desktop), unsubscribe preview, inbox/spam placement and SPF/DKIM/DMARC deliverability check (these are not automated) |
 | G6 — Final send | Authorised sender | Export into Klaviyo draft, confirm sender identity, schedule/send manually |
 
 **Hard rule:** the AI and dashboard never call Klaviyo’s send endpoint and never publish or send anything on their own.
@@ -96,7 +97,7 @@ flowchart TD
 
 - **21+ only:** age statement in email footer and audience gate (minimum age 21, unknown age excluded). Copy, imagery and targeting do not appeal to under-21s; no school/candy/party/gaming youth cues.
 - **Nicotine warning:** exact statement `WARNING: This product contains nicotine. Nicotine is an addictive chemical.` appears in the email body/footer and is checked by QA wherever product appears. Product image also carries the warning from the store asset.
-- **No health claims:** blocklist + semantic check for “healthier”, “health benefits”, “safer than cigarettes”, “quit smoking”, “smoking cessation”, “harmful”, “risk-free”, “clean”, “detox”, “therapeutic” and similar. Claims are blocked before human review.
+- **No health claims:** deterministic blocklist/phrase scan for “healthier”, “health benefits”, “safer than cigarettes”, “quit smoking”, “smoking cessation”, “harmful”, “risk-free”, “clean”, “detox”, “therapeutic” and similar. This is a keyword/regex heuristic, not semantic or LLM classification; human compliance review remains required at G2/G5.
 - **State shipping restrictions:** send excludes restricted states and non-shippable destinations (international, PO/APO/FPO). The state list is configurable and flagged for compliance verification; if the store’s ESP profile lacks a state field, the send is held until state-level eligibility can be applied.
 - **No misleading pricing:** sale price must be lower than original, match product page fact snapshot, and “was” price is real.
 
@@ -107,18 +108,19 @@ flowchart TD
 3. VapeBarUSA’s published shipping policy does not enumerate restricted states. The system uses a configurable restricted-state list based on public state-law summaries checked 2026-12-15 and requires compliance/legal confirmation before sending. This is not legal advice.
 4. The “past campaign results” are the three aggregate rows supplied; raw click/revenue data was not provided.
 5. No real customer data was used. All segment logic is based only on the supplied segment names and generic engagement/recency definitions.
-6. CAN-SPAM requires a physical postal address; the template includes a clearly marked placeholder that must be filled from the store’s sender settings before sending.
+6. CAN-SPAM requires a physical postal address; the template includes a clearly marked placeholder that must be filled from the store’s sender settings before sending. Automated QA flags that placeholder as a failure for technical email QA rather than treating a placeholder as a real address.
+7. No external service integrations are connected for QA or publishing: Klaviyo (segments, previews, deliverability), BigCommerce (sandbox import), Ahrefs/Semrush (keyword data), and Quetext (plagiarism reports) are **not implemented/connected**; the plagiarism reports are local word-overlap checks only, with no invented scores. Link crawl, real-client rendering and deliverability testing are manual checklist steps.
 
 ## 8. Failure modes and how the system catches them
 
 | Where it can fail | Why it matters | Automatic catch | Human catch |
 |---|---|---|---|
-| Wrong/hallucinated spec or price | Misleading offer / legal risk | Copy is generated only from locked facts JSON; regex/numeric diff against fact sheet blocks mismatches | Reviewer opens product page and confirms price/specs; fact snapshot timestamp visible |
-| Prohibited claim or youth appeal | Compliance breach | Prohibited-claim regex + LLM classifier + warning presence check; tone rubric | Compliance reviews copy and imagery at G2/G4 |
-| Wrong segment / restricted state / under-21 | Illegal or harmful send | Segment rule checks: 21+, opt-in, state exclusions, unengaged suppression, seed count must match | CRM owner reviews live count and 10% test seed |
-| Broken/missing UTM or link | Attribution loss / bad UX | Link crawler checks 200 status + UTM parameter schema; fails on missing tags | Reviewer clicks every link in test send |
-| Mobile/Outlook rendering break | Unreadable email / unsubscribes | Template is table-based, inline CSS, single-column breakpoint; HTML structure checks | Seed test on iPhone, Android, Gmail, Outlook desktop/web |
-| Spam filter placement | Low deliverability | Spam-trigger scan, text/image ratio check, unsubscribe + address present, auth checklist | Seed inbox test + Klaviyo deliverability check before send |
+| Wrong/hallucinated spec or price | Misleading offer / legal risk | Copy is generated only from locked facts JSON; deterministic numeric/regex consistency check against fact sheet blocks mismatches (automated) | Reviewer opens product page and confirms price/specs; fact snapshot timestamp visible |
+| Prohibited claim or youth appeal | Compliance breach | Automated blocklist scan for prohibited claims + exact warning/21+ presence check + length/schema checks. **No LLM classifier**; tone/youth-appeal review is human | Compliance reviews copy and imagery at G2/G4 |
+| Wrong segment / restricted state / under-21 | Illegal or harmful send | Segment rules are documented/planned and checked for required 21+/suppression fields; live Klaviyo counts and state eligibility are not connected or verified automatically | CRM owner reviews live count, exclusions and 10% test seed at G4 |
+| Broken/missing UTM or link | Attribution loss / bad UX | Static check of HTTPS + UTM parameter schema and required placements (automated). **Reachability (HTTP status) is not checked automatically** (`not_performed`, warning) | Reviewer clicks every link in test send at G5 |
+| Mobile/Outlook rendering break | Unreadable email / unsubscribes | Heuristic HTML structure checks (viewport, table/inline CSS, single-column media query, alt text, CTA size). **No real rendering test** | Seed test on iPhone, Android, Gmail, Outlook desktop/web at G3/G5 |
+| Spam filter placement | Low deliverability | Simple spam-trigger heuristic, placeholder/address presence, unsubscribe tag; no deliverability score. **No auth check automated** | Seed inbox test + Klaviyo deliverability/SPF-DKIM-DMARC check before send at G5 |
 | Accidental auto-send | Irreversible mistake | No send endpoint; dashboard hardcodes `auto_send: false`; export only to draft | Final human approval gate G6 with named approver + timestamp |
 
 ## 9. Scalability

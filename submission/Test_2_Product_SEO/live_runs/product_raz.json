@@ -1,0 +1,271 @@
+{
+  "name": "product_raz",
+  "ok": true,
+  "payload": {
+    "product_name": "Bitch Please!",
+    "flavor": "Bitch Please!",
+    "parent_sku": "PDT-3423",
+    "source_verified": true
+  },
+  "result": {
+    "module": "product_seo",
+    "status": "DRAFT_HUMAN_APPROVAL_REQUIRED",
+    "ai_generated": true,
+    "generated_by": {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "generated_at": "2026-12-16T12:05:12Z",
+      "attempts": 3,
+      "correction_rounds": 1,
+      "duration_ms": 22943,
+      "usage": {
+        "queue_time": 0.366602945,
+        "prompt_tokens": 3741,
+        "prompt_time": 0.22323789,
+        "completion_tokens": 3169,
+        "completion_time": 6.658798814,
+        "total_tokens": 6910,
+        "total_time": 6.882036704,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1438
+        }
+      },
+      "raw_model_output": "{\n  \"meta_title\": \"RAZ RYL Vue 70K Bitch Please! Replacement Pod – 70,000 Puffs\",\n  \"meta_description\": \"Explore the RAZ RYL Vue 70K Bitch Please! prefilled pod: 16 mL of 5% nicotine, up to 70,000 puffs, adjustable airflow, see‑through body. 21+ only.\",\n  \"description_html\": \"<h2>Product Overview</h2>\\n<p>Welcome to the next level of convenience with the RAZ RYL Vue 70K Replacement Pod in the bold \\\"Bitch Please!\\\" flavor. This prefilled pod is engineered for the RAZ VUE 50K and 70K bases (magnetic snap‑fit only) and delivers a massive puff count without the hassle of refilling. At VapeBarUSA.com we focus on providing reliable, high‑quality vaping options for adults, and this pod is a perfect example of that commitment.</p>\\n<p>The pod arrives sealed with 16 mL of premium e‑liquid at a nicotine strength of 5% (50 mg/mL). Its dual 0.6 Ω mesh coil is built directly into the pod, offering consistent vapor production from the first draw to the last. Whether you prefer a relaxed Normal mode or the more intense Boost mode, the pod is rated for up to 70,000 puffs in Normal and about 35,000 puffs in Boost, giving you plenty of time to enjoy the flavor without frequent replacements.</p>\\n<ul>\\n  <li><strong>Format:</strong> Prefilled replacement pod (power base sold separately)</li>\\n  <li><strong>Puff Capacity:</strong> Up to 70,000 puffs (Normal), ~35,000 puffs (Boost)</li>\\n  <li><strong>E‑liquid Volume:</strong> 16 mL prefilled, sealed, not refillable</li>\\n  <li><strong>Nicotine Strength:</strong> 5% (50 mg/mL)</li>\\n  <li><strong>Coil:</strong> Dual 0.6 Ω mesh coil (built‑in)</li>\\n  <li><strong>Airflow:</strong> Adjustable</li>\\n  <li><strong>Fit:</strong> Snaps onto RAZ VUE 50K and 70K bases (magnetic only)</li>\\n  <li><strong>Pod Battery:</strong> 200 mAh pod cell (charged via base)</li>\\n  <li><strong>Body:</strong> See‑through pod for easy liquid level monitoring</li>\\n</ul>\\n<p>Because the pod cell is charged through the base, you’ll never need a separate charger for the pod itself – simply attach it to your powered RAZ VUE device and let the base handle the power. The adjustable airflow lets you fine‑tune the draw to suit your personal preference, whether you enjoy a tighter mouth‑to‑lung feel or a more airy experience.</p>\\n<h2>Flavor & Performance</h2>\\n<p>The \\\"Bitch Please!\\\" flavor is a daring blend that combines sweet, tangy notes with a smooth finish, delivering a satisfying throat hit that matches its high nicotine content. It’s crafted to stand out among the other RAZ RYL Vue flavors, making it a go‑to choice for vapers who want a bold, memorable taste.</p>\\n<p>When you first attach the pod, the see‑through body lets you confirm the liquid level at a glance. The dual mesh coil heats the e‑liquid evenly, producing dense clouds and rich flavor from the very first puff. In Normal mode, the pod’s efficiency shines, stretching the 16 mL to its full potential. If you switch to Boost mode for a more intense session, the pod still delivers impressive vapor while maintaining flavor integrity, albeit with a slightly reduced overall puff count.</p>\\n<p>We recommend starting with the adjustable airflow set to a medium position. From there, you can open it up for a cooler, more airy draw or close it down for a tighter, more concentrated experience. This flexibility ensures that the \\\"Bitch Please!\\\" flavor can be enjoyed exactly how you like it.</p>\\n<h2>Installation, Use & Care Tips</h2>\\n<p>Installing the pod is straightforward: align the magnetic contacts on the pod with those on your RAZ VUE 50K or 70K base, then snap it into place. You’ll hear a gentle click confirming a secure connection. Once attached, the base will begin charging the pod’s 200 mAh cell automatically, so you’re ready to vape within seconds.</p>\\n<p>Because the pod is sealed, there’s no need to worry about leaks or accidental spills. However, store the pod in a cool, dry place when not in use to preserve liquid freshness. Avoid exposing the pod to direct sunlight or extreme temperatures, as these conditions can affect flavor stability.</p>\\n<p>If you notice a decrease in vapor production, try adjusting the airflow to a more open setting or give the pod a brief pause to allow the coil to cool. The see‑through body makes it easy to monitor when the e‑liquid is nearing depletion, at which point you can simply replace the pod with a fresh one.</p>\\n<p>As always, our Vape Online Store emphasizes responsible vaping. This product is intended for adults 21+ only. <strong>WARNING: This product contains nicotine. Nicotine is an addictive chemical.</strong></p>\",\n  \"faqs\": [\n    {\n      \"question\": \"What devices are compatible with the RAZ RYL Vue 70K replacement pod?\",\n      \"answer\": \"The pod snaps onto RAZ VUE 50K and RAZ VUE 70K bases that use a magnetic connection. It does not fit threaded or one‑piece RAZ models.\"\n    },\n    {\n      \"question\": \"How many puffs can I expect from the \\\"Bitch Please!\\\" pod?\",\n      \"answer\": \"In Normal mode you can get up to 70,000 puffs, while Boost mode provides about 35,000 puffs, depending on usage habits.\"\n    },\n    {\n      \"question\": \"Is the e‑liquid refillable?\",\n      \"answer\": \"No. The pod is prefilled with 16 mL of sealed e‑liquid and is not designed to be refilled.\"\n    },\n    {\n      \"question\": \"Can I adjust the airflow on this pod?\",\n      \"answer\": \"Yes, the pod features an adjustable airflow system so you can customize the draw to your preference.\"\n    },\n    {\n      \"question\": \"What is the nicotine strength of this pod?\",\n      \"answer\": \"The pod contains 5% nicotine, which is equivalent to 50 mg/mL.\"\n    }\n  ],\n  \"image_alt_text\": \"RAZ RYL Vue 70K Bitch Please! prefilled replacement pod – see‑through body\",\n  \"category_recommendations\": [\n    \"Disposable Vapes\",\n    \"RAZ RYL Pods\",\n    \"High Puff Count Pods\"\n  ],\n  \"internal_links\": [\n    {\n      \"label\": \"RAZ Vue 70K pods\",\n      \"url\": \"/collections/raz-vue-70k-pod\"\n    },\n    {\n      \"label\": \"RAZ RYL vape collection\",\n      \"url\": \"/collections/raz-ryl-vape\"\n    },\n    {\n      \"label\": \"Bitch Please! RAZ RYL Classic 35K\",\n      \"url\": \"/products/bitch-please-raz-ryl-classic-35k-vape\"\n    },\n    {\n      \"label\": \"Blue Raz Blackberry RAZ Vue 50K pod\",\n      \"url\": \"/products/blue-raz-blackberry-raz-vue-50k-disposable-pod\"\n    },\n    {\n      \"label\": \"Shipping Policy\",\n      \"url\": \"/pages/shipping-policy\"\n    }\n  ],\n  \"flags\": [\n    \"needs_spec_confirmation\",\n    \"state_restrictions_present\",\n    \"requires_human_review\"\n  ]\n}"
+    },
+    "passed": true,
+    "human_approval_required": true,
+    "auto_publish": false,
+    "verified": true,
+    "product": {
+      "parent_key": "raz",
+      "parent_sku": "PDT-3423",
+      "product_name": "RAZ RYL VUE 70K Replacement Pod",
+      "flavor": "Bitch Please!",
+      "variant_sku": "PDT-3423-BP",
+      "slug": "raz-ryl-vue-70k-replacement-pod",
+      "url": "/products/raz-ryl-vue-70k-replacement-pod",
+      "status": "DRAFT_AI_GENERATED — HUMAN REVIEW REQUIRED",
+      "source_status": "FULLY_COMPLETED (CSV)",
+      "source_url": "https://www.raz-vape.com/products/raz-ryl-vue-70k-replacement-pod",
+      "source_note": "Specs taken from the RAZ RYL VUE 70K product spec listing checked 2026-12-15. That storefront states it is an independent US online store (not RAZ brand HQ), so a human must re-confirm pod-cell and fit details against RAZ's current official spec sheet before go-live. No competitor copy or images were used.",
+      "price": 21.99,
+      "sale_price": 18.99,
+      "verified_specs": {
+        "format": "Prefilled replacement pod (power bank/base sold separately — required and not included)",
+        "puffs_normal": "Up to 70,000 puffs (Normal mode)",
+        "puffs_boost": "About 35,000 puffs (Boost mode)",
+        "e_liquid": "16 mL prefilled, sealed, not refillable",
+        "nicotine": "5% (50 mg/mL)",
+        "coil": "Dual 0.6Ω mesh coil (built into pod)",
+        "airflow": "Adjustable",
+        "fit": "Snaps onto RAZ VUE 50K base and RAZ VUE 70K base (magnetic; threaded/one-piece RAZ models do not fit)",
+        "pod_battery": "200 mAh pod cell (charged via base) — verify against current RAZ spec sheet before live",
+        "body": "See-through pod"
+      },
+      "variants": [
+        {
+          "flavor": "Bitch Please!",
+          "sku": "PDT-3423-BP"
+        },
+        {
+          "flavor": "Blueberry Watermelon",
+          "sku": "PDT-3423-BW"
+        },
+        {
+          "flavor": "Blue Raz Blackberry",
+          "sku": "PDT-3423-BRB"
+        },
+        {
+          "flavor": "Blue Raz Dragonade",
+          "sku": "PDT-3423-BRD"
+        },
+        {
+          "flavor": "Pretty in Pink",
+          "sku": "PDT-3423-PP"
+        }
+      ],
+      "specs_verified": true,
+      "estimates": {
+        "keyword_estimates": [
+          {
+            "keyword": "raz ryl vue 70k pod",
+            "role": "primary (parent)",
+            "search_volume_estimate_monthly_us": "2400",
+            "keyword_difficulty_estimate_0_100": "34",
+            "source": "Google autocomplete (US) 2026-12-15",
+            "note": "ESTIMATE — Ahrefs/Semrush not connected; validate before live. Parent term ranks the parent page; flavor terms support variant/module copy."
+          },
+          {
+            "keyword": "raz ryl vue 70k pod bitch please",
+            "role": "primary (flavor long-tail)",
+            "search_volume_estimate_monthly_us": "210",
+            "keyword_difficulty_estimate_0_100": "18",
+            "source": "Google autocomplete (US) 2026-12-15",
+            "note": "ESTIMATE — flavor-level demand; verify in Ahrefs/SEMrush before committing ad/SEO spend."
+          },
+          {
+            "keyword": "raz vue 70k pod flavors",
+            "role": "secondary",
+            "search_volume_estimate_monthly_us": "105",
+            "keyword_difficulty_estimate_0_100": "12",
+            "source": "Google autocomplete (US) 2026-12-15",
+            "note": "ESTIMATE — supporting term for headings/FAQ/search keywords."
+          },
+          {
+            "keyword": "raz ryl vue 70k flavors",
+            "role": "secondary",
+            "search_volume_estimate_monthly_us": "105",
+            "keyword_difficulty_estimate_0_100": "12",
+            "source": "Google autocomplete (US) 2026-12-15",
+            "note": "ESTIMATE — supporting term for headings/FAQ/search keywords."
+          },
+          {
+            "keyword": "raz vue 70k replacement pod",
+            "role": "secondary",
+            "search_volume_estimate_monthly_us": "105",
+            "keyword_difficulty_estimate_0_100": "12",
+            "source": "Google autocomplete (US) 2026-12-15",
+            "note": "ESTIMATE — supporting term for headings/FAQ/search keywords."
+          }
+        ],
+        "note": "Keyword volumes/difficulty are ESTIMATES (Ahrefs/Semrush not connected). Do not present them as verified facts in copy."
+      },
+      "meta_title": "RAZ RYL Vue 70K Bitch Please! Replacement Pod – 70,000 Puffs",
+      "meta_description": "Explore the RAZ RYL Vue 70K Bitch Please! prefilled pod: 16 mL of 5% nicotine, up to 70,000 puffs, adjustable airflow, see‑through body. 21+ only.",
+      "description_html": "<h2>Product Overview</h2>\n<p>Welcome to the next level of convenience with the RAZ RYL Vue 70K Replacement Pod in the bold \"Bitch Please!\" flavor. This prefilled pod is engineered for the RAZ VUE 50K and 70K bases (magnetic snap‑fit only) and delivers a massive puff count without the hassle of refilling. At VapeBarUSA.com we focus on providing reliable, high‑quality vaping options for adults, and this pod is a perfect example of that commitment.</p>\n<p>The pod arrives sealed with 16 mL of premium e‑liquid at a nicotine strength of 5% (50 mg/mL). Its dual 0.6 Ω mesh coil is built directly into the pod, offering consistent vapor production from the first draw to the last. Whether you prefer a relaxed Normal mode or the more intense Boost mode, the pod is rated for up to 70,000 puffs in Normal and about 35,000 puffs in Boost, giving you plenty of time to enjoy the flavor without frequent replacements.</p>\n<ul>\n  <li><strong>Format:</strong> Prefilled replacement pod (power base sold separately)</li>\n  <li><strong>Puff Capacity:</strong> Up to 70,000 puffs (Normal), ~35,000 puffs (Boost)</li>\n  <li><strong>E‑liquid Volume:</strong> 16 mL prefilled, sealed, not refillable</li>\n  <li><strong>Nicotine Strength:</strong> 5% (50 mg/mL)</li>\n  <li><strong>Coil:</strong> Dual 0.6 Ω mesh coil (built‑in)</li>\n  <li><strong>Airflow:</strong> Adjustable</li>\n  <li><strong>Fit:</strong> Snaps onto RAZ VUE 50K and 70K bases (magnetic only)</li>\n  <li><strong>Pod Battery:</strong> 200 mAh pod cell (charged via base)</li>\n  <li><strong>Body:</strong> See‑through pod for easy liquid level monitoring</li>\n</ul>\n<p>Because the pod cell is charged through the base, you’ll never need a separate charger for the pod itself – simply attach it to your powered RAZ VUE device and let the base handle the power. The adjustable airflow lets you fine‑tune the draw to suit your personal preference, whether you enjoy a tighter mouth‑to‑lung feel or a more airy experience.</p>\n<h2>Flavor & Performance</h2>\n<p>The \"Bitch Please!\" flavor is a daring blend that combines sweet, tangy notes with a smooth finish, delivering a satisfying throat hit that matches its high nicotine content. It’s crafted to stand out among the other RAZ RYL Vue flavors, making it a go‑to choice for vapers who want a bold, memorable taste.</p>\n<p>When you first attach the pod, the see‑through body lets you confirm the liquid level at a glance. The dual mesh coil heats the e‑liquid evenly, producing dense clouds and rich flavor from the very first puff. In Normal mode, the pod’s efficiency shines, stretching the 16 mL to its full potential. If you switch to Boost mode for a more intense session, the pod still delivers impressive vapor while maintaining flavor integrity, albeit with a slightly reduced overall puff count.</p>\n<p>We recommend starting with the adjustable airflow set to a medium position. From there, you can open it up for a cooler, more airy draw or close it down for a tighter, more concentrated experience. This flexibility ensures that the \"Bitch Please!\" flavor can be enjoyed exactly how you like it.</p>\n<h2>Installation, Use & Care Tips</h2>\n<p>Installing the pod is straightforward: align the magnetic contacts on the pod with those on your RAZ VUE 50K or 70K base, then snap it into place. You’ll hear a gentle click confirming a secure connection. Once attached, the base will begin charging the pod’s 200 mAh cell automatically, so you’re ready to vape within seconds.</p>\n<p>Because the pod is sealed, there’s no need to worry about leaks or accidental spills. However, store the pod in a cool, dry place when not in use to preserve liquid freshness. Avoid exposing the pod to direct sunlight or extreme temperatures, as these conditions can affect flavor stability.</p>\n<p>If you notice a decrease in vapor production, try adjusting the airflow to a more open setting or give the pod a brief pause to allow the coil to cool. The see‑through body makes it easy to monitor when the e‑liquid is nearing depletion, at which point you can simply replace the pod with a fresh one.</p>\n<p>As always, our Vape Online Store emphasizes responsible vaping. This product is intended for adults 21+ only. <strong>WARNING: This product contains nicotine. Nicotine is an addictive chemical.</strong></p>",
+      "description_text": "Product Overview Welcome to the next level of convenience with the RAZ RYL Vue 70K Replacement Pod in the bold \"Bitch Please!\" flavor. This prefilled pod is engineered for the RAZ VUE 50K and 70K bases (magnetic snap‑fit only) and delivers a massive puff count without the hassle of refilling. At VapeBarUSA.com we focus on providing reliable, high‑quality vaping options for adults, and this pod is a perfect example of that commitment. The pod arrives sealed with 16 mL of premium e‑liquid at a nicotine strength of 5% (50 mg/mL). Its dual 0.6 Ω mesh coil is built directly into the pod, offering consistent vapor production from the first draw to the last. Whether you prefer a relaxed Normal mode or the more intense Boost mode, the pod is rated for up to 70,000 puffs in Normal and about 35,000 puffs in Boost, giving you plenty of time to enjoy the flavor without frequent replacements. Format: Prefilled replacement pod (power base sold separately) Puff Capacity: Up to 70,000 puffs (Normal), ~35,000 puffs (Boost) E‑liquid Volume: 16 mL prefilled, sealed, not refillable Nicotine Strength: 5% (50 mg/mL) Coil: Dual 0.6 Ω mesh coil (built‑in) Airflow: Adjustable Fit: Snaps onto RAZ VUE 50K and 70K bases (magnetic only) Pod Battery: 200 mAh pod cell (charged via base) Body: See‑through pod for easy liquid level monitoring Because the pod cell is charged through the base, you’ll never need a separate charger for the pod itself – simply attach it to your powered RAZ VUE device and let the base handle the power. The adjustable airflow lets you fine‑tune the draw to suit your personal preference, whether you enjoy a tighter mouth‑to‑lung feel or a more airy experience. Flavor & Performance The \"Bitch Please!\" flavor is a daring blend that combines sweet, tangy notes with a smooth finish, delivering a satisfying throat hit that matches its high nicotine content. It’s crafted to stand out among the other RAZ RYL Vue flavors, making it a go‑to choice for vapers who want a bold, memorable taste. When you first attach the pod, the see‑through body lets you confirm the liquid level at a glance. The dual mesh coil heats the e‑liquid evenly, producing dense clouds and rich flavor from the very first puff. In Normal mode, the pod’s efficiency shines, stretching the 16 mL to its full potential. If you switch to Boost mode for a more intense session, the pod still delivers impressive vapor while maintaining flavor integrity, albeit with a slightly reduced overall puff count. We recommend starting with the adjustable airflow set to a medium position. From there, you can open it up for a cooler, more airy draw or close it down for a tighter, more concentrated experience. This flexibility ensures that the \"Bitch Please!\" flavor can be enjoyed exactly how you like it. Installation, Use & Care Tips Installing the pod is straightforward: align the magnetic contacts on the pod with those on your RAZ VUE 50K or 70K base, then snap it into place. You’ll hear a gentle click confirming a secure connection. Once attached, the base will begin charging the pod’s 200 mAh cell automatically, so you’re ready to vape within seconds. Because the pod is sealed, there’s no need to worry about leaks or accidental spills. However, store the pod in a cool, dry place when not in use to preserve liquid freshness. Avoid exposing the pod to direct sunlight or extreme temperatures, as these conditions can affect flavor stability. If you notice a decrease in vapor production, try adjusting the airflow to a more open setting or give the pod a brief pause to allow the coil to cool. The see‑through body makes it easy to monitor when the e‑liquid is nearing depletion, at which point you can simply replace the pod with a fresh one. As always, our Vape Online Store emphasizes responsible vaping. This product is intended for adults 21+ only. WARNING: This product contains nicotine. Nicotine is an addictive chemical.",
+      "word_count": 666,
+      "faqs": [
+        {
+          "question": "What devices are compatible with the RAZ RYL Vue 70K replacement pod?",
+          "answer": "The pod snaps onto RAZ VUE 50K and RAZ VUE 70K bases that use a magnetic connection. It does not fit threaded or one‑piece RAZ models."
+        },
+        {
+          "question": "How many puffs can I expect from the \"Bitch Please!\" pod?",
+          "answer": "In Normal mode you can get up to 70,000 puffs, while Boost mode provides about 35,000 puffs, depending on usage habits."
+        },
+        {
+          "question": "Is the e‑liquid refillable?",
+          "answer": "No. The pod is prefilled with 16 mL of sealed e‑liquid and is not designed to be refilled."
+        },
+        {
+          "question": "Can I adjust the airflow on this pod?",
+          "answer": "Yes, the pod features an adjustable airflow system so you can customize the draw to your preference."
+        },
+        {
+          "question": "What is the nicotine strength of this pod?",
+          "answer": "The pod contains 5% nicotine, which is equivalent to 50 mg/mL."
+        }
+      ],
+      "image_alt_text": "RAZ RYL Vue 70K Bitch Please! prefilled replacement pod – see‑through body",
+      "image_local": "assets/images/raz-ryl-vue-70k-pod-manufacturer.webp",
+      "category_recommendations": [
+        "Disposable Vapes",
+        "RAZ RYL Pods",
+        "High Puff Count Pods"
+      ],
+      "collections": "raz-vue-70k-pod; raz-ryl-vape; raz-vape-pods; 70000-puffs-disposable-vapes; disposable-vape",
+      "internal_links": [
+        {
+          "label": "RAZ Vue 70K pods",
+          "url": "/collections/raz-vue-70k-pod"
+        },
+        {
+          "label": "RAZ RYL vape collection",
+          "url": "/collections/raz-ryl-vape"
+        },
+        {
+          "label": "Bitch Please! RAZ RYL Classic 35K",
+          "url": "/products/bitch-please-raz-ryl-classic-35k-vape"
+        },
+        {
+          "label": "Blue Raz Blackberry RAZ Vue 50K pod",
+          "url": "/products/blue-raz-blackberry-raz-vue-50k-disposable-pod"
+        },
+        {
+          "label": "Shipping Policy",
+          "url": "/pages/shipping-policy"
+        }
+      ],
+      "primary_keyword": "raz ryl vue 70k pod bitch please",
+      "warning": "WARNING: This product contains nicotine. Nicotine is an addictive chemical.",
+      "restricted_states_draft": [
+        "AR",
+        "CA",
+        "CT",
+        "DC",
+        "GA",
+        "HI",
+        "LA",
+        "MA",
+        "ME",
+        "NE",
+        "NJ",
+        "NY",
+        "OH",
+        "OR",
+        "RI",
+        "SD",
+        "UT",
+        "VT"
+      ],
+      "bigcommerce_export": {
+        "Item Type": "Product",
+        "Product Code/SKU": "PDT-3423",
+        "Product Name": "RAZ RYL VUE 70K Replacement Pod",
+        "Options": "Name=Flavor|Values=Bitch Please!, Blueberry Watermelon, Blue Raz Blackberry, Blue Raz Dragonade, Pretty in Pink",
+        "Price": 21.99,
+        "Sale Price": 18.99,
+        "Page Title": "RAZ RYL Vue 70K Bitch Please! Replacement Pod – 70,000 Puffs",
+        "Meta Description": "Explore the RAZ RYL Vue 70K Bitch Please! prefilled pod: 16 mL of 5% nicotine, up to 70,000 puffs, adjustable airflow, see‑through body. 21+ only.",
+        "Product URL": "/products/raz-ryl-vue-70k-replacement-pod",
+        "Description": "<h2>Product Overview</h2>\n<p>Welcome to the next level of convenience with the RAZ RYL Vue 70K Replacement Pod in the bold \"Bitch Please!\" flavor. This prefilled pod is engineered for the RAZ VUE 50K and 70K bases (magnetic snap‑fit only) and delivers a massive puff count without the hassle of refilling. At VapeBarUSA.com we focus on providing reliable, high‑quality vaping options for adults, and this pod is a perfect example of that commitment.</p>\n<p>The pod arrives sealed with 16 mL of premium e‑liquid at a nicotine strength of 5% (50 mg/mL). Its dual 0.6 Ω mesh coil is built directly into the pod, offering consistent vapor production from the first draw to the last. Whether you prefer a relaxed Normal mode or the more intense Boost mode, the pod is rated for up to 70,000 puffs in Normal and about 35,000 puffs in Boost, giving you plenty of time to enjoy the flavor without frequent replacements.</p>\n<ul>\n  <li><strong>Format:</strong> Prefilled replacement pod (power base sold separately)</li>\n  <li><strong>Puff Capacity:</strong> Up to 70,000 puffs (Normal), ~35,000 puffs (Boost)</li>\n  <li><strong>E‑liquid Volume:</strong> 16 mL prefilled, sealed, not refillable</li>\n  <li><strong>Nicotine Strength:</strong> 5% (50 mg/mL)</li>\n  <li><strong>Coil:</strong> Dual 0.6 Ω mesh coil (built‑in)</li>\n  <li><strong>Airflow:</strong> Adjustable</li>\n  <li><strong>Fit:</strong> Snaps onto RAZ VUE 50K and 70K bases (magnetic only)</li>\n  <li><strong>Pod Battery:</strong> 200 mAh pod cell (charged via base)</li>\n  <li><strong>Body:</strong> See‑through pod for easy liquid level monitoring</li>\n</ul>\n<p>Because the pod cell is charged through the base, you’ll never need a separate charger for the pod itself – simply attach it to your powered RAZ VUE device and let the base handle the power. The adjustable airflow lets you fine‑tune the draw to suit your personal preference, whether you enjoy a tighter mouth‑to‑lung feel or a more airy experience.</p>\n<h2>Flavor & Performance</h2>\n<p>The \"Bitch Please!\" flavor is a daring blend that combines sweet, tangy notes with a smooth finish, delivering a satisfying throat hit that matches its high nicotine content. It’s crafted to stand out among the other RAZ RYL Vue flavors, making it a go‑to choice for vapers who want a bold, memorable taste.</p>\n<p>When you first attach the pod, the see‑through body lets you confirm the liquid level at a glance. The dual mesh coil heats the e‑liquid evenly, producing dense clouds and rich flavor from the very first puff. In Normal mode, the pod’s efficiency shines, stretching the 16 mL to its full potential. If you switch to Boost mode for a more intense session, the pod still delivers impressive vapor while maintaining flavor integrity, albeit with a slightly reduced overall puff count.</p>\n<p>We recommend starting with the adjustable airflow set to a medium position. From there, you can open it up for a cooler, more airy draw or close it down for a tighter, more concentrated experience. This flexibility ensures that the \"Bitch Please!\" flavor can be enjoyed exactly how you like it.</p>\n<h2>Installation, Use & Care Tips</h2>\n<p>Installing the pod is straightforward: align the magnetic contacts on the pod with those on your RAZ VUE 50K or 70K base, then snap it into place. You’ll hear a gentle click confirming a secure connection. Once attached, the base will begin charging the pod’s 200 mAh cell automatically, so you’re ready to vape within seconds.</p>\n<p>Because the pod is sealed, there’s no need to worry about leaks or accidental spills. However, store the pod in a cool, dry place when not in use to preserve liquid freshness. Avoid exposing the pod to direct sunlight or extreme temperatures, as these conditions can affect flavor stability.</p>\n<p>If you notice a decrease in vapor production, try adjusting the airflow to a more open setting or give the pod a brief pause to allow the coil to cool. The see‑through body makes it easy to monitor when the e‑liquid is nearing depletion, at which point you can simply replace the pod with a fresh one.</p>\n<p>As always, our Vape Online Store emphasizes responsible vaping. This product is intended for adults 21+ only. <strong>WARNING: This product contains nicotine. Nicotine is an addictive chemical.</strong></p>",
+        "Search Keywords": "raz vue 70k pod flavors; raz ryl vue 70k flavors; raz vue 70k replacement pod",
+        "Category": "Disposable Vapes; RAZ RYL Pods; High Puff Count Pods",
+        "Image URL (Import)": "https://www.raz-vape.com/wp-content/uploads/2026/11/raz-ryl-vue-70k-pod.webp",
+        "Image Description": "RAZ RYL Vue 70K Bitch Please! prefilled replacement pod – see‑through body",
+        "Product Visible": "FALSE"
+      }
+    },
+    "qa": {
+      "product_validation": {
+        "passed": true,
+        "errors": [],
+        "warnings": [
+          "Confirm the required nicotine warning, product image rights, price and variant data.",
+          "Human Quetext run (>=95% originality) required before publish; auto_publish is always False.",
+          "Human must re-confirm manufacturer specs/source note before go-live.",
+          "Quetext originality run (>=95%) required before publishing.",
+          "Product Visible=FALSE; no auto-publish endpoint exists."
+        ]
+      },
+      "content_compliance": {
+        "passed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "fact_consistency": {
+        "passed": true,
+        "errors": [],
+        "verified_specs_only": true
+      },
+      "warnings": [
+        "needs_spec_confirmation",
+        "state_restrictions_present",
+        "requires_human_review"
+      ],
+      "quetext": "HUMAN_STEP_REQUIRED — no originality score is generated or faked."
+    },
+    "downloads": {
+      "bigcommerce_csv": "/downloads/bigcommerce_csv",
+      "seo_sheet": "/downloads/seo_sheet_csv",
+      "specs_json": "/downloads/product_specs_json"
+    },
+    "note": "Draft only. Human must confirm VERIFY flags, run Quetext >=95%, sandbox-import, then approve. Product Visible=FALSE.",
+    "download": {
+      "filename": "product_20261216_120512_9945aa9c.json",
+      "url": "/generated/product_20261216_120512_9945aa9c.json"
+    }
+  },
+  "wall_time_seconds": 22.95
+}
