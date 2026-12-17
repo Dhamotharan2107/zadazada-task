@@ -1,0 +1,115 @@
+{
+  "campaign_id": "strawberry_shortcake_price_drop_2026_12_21",
+  "status": "DRAFT_HUMAN_APPROVAL_REQUIRED",
+  "auto_send": false,
+  "brand": "Vape Bar USA",
+  "product": "Strawberry Shortcake Fruitia x Fifty Bar 20K Vape",
+  "product_url": "https://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k",
+  "original_price": 21.99,
+  "sale_price": 16.99,
+  "savings": 5.0,
+  "utm": {
+    "source": "klaviyo",
+    "medium": "email",
+    "campaign": "strawberry_shortcake_price_drop_2026_12_21",
+    "term": "engaged_120d_active_site"
+  },
+  "subjects": [
+    {
+      "id": "A",
+      "text": "Strawberry Shortcake Vape – Now $5 Off!",
+      "angle": "price drop",
+      "characters": 39
+    },
+    {
+      "id": "B",
+      "text": "Save $5 on Strawberry Shortcake Fruitia x Fifty Bar",
+      "angle": "flavor focus + savings",
+      "characters": 51
+    }
+  ],
+  "preview_texts": [
+    {
+      "id": "A",
+      "text": "Strawberry Shortcake 20K is now $16.99 (was $21.99) — save $5 today."
+    },
+    {
+      "id": "B",
+      "text": "Enjoy 22% off the Strawberry Shortcake 20K vape. Fresh flavor, big savings."
+    }
+  ],
+  "headline": "Sweet Deal: $5 Off Strawberry Shortcake Fruitia x Fifty Bar",
+  "body_sections": [
+    {
+      "heading": "Your Sweet Savings",
+      "copy": "The Strawberry Shortcake Fruitia x Fifty Bar 20K vape is now only $16.99 (regular $21.99) – that’s a $5 saving, or 22.7% off. Enjoy 20,000 puffs, 18 mL of e-liquid, and 5% nicotine (50 mg/mL) in a sleek device with an 800 mAh battery, dual parallel mesh coil, USB-C charging, active boost mode, adjustable airflow, LED display and anti-burn technology. Assembled and filled in the USA, this vape delivers the perfect strawberry-shortcake flavor. WARNING: This product contains nicotine. Nicotine is an addictive chemical."
+    },
+    {
+      "heading": "A Sweet Price on a 20K Favorite",
+      "copy": "We lowered the price on a flavor built around ripe strawberry and dessert notes. If you enjoy fruit-forward disposables, this is a straightforward chance to save $5 on the 20K version. Check the product page for the full spec list and current offer details, or browse the Fruitia x Fifty Bar collection to compare flavors. Price shown at checkout; offer valid while supplies last. Shipping restrictions apply, and you must be 21+ to order."
+    }
+  ],
+  "cta": {
+    "primary_label": "Shop Now – Save $5",
+    "primary_url": "https://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=hero_cta&utm_term=engaged_120d_active_site",
+    "secondary_label": "Browse Fruitia Collection",
+    "secondary_url": "https://vapebarusa.com/collections/fruitia-x-fifty-bar?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=secondary_cta&utm_term=engaged_120d_active_site",
+    "logo_url": "https://vapebarusa.com/?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=logo"
+  },
+  "alt_text": {
+    "logo": "Vape Bar USA logo",
+    "hero_image": "Strawberry Shortcake Fruitia x Fifty Bar 20K disposable vape in pink and black packaging with printed nicotine warning"
+  },
+  "assets": {
+    "logo": "assets/vapebarusa_logo.webp",
+    "hero": "assets/strawberry-shortcake-fruitia-x-fifty-bar-20k.jpg"
+  },
+  "compliance_footer": "WARNING: This product contains nicotine. Nicotine is an addictive chemical.\n\n21+ only. Not for sale to anyone under 21. Offer valid while supplies last; price shown at checkout. Shipping restrictions apply. We cannot ship to restricted states or to international, PO Box, APO, or FPO addresses. See our Shipping Policy.\n\nVape Bar USA · [PHYSICAL MAILING ADDRESS — REQUIRED BY CAN-SPAM; fill from Klaviyo sender settings before sending]\nYou are receiving this email because you opted in at vapebarusa.com.\nUnsubscribe: {% unsubscribe_link %}",
+  "warning_exact": "WARNING: This product contains nicotine. Nicotine is an addictive chemical.",
+  "unsubscribe_tag": "{% unsubscribe_link %}",
+  "physical_address": "[PHYSICAL MAILING ADDRESS — REQUIRED BY CAN-SPAM; fill from Klaviyo sender settings before sending]",
+  "segment": {
+    "name": "SS_PriceDrop_2026_12_21_Eligible_21_Engaged",
+    "definition": "age_verified_21=true AND email_consent=true AND state NOT IN [AR,CA,CT,DC,GA,HI,LA,MA,ME,NE,NJ,NY,OH,OR,RI,SD,UT,VT] AND country=US AND NOT Recent Purchasers-7Days AND ((Engaged 120D) OR (Active on site<=30d) OR (Potential Purchasers AND engaged<=120d AND site<=60d)) AND (preference contains fruit/berry/strawberry/dessert/Fruitia/Fifty Bar OR blank) AND NOT menthol-only/tobacco-only AND NOT unengaged_180d/hard_bounce/spam/unsubscribed",
+    "illustrative_eligible_estimate": 5550,
+    "note": "PDF gave segment names only — counts are ASSUMPTIONS. Replace with live Klaviyo counts at G4."
+  },
+  "send_timing": {
+    "day": "Monday, December 21, 2026",
+    "time": "11:00 AM ET",
+    "ab_test": "50/50, primary=open rate, guardrails CTR + placed order rate, min ~1000/variant or 24h, 95% confidence"
+  },
+  "benchmarks": {
+    "avg_open_rate": 38.77,
+    "avg_ctr": 2.23,
+    "avg_placed_order_rate": 0.51
+  },
+  "facts_snapshot": {
+    "source": "vapebarusa.com product page, checked 2026-12-15",
+    "puffs": 20000,
+    "e_liquid_ml": 18,
+    "nicotine": "5% (50 mg/mL)",
+    "battery_mah": 800,
+    "coil": "dual parallel mesh",
+    "charging": "USB Type-C",
+    "features": [
+      "active boost mode",
+      "adjustable airflow",
+      "LED display",
+      "anti-burn technology"
+    ],
+    "origin": "Assembled and filled in USA"
+  },
+  "flags": [
+    "HUMAN: fill physical CAN-SPAM mailing address",
+    "HUMAN: confirm live segment counts (illustrative ~5,550)",
+    "HUMAN: confirm restricted-state list with legal/ops",
+    "HUMAN: named approval at G6 before Klaviyo draft/schedule"
+  ],
+  "plain_text": "Subject: Save $5 on Strawberry Shortcake Fruitia x Fifty Bar\n\nVAPE BAR USA\n\nSweet Deal: $5 Off Strawberry Shortcake Fruitia x Fifty Bar\n\nYour Sweet Savings\nThe Strawberry Shortcake Fruitia x Fifty Bar 20K vape is now only $16.99 (regular $21.99) – that’s a $5 saving, or 22.7% off. Enjoy 20,000 puffs, 18 mL of e-liquid, and 5% nicotine (50 mg/mL) in a sleek device with an 800 mAh battery, dual parallel mesh coil, USB-C charging, active boost mode, adjustable airflow, LED display and anti-burn technology. Assembled and filled in the USA, this vape delivers the perfect strawberry-shortcake flavor. WARNING: This product contains nicotine. Nicotine is an addictive chemical.\n\nA Sweet Price on a 20K Favorite\nWe lowered the price on a flavor built around ripe strawberry and dessert notes. If you enjoy fruit-forward disposables, this is a straightforward chance to save $5 on the 20K version. Check the product page for the full spec list and current offer details, or browse the Fruitia x Fifty Bar collection to compare flavors. Price shown at checkout; offer valid while supplies last. Shipping restrictions apply, and you must be 21+ to order.\n\nPrimary CTA: Shop Now – Save $5\nhttps://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=hero_cta&utm_term=engaged_120d_active_site\n\nSecondary CTA: Browse Fruitia Collection\nhttps://vapebarusa.com/collections/fruitia-x-fifty-bar?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=secondary_cta&utm_term=engaged_120d_active_site\n\nWARNING: This product contains nicotine. Nicotine is an addictive chemical.\n\n21+ only. Not for sale to anyone under 21. Offer valid while supplies last; price shown at checkout. Shipping restrictions apply. We cannot ship to restricted states or to international, PO Box, APO, or FPO addresses. See our Shipping Policy.\n\nVape Bar USA · [PHYSICAL MAILING ADDRESS — REQUIRED BY CAN-SPAM; fill from Klaviyo sender settings before sending]\nYou are receiving this email because you opted in at vapebarusa.com.\nUnsubscribe: {% unsubscribe_link %}",
+  "design_recommendations": [
+    "Feature the hero image of the Strawberry Shortcake device above the fold.",
+    "Use a bold price badge showing $16.99 and $5 off.",
+    "Highlight key specs with icons for battery, puffs, and nicotine."
+  ]
+}

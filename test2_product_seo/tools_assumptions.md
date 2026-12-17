@@ -13,8 +13,8 @@
 - The Groq model `openai/gpt-oss-120b` is available and rate-limited at ~8000 tokens/minute; 429 retries succeed after ~15–70s. Initial product runs hit 429 three times (RAZ) and four times (Geek).
 - Manufacturer specs are "verified" per `product_specs.json`/`product_specs.csv`; `VERIFY` flags in specs blob block generation until human confirmation.
 - All 10 supplied product names map as flavor variants across 3 parent models (RAZ: 5 variants, Lost Mary: 2, Geek Bar: 2, Viho: 1 sheet-only). Viho's specs are image-heavy and not machine-readable; a human must transcribe before this parent is built.
-- Keyword volumes/difficulties are Google autocomplete estimates as of 2026-12-15; Ahrefs/Semrush are not connected. All such figures must be labelled "ESTIMATE" in copy and never presented as verified facts.
-- Restricted states draft list is identical across all 10 entries: `AR, CA, CT, DC, GA, HI, LA, MA, ME, NE, NJ, NY, OH, OR, RI, SD, UT, VT` — labelled as draft; legal/ops must confirm before go-live.
+- Keyword volumes/difficulties are **unverified guesses** (Google autocomplete does not provide volume or difficulty numbers); Ahrefs/Semrush are not connected. All such figures must be labelled "UNVERIFIED GUESS" and never presented as verified facts.
+- Restricted states draft list is identical across all 10 entries: `AR, CA, CT, DC, GA, HI, LA, MA, ME, NE, NJ, NY, OH, OR, RI, SD, UT, VT` — **no source was supplied for this list**; labelled as draft; legal/ops must confirm before go-live.
 - Product Visible=FALSE in BigCommerce import; no auto-publish endpoint exists. All generated content is draft for human approval only.
 - Word count target for `description_html` is 550-700 words (aim 550-700). Live Groq outputs: Lost Mary 516 words (below target), Geek Bar 546 words (below target), RAZ 666 words (within target).
 - H1 is satisfied by the supplied product name/H1; description must contain ≥2 unique non-empty H2 headings.
@@ -38,4 +38,4 @@
 - Variant SKUs must be unique per parent; duplicate SKUs across records cause test failures.
 - All product copy must be original; Quetext originality run (>=95%) required before publishing (not faked in automated checks).
 - Viho parent (PDT-3426) is sheet-only; its description must not carry unverified 75,000-puff claims until a human transcribes from the official VIHO spec sheet.
-- Live run evidence files saved under `submission/Test_2_Product_SEO/live_runs/` (raw model output, model, generated_at, duration_ms, usage tokens, attempts/correction rounds, warnings, human-edit log).
+- Live run evidence is not part of the final submission folder; the final deliverables are listed in `submission/Test_2_Product_SEO/`.

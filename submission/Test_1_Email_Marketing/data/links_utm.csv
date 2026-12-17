@@ -1,0 +1,7 @@
+placement,url,utm_content,https,status_check
+logo,https://vapebarusa.com/?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=logo,logo,yes,seed-test verify 200
+hero_cta,https://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=hero_cta&utm_term=engaged_120d_active_site,hero_cta,yes,seed-test verify 200
+secondary_cta,https://vapebarusa.com/collections/fruitia-x-fifty-bar?utm_source=klaviyo&utm_medium=email&utm_campaign=strawberry_shortcake_price_drop_2026_12_21&utm_content=secondary_cta&utm_term=engaged_120d_active_site,secondary_cta,yes,seed-test verify 200
+footer_shipping,https://vapebarusa.com/pages/shipping-policy,footer_shipping,yes,manual click
+footer_privacy,https://vapebarusa.com/pages/privacy-policy,footer_privacy,yes,manual click
+unsubscribe,{% unsubscribe_link %},-,klaviyo-tag,preview in Klaviyo

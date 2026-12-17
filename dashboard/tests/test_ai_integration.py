@@ -308,6 +308,8 @@ class EmailEndpointTests(unittest.TestCase):
         self.assertEqual(dl.status_code, 200)
         saved = dl.json()
         self.assertEqual(saved["campaign_id"], c["campaign_id"])
+        self.assertTrue(c.get("draft_id"))
+        self.assertEqual(saved.get("draft_id"), c["draft_id"])
         # Model received a fact-locked brief, not a request to copy static JSON.
         call = mock_post.call_args
         self.assertEqual(call.kwargs["json"]["model"], TEST_SETTINGS["groq_model"])
@@ -562,7 +564,7 @@ class ProductEndpointTests(unittest.TestCase):
         self.assertEqual(p["bigcommerce_export"]["Description"], candidate["description_html"])
         self.assertIn("5% (50 mg/mL)", json.dumps(p["verified_specs"]))
         # Estimates are kept separate from verified facts.
-        self.assertIn("ESTIMATES", p["estimates"]["note"])
+        self.assertIn("UNVERIFIED GUESSES", p["estimates"]["note"])
         self.assertTrue(data["qa"]["product_validation"]["passed"])
         self.assertTrue(data["qa"]["fact_consistency"]["verified_specs_only"])
         self.assertIn("no originality score", data["qa"]["quetext"])

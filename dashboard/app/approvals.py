@@ -17,7 +17,7 @@ from pathlib import Path
 APP_DIR = Path(__file__).resolve().parent
 BASE = APP_DIR.parent.parent
 APPROVAL_FILE = BASE / "test1_email_marketing/data/approval_log.csv"
-FIELDNAMES = ["gate", "reviewer_name", "role", "date", "decision", "notes"]
+FIELDNAMES = ["gate", "reviewer_name", "role", "date", "decision", "notes", "draft_id"]
 
 GATES = [
     {"id": "G1", "label": "G1 Brief & facts", "name": "Brief & facts"},
@@ -106,7 +106,7 @@ def _ensure_header(path: Path) -> None:
             for gate in GATES:
                 writer.writerow({
                     "gate": gate["label"], "reviewer_name": "", "role": "",
-                    "date": "", "decision": "PENDING", "notes": "",
+                    "date": "", "decision": "PENDING", "notes": "", "draft_id": "",
                 })
 
 
@@ -121,8 +121,9 @@ def load_approval_rows(path: Path | None = None) -> list[dict]:
         return []
 
 
-def gate_status(path: Path | None = None) -> list[dict]:
+def gate_status(path: Path | None = None, draft_id: str = "") -> list[dict]:
     rows = load_approval_rows(path)
+    scope = str(draft_id or "").strip()
     result = []
     for gate in GATES:
         latest = None
@@ -130,6 +131,8 @@ def gate_status(path: Path | None = None) -> list[dict]:
             raw_gate = str(row.get("gate") or "").strip()
             decision = str(row.get("decision") or "").strip().upper()
             if not raw_gate or not decision or decision == "PENDING":
+                continue
+            if str(row.get("draft_id") or "").strip() != scope:
                 continue
             try:
                 g = normalize_gate(raw_gate)
@@ -159,12 +162,13 @@ def gate_status(path: Path | None = None) -> list[dict]:
     return result
 
 
-def record_approval(gate, reviewer, decision, notes="", role="", path: Path | None = None) -> dict:
+def record_approval(gate, reviewer, decision, notes="", role="", path: Path | None = None, draft_id: str = "") -> dict:
     gate_info = normalize_gate(gate)
     decision_value = normalize_decision(decision)
     reviewer_name = _clean_text(reviewer, "reviewer", required=True, max_len=120)
     role_value = _clean_text(role, "role", required=False, max_len=80)
     notes_value = _clean_text(notes, "notes", required=False, max_len=1000)
+    draft_value = _clean_text(draft_id, "draft_id", required=False, max_len=120)
     if re.search(r"[\x00-\x1f]", reviewer_name):
         raise ApprovalError("invalid_reviewer", "Reviewer name contains invalid characters.")
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -177,6 +181,7 @@ def record_approval(gate, reviewer, decision, notes="", role="", path: Path | No
         "date": timestamp,
         "decision": decision_value,
         "notes": notes_value,
+        "draft_id": draft_value,
     }
     with file_path.open("a", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDNAMES)
@@ -184,12 +189,14 @@ def record_approval(gate, reviewer, decision, notes="", role="", path: Path | No
     return record
 
 
-def approval_summary(path: Path | None = None) -> dict:
-    statuses = gate_status(path)
+def approval_summary(path: Path | None = None, draft_id: str = "") -> dict:
+    scope = str(draft_id or "").strip()
+    statuses = gate_status(path, draft_id=scope)
     pending = [g["id"] for g in statuses if g["status"] == "PENDING"]
     approved = [g["id"] for g in statuses if g["status"] == "APPROVED"]
     rejected = [g["id"] for g in statuses if g["status"] == "REJECTED"]
     return {
+        "draft_id": scope,
         "gates": statuses,
         "pending": pending,
         "approved": approved,

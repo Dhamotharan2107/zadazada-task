@@ -1,0 +1,3 @@
+age_verified_21=true AND email_consent=true AND state NOT IN [AR,CA,CT,DC,GA,HI,LA,MA,ME,NE,NJ,NY,OH,OR,RI,SD,UT,VT] AND country=US AND NOT Recent Purchasers-7Days AND ((Engaged 120D) OR (Active on site<=30d) OR (Potential Purchasers AND engaged<=120d AND site<=60d)) AND (preference contains fruit/berry/strawberry/dessert/Fruitia/Fifty Bar OR blank) AND NOT menthol-only/tobacco-only AND NOT unengaged_180d/hard_bounce/spam/unsubscribed
+
+NOTE: illustrative eligible ~5,550 (assumption). PDF supplied segment NAMES only. Replace with live Klaviyo counts at G4.

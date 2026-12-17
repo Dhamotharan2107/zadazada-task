@@ -1,0 +1,97 @@
+{
+  "checked_date": "2026-12-15",
+  "warning_exact": "WARNING: This product contains nicotine. Nicotine is an addictive chemical.",
+  "restricted_states_draft": "Draft restricted-state list (configurable; legal/ops to confirm before live): AR, CA, CT, DC, GA, HI, LA, MA, ME, NE, NJ, NY, OH, OR, RI, SD, UT, VT. No international / PO Box / APO / FPO. Unknown state = hold.",
+  "parents": {
+    "raz": {
+      "parent_sku": "PDT-3423",
+      "line": "RAZ RYL VUE 70K Replacement Pod",
+      "slug": "raz-ryl-vue-70k-replacement-pod",
+      "source_url": "https://www.raz-vape.com/products/raz-ryl-vue-70k-replacement-pod",
+      "source_note": "Specs taken from the RAZ RYL VUE 70K product spec listing checked 2026-12-15. That storefront states it is an independent US online store (not RAZ brand HQ), so a human must re-confirm pod-cell and fit details against RAZ's current official spec sheet before go-live. No competitor copy or images were used.",
+      "specs": {
+        "format": "Prefilled replacement pod (power bank/base sold separately \u2014 required and not included)",
+        "puffs_normal": "Up to 70,000 puffs (Normal mode)",
+        "puffs_boost": "About 35,000 puffs (Boost mode)",
+        "e_liquid": "16 mL prefilled, sealed, not refillable",
+        "nicotine": "5% (50 mg/mL)",
+        "coil": "Dual 0.6\u03a9 mesh coil (built into pod)",
+        "airflow": "Adjustable",
+        "fit": "Snaps onto RAZ VUE 50K base and RAZ VUE 70K base (magnetic; threaded/one-piece RAZ models do not fit)",
+        "pod_battery": "200 mAh pod cell (charged via base) \u2014 verify against current RAZ spec sheet before live",
+        "body": "See-through pod"
+      },
+      "variants": [
+        "Bitch Please!",
+        "Blueberry Watermelon",
+        "Blue Raz Blackberry",
+        "Blue Raz Dragonade",
+        "Pretty in Pink"
+      ]
+    },
+    "lm": {
+      "parent_sku": "PDT-3424",
+      "line": "Lost Mary MT35000 Turbo Disposable Vape",
+      "slug": "lost-mary-mt35000-turbo-disposable-vape",
+      "source_url": "https://www.lostmary.com/product/mt35000-turbo.html",
+      "source_note": "Specs from the official Lost Mary MT35000 TURBO product page (lostmary.com) checked 2026-12-15: 1000 mAh, Type-C, 50 mg/mL, 18 mL, up to 35,000 puffs, 106\u00d743\u00d723 mm, blend-in display. Official page notes characterizing flavors are not sold/shipped in California. Only the 50 mg/mL strength is listed here because that is the strength the manufacturer publishes for this model; any 20 mg/mL variant of a supplied flavor needs separate manufacturer confirmation before it is added.",
+      "specs": {
+        "format": "Sealed rechargeable disposable (not refillable, not a pod system)",
+        "puffs": "Up to 35,000 puffs (mode-dependent; Turbo mode uses liquid faster and lowers the total)",
+        "e_liquid": "18 mL prefilled",
+        "nicotine": "5% (50 mg/mL) \u2014 official Parameters listing for MT35000 TURBO",
+        "battery": "1000 mAh rechargeable, USB Type-C (fast charging per manufacturer; charge time not published)",
+        "coil": "Dual mesh coil",
+        "modes": "Smooth / Turbo",
+        "display": "Blend-in display that lights during use (battery + e-liquid)",
+        "size": "106 \u00d7 43 \u00d7 23 mm"
+      },
+      "variants": [
+        "Polar Mint",
+        "Strawberry Banana"
+      ]
+    },
+    "geek": {
+      "parent_sku": "PDT-3425",
+      "line": "Geek Bar Pulse X2 Disposable Vape",
+      "slug": "geek-bar-pulse-x2-disposable-vape",
+      "source_url": "https://www.geekbar.com/product/PULSE-X-2.html",
+      "source_note": "Manufacturer page (geekbar.com PULSE X 2) checked 2026-12-15 confirms the 50,000-puff Regular-mode rating (internal testing footnote), VPU technology and dual-coil design. Liquid volume, battery and coil resistance on that page are presented in product imagery/spec panels; a human must re-confirm the full spec panel against Geek Bar's current official sheet before go-live and delete any figure that cannot be confirmed. Pulse-mode puff figure is labelled a retailer-consensus estimate in copy.",
+      "specs": {
+        "format": "Sealed rechargeable disposable (not refillable)",
+        "puffs_regular": "Up to 50,000 puffs in Regular mode (manufacturer footnote: based on GEEKLAB internal testing under Regular mode only)",
+        "puffs_pulse": "About 25,000 puffs in Pulse mode (retailer-consensus figure; manufacturer page publishes the 50,000 Regular-mode rating)",
+        "e_liquid": "18 mL prefilled",
+        "nicotine": "5% (50 mg/mL)",
+        "battery": "1000 mAh rechargeable, USB-C",
+        "coil": "0.6\u03a9 dual mesh coil",
+        "chip": "VPU dual-core (Vaporization Processing Unit) per manufacturer product page",
+        "display": "3D curved screen",
+        "modes": "Regular / Pulse"
+      },
+      "variants": [
+        "Pink Berry Lemonade",
+        "Grape Slush"
+      ]
+    },
+    "viho": {
+      "parent_sku": "PDT-3426",
+      "line": "Viho Shadow 75K Disposable Pod",
+      "slug": "viho-shadow-75k-disposable-pod",
+      "source_url": "https://vihovape.com/shadow",
+      "source_note": "VIHO's Shadow page is image-heavy and exposes little machine-readable spec text (checked 2026-12-15). Figures above are carried only in the all-10 planning sheet marked 'verify before live' and are NOT used in a completed CSV product. A human must transcribe specs from VIHO's current official Shadow 75K spec panel (or distributor spec sheet) before this parent is built.",
+      "specs": {
+        "format": "Replacement pod for the VIHO Shadow 75K kit/base (pod supplied in this assessment line; confirm kit contents before live)",
+        "puffs": "Up to 75,000 puffs in Normal mode (about 35,000 in Boost \u2014 verify against current VIHO sheet)",
+        "e_liquid": "20 mL",
+        "nicotine": "5% (50 mg/mL) \u2014 verify strength options per flavor before live",
+        "battery": "1000 mAh base + 250 mAh pod (verify before live)",
+        "coil": "Dual mesh coil",
+        "body": "Transparent pod"
+      },
+      "variants": [
+        "Strawberry Cupcake"
+      ]
+    }
+  }
+}

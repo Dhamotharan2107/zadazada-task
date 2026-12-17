@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import HTMLResponse, FileResponse, JSONResponse, Response
@@ -249,11 +250,31 @@ def product_generate(data: dict):
 def content_qa(data: dict):
     return check_content_compliance(data.get("content",""))
 
+def _load_latest_email_draft() -> dict | None:
+    """Return the newest generated email draft that carries a draft_id."""
+    if not GENERATED_DIR.exists():
+        return None
+    candidates = sorted(
+        GENERATED_DIR.glob("email_*.json"),
+        key=lambda p: (p.stat().st_mtime, p.name),
+        reverse=True,
+    )
+    for path in candidates:
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(payload, dict) and payload.get("draft_id"):
+            return payload
+    return None
+
+
 @app.post("/approval/record")
 def approval_record(data: dict):
     """Record a human gate decision (G1-G6) to the local CSV approval log."""
     if not isinstance(data, dict):
         return JSONResponse(status_code=400, content={"error": {"code": "invalid_request", "message": "JSON object required."}, "auto_send": False, "auto_publish": False})
+    draft_id = str(data.get("draft_id") or "").strip()
     try:
         rec = record_approval(
             gate=data.get("gate"),
@@ -261,6 +282,7 @@ def approval_record(data: dict):
             decision=data.get("decision"),
             notes=data.get("notes", ""),
             role=data.get("role", ""),
+            draft_id=draft_id,
         )
     except ApprovalError as err:
         return JSONResponse(status_code=err.status_code, content={
@@ -269,13 +291,17 @@ def approval_record(data: dict):
     return {
         "recorded": rec, "persisted": True,
         "recorded_at": rec["date"],
-        "summary": approval_summary(),
+        "summary": approval_summary(draft_id=rec.get("draft_id", "")),
         "auto_send": False, "auto_publish": False,
         "note": "Recorded to dashboard CSV approval log. " + DEMO_NOTE,
     }
 
-def _approvals_context(message=None, alert_type="ok"):
-    summary = approval_summary()
+def _approvals_context(message=None, alert_type="ok", draft_id=None):
+    latest_draft = _load_latest_email_draft()
+    active_draft_id = str(latest_draft.get("draft_id")) if latest_draft else ""
+    if draft_id is not None:
+        active_draft_id = str(draft_id or "").strip()
+    summary = approval_summary(draft_id=active_draft_id)
     # Determine the next gate to record: the first pending gate in G1‑G6 order
     order = ["G1", "G2", "G3", "G4", "G5", "G6"]
     next_gate = None
@@ -283,9 +309,12 @@ def _approvals_context(message=None, alert_type="ok"):
         if g in summary["pending"]:
             next_gate = g
             break
+    linked_draft = latest_draft if latest_draft and latest_draft.get("draft_id") == active_draft_id else None
     return {
         "page": "approvals",
         "summary": summary,
+        "linked_draft": linked_draft,
+        "draft_id": active_draft_id,
         "gate_options": approvals.GATES,
         "decisions": approvals.VALID_DECISIONS,
         "demo_note": DEMO_NOTE,
@@ -295,12 +324,19 @@ def _approvals_context(message=None, alert_type="ok"):
     }
 
 @app.get("/approvals", response_class=HTMLResponse)
-def approvals_page(request: Request):
-    return templates.TemplateResponse(request=request, name="approvals.html", context=_approvals_context())
+def approvals_page(request: Request, draft_id: str = ""):
+    return templates.TemplateResponse(
+        request=request,
+        name="approvals.html",
+        context=_approvals_context(draft_id=draft_id or None),
+    )
 
 @app.post("/approvals", response_class=HTMLResponse)
 async def approvals_submit(request: Request):
     form = await request.form()
+    submitted_draft_id = str(form.get("draft_id") or "").strip()
+    latest_draft = _load_latest_email_draft()
+    target_draft_id = submitted_draft_id or (str(latest_draft.get("draft_id")) if latest_draft else "")
     try:
         rec = record_approval(
             gate=str(form.get("gate") or ""),
@@ -308,16 +344,19 @@ async def approvals_submit(request: Request):
             decision=str(form.get("decision") or ""),
             notes=str(form.get("notes") or ""),
             role=str(form.get("role") or ""),
+            draft_id=target_draft_id,
         )
         msg = f"Recorded {rec['decision']} for {rec['gate']} by {rec['reviewer_name']} at {rec['date']}."
-        return templates.TemplateResponse(request=request, name="approvals.html", context=_approvals_context(msg, "ok"))
+        if rec.get("draft_id"):
+            msg += f" Linked draft: {rec['draft_id']}."
+        return templates.TemplateResponse(request=request, name="approvals.html", context=_approvals_context(msg, "ok", draft_id=target_draft_id))
     except ApprovalError as err:
         return templates.TemplateResponse(request=request, name="approvals.html",
-                                          context=_approvals_context(err.message, "bad"), status_code=err.status_code)
+                                          context=_approvals_context(err.message, "bad", draft_id=target_draft_id or None), status_code=err.status_code)
 
 @app.get("/api/approvals")
-def approvals_api():
-    return approval_summary()
+def approvals_api(draft_id: str = ""):
+    return approval_summary(draft_id=draft_id)
 
 @app.get("/generated/{filename}")
 def generated_download(filename: str):

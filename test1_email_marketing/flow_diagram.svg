@@ -40,7 +40,7 @@
 <rect class="no" x="30" y="580" width="760" height="150" rx="10"/>
 <text class="t" x="45" y="608">FAILURE LOOPS — any red / QA fail returns to Brief (step 2) — draft is never “fixed” by sending anyway</text>
 <text class="s" x="45" y="632">• Wrong spec/price → re-lock facts from product page, regenerate copy, re-run numeric diff.</text>
-<text class="s" x="45" y="652">• Prohibited claim / youth appeal → blocklist + LLM classifier stops it; compliance reviewer rewrites at G2.</text>
+<text class="s" x="45" y="652">• Prohibited claim / youth appeal → deterministic blocklist/phrase heuristic flags it; compliance reviewer reviews and rewrites at G2/G5.</text>
 <text class="s" x="45" y="672">• Segment count off &gt;25% / unknown state or age → HOLD send; CRM fixes fields; unknown = excluded.</text>
 <text class="s" x="45" y="692">• Broken UTM/link, mobile or Outlook break, spam placement → fix template/link, re-seed (iPhone/Android/Gmail/Outlook).</text>
 <text class="s" x="45" y="712">• Unengaged 180d+ → suppressed from promo → separate 2-step re-engagement → sunset after 30 days.</text>

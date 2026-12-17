@@ -371,10 +371,10 @@ window.addEventListener("pageshow", function () {
       });
     }
     if (p.estimates && p.estimates.note) {
-      var est = section(panel, "Estimates (not verified facts)");
+      var est = section(panel, "Unverified guesses (not verified facts)");
       est.appendChild(el("p", "ai-body-copy", p.estimates.note));
       addList(est, (p.estimates.keyword_estimates || []).map(function (k) {
-        return (k.keyword || "") + " — " + (k.role || "keyword") + " · est. volume " + (k.search_volume_estimate_monthly_us || "n/a") + "/mo · KD " + (k.keyword_difficulty_estimate_0_100 || "n/a") + " (estimate)";
+        return (k.keyword || "") + " — " + (k.role || "keyword") + " · unverified guess volume " + (k.search_volume_unverified_guess_monthly_us || "n/a") + "/mo · KD " + (k.keyword_difficulty_unverified_guess_0_100 || "n/a") + " (unverified guess)";
       }));
     }
     if ((p.flags || []).length) {

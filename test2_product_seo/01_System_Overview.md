@@ -22,7 +22,7 @@ Competitor pages were used **only** to know which products/flavors exist (the su
 ## 3. Keyword research (honest method)
 
 - Terms were harvested from **Google autocomplete (US, en)** on 2026-12-15 for each parent + flavor (e.g. “lost mary mt35000 turbo flavors / price / best flavors”, “geek bar pulse x2 best flavors / price”, “raz vue 70k pod flavors”, “viho shadow 75k pod/kit”).
-- **Search volume/difficulty in `data/keyword_research.csv` are directional ESTIMATES**, because Ahrefs/Semrush were not connected in this environment. They are labelled as estimates in every row and must be validated before spending. Parent terms rank the parent page; flavor long-tails support variant headings/FAQs/search keywords without creating thin duplicate pages.
+- **Search volume/difficulty in `data/keyword_research.csv` are UNVERIFIED GUESSES**, because Google autocomplete does not provide volume or difficulty and Ahrefs/Semrush were not connected in this environment. They are labelled as unverified guesses in every row and must be validated before spending. Parent terms rank the parent page; flavor long-tails support variant headings/FAQs/search keywords without creating thin duplicate pages.
 - Meta titles ≤60 chars and descriptions 130–160 chars in `data/seo_sheet_all_10.csv/.xlsx` (verified by script).
 
 ## 4. Spec extraction — manufacturer only

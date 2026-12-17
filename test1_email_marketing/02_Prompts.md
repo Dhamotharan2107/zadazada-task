@@ -182,7 +182,7 @@ Rules:
 ## 6. Send timing prompt
 
 ```text
-Recommend the best send day and time for this Vape Bar USA campaign, with timezone, A/B test design and reasoning. Use the supplied benchmark: open 38.77%, CTR 2.23%, placed order 0.51%. Campaign is a limited-time price drop on a fruit/dessert disposable vape. Audience is US adults 21+ across time zones. Avoid Monday morning and weekends unless data supports them.
+Recommend the best send day and time for this Vape Bar USA campaign, with timezone, A/B test design and reasoning. Use the supplied benchmark: open 38.77%, CTR 2.23%, placed order 0.51%. Campaign is a price drop on a fruit/dessert disposable vape. Audience is US adults 21+ across time zones. Avoid Monday morning and weekends unless data supports them.
 
 Return JSON: { "day": "", "time_local": "", "timezone": "", "ab_test_plan": "", "reasoning": [], "fallback": "" }
 ```

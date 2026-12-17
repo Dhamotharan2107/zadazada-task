@@ -26,7 +26,7 @@
           <a href="/downloads/test2_flow" class="file-link"><span>{{ icons.icon('list') }} <span><b>Product process map</b><small>See how product content is prepared</small></span></span>{{ icons.icon('download') }}</a>
           {% for d in [('raz', 'RAZ RYL Vue 70K'), ('lm', 'Lost Mary MT35000 Turbo'), ('geek', 'Geek Bar Pulse X2')] %}
           <a href="/downloads/description_{{ d[0] }}" class="file-link"><span>{{ icons.icon('file') }} <span><b>{{ d[1] }} description</b><small>Product description HTML</small></span></span>{{ icons.icon('download') }}</a>
-          <a href="/downloads/schema_html_{{ d[0] }}" class="file-link"><span>{{ icons.icon('file') }} <span><b>{{ d[1] }} schema snippet</b><small>JSON-LD HTML snippet</small></span></span>{{ icons.icon('download') }}</a>
+          <a href="/downloads/{{ d[0] }}_schema_html" class="file-link"><span>{{ icons.icon('file') }} <span><b>{{ d[1] }} schema snippet</b><small>JSON-LD HTML snippet</small></span></span>{{ icons.icon('download') }}</a>
           <a href="/downloads/plagiarism_{{ d[0] }}" class="file-link"><span>{{ icons.icon('file') }} <span><b>{{ d[1] }} originality report</b><small>Internal comparison report — not a Quetext score</small></span></span>{{ icons.icon('download') }}</a>
           {% endfor %}
         </article>

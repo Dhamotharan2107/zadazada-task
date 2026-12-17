@@ -41,8 +41,14 @@
 - **Automated checks are deterministic only:** URL/UTM format, required fields, exact warning/21+ presence, prohibited-claim blocklist, price/spec consistency and HTML/SEO structure checks. Spam-trigger detection and HTML structure are heuristics, not proof of deliverability, rendering or compliance.
 - **Heuristic only:** spam-trigger list scan, HTML structure checks; there is no LLM/semantic claim classifier and no automated link-reachability crawler.
 - **Human checks (not automated and not claimed as passed):** clicking every link, inbox/spam and real-client rendering, legal/compliance review, CAN-SPAM address verification, product-fact verification against source pages, and all approval gates G1–G6.
-- **External services not connected/unavailable in this environment:** Klaviyo (live segments, previews, deliverability/auth, send), Quetext (originality scan/score), BigCommerce (sandbox import), Ahrefs/Semrush (keyword volumes — estimates only). No Quetext, Klaviyo, BigCommerce or Ahrefs/Semrush result is claimed.
+- **External services not connected/unavailable in this environment:** Klaviyo (live segments, previews, deliverability/auth, send), Quetext (originality scan/score), BigCommerce (sandbox import), Ahrefs/Semrush (keyword volumes/difficulty are unverified guesses only). No Quetext, Klaviyo, BigCommerce or Ahrefs/Semrush result is claimed.
 - No Klaviyo account/credentials were supplied → draft/export pack only; live count, seed test, DKIM/DMARC and send must be done by a human in Klaviyo.
 - Segment counts (~5,550 eligible) are **illustrative assumptions** — the PDF supplied segment names only.
 - Restricted-state list is a **draft requiring legal confirmation** (store shipping page checked 2026-12-15 does not enumerate states).
 - Spam/deliverability and device rendering were not verified by a live seed send in this environment; readiness is documented as unperformed/manual above.
+
+## Open points (unresolved — human confirmation required)
+- **Live “was” price vs brief:** the live site showed **$24.99** as the “was” price, while the brief says **$21.99**. The campaign uses the brief figure and must not be treated as resolved until a person confirms the reference price.
+- **Restricted-state list source:** no source was supplied for the restricted-state draft list (AR, CA, CT, DC, GA, HI, LA, MA, ME, NE, NJ, NY, OH, OR, RI, SD, UT, VT); legal/ops must confirm.
+- **Brief URL vs store URL:** the brief says `fiftybar` while the store uses `fifty-bar`; verify the final live product URL before send.
+

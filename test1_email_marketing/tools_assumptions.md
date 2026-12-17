@@ -25,3 +25,9 @@
 - Compliance footer must contain the exact nicotine warning (`WARNING: This product contains nicotine. Nicotine is an addictive chemical.`) and the `21+` statement.
 - CTA must have `primary_label` and `secondary_label`.
 - Flags must include "Confirm physical mailing address before sending."
+
+## Open Points (unresolved; do not present as verified)
+- **Was-price conflict:** live site showed was **$24.99**, while the brief says **$21.99**. The campaign keeps the brief-supplied $21.99 → $16.99 offer and requires human confirmation.
+- **Restricted-state list:** the draft list has **no supplied source**; legal/ops must confirm it before send.
+- **URL spelling:** brief URL says `fiftybar`, store uses `fifty-bar`; the draft uses the store-style `fifty-bar` product URL pending human confirmation.
+

@@ -47,4 +47,4 @@ Originality note: you cannot run Quetext — state that and require the human ru
 
 `dashboard/app/prompts.py` (prompts above as constants) · `dashboard/app/products_data.py` (fact-locked supplied data for the 3 completed parents + Viho sheet record) · `POST /products/generate` (validate → spec record → copy record → QA verdict; `auto_publish:false`) · deterministic validators in `dashboard/app/validators.py`.
 
-**What did not run here (honest):** no Ahrefs/Semrush (volumes are labelled estimates), no Quetext (reports give internal overlap + human steps), no live BigCommerce import (sandbox CSV + import checklist in System Overview §8), no image generation (manufacturer assets only, per brief). Each is a named human step, not a hidden gap.
+**What did not run here (honest):** no Ahrefs/Semrush (volume/difficulty are labelled unverified guesses because Google autocomplete does not provide them), no Quetext (reports give internal overlap + human steps), no live BigCommerce import (sandbox CSV + import checklist in System Overview §8), no image generation (manufacturer assets only, per brief). Each is a named human step, not a hidden gap.

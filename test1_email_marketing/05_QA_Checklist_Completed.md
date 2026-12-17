@@ -49,7 +49,7 @@ Technical QA status is reported separately from human approval status. Pending h
 | Klaviyo | NOT CONNECTED | No draft push, segment count or deliverability check; exports are manual. No send endpoint exists |
 | BigCommerce | NOT CONNECTED | CSV is export-only; no sandbox import test was run (Test 2 scope) |
 | Quetext | NOT CONNECTED | No Quetext scan or score; local reports are word-overlap only and labelled as such |
-| Ahrefs / Semrush | NOT CONNECTED | No live keyword-volume data; estimates are clearly labelled estimates |
+| Ahrefs / Semrush | NOT CONNECTED | No live keyword-volume data; volume/difficulty figures are clearly labelled unverified guesses (Google autocomplete does not provide them) |
 | Link crawler / real-client rendering / deliverability auth | NOT IMPLEMENTED | Manual checklist steps at G5 |
 
 ## Seed-test script for the human reviewer (5 minutes)

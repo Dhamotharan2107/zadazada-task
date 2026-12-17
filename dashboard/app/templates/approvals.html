@@ -16,6 +16,28 @@
     {% endif %}
     <div class="note">{{ demo_note }} No gate is pre-approved; original pending rows are preserved.</div>
 
+    <div class="approval-card">
+      <h3>Linked email draft</h3>
+      {% if linked_draft %}
+        <p><b>Draft ID:</b> {{ linked_draft.draft_id }}</p>
+        <p><b>Subjects:</b></p>
+        <ul>
+          {% for s in linked_draft.subjects %}
+            <li><b>{{ s.id }}:</b> {{ s.text }}</li>
+          {% endfor %}
+        </ul>
+        <div class="linked-draft-body">
+          {% if linked_draft.headline %}<p><b>Headline:</b> {{ linked_draft.headline }}</p>{% endif %}
+          {% for section in linked_draft.body_sections %}
+            <p><b>{{ section.heading }}</b><br>{{ section.copy }}</p>
+          {% endfor %}
+        </div>
+        <p class="muted">A new generated draft gets a new draft ID and starts PENDING; earlier decisions stay linked to their own draft ID.</p>
+      {% else %}
+        <p class="muted">No generated email draft is linked yet. Generate a draft on the email campaign page to review its subject lines and body here.</p>
+      {% endif %}
+    </div>
+
     <div class="approval-layout">
       <div class="approval-card">
         <h3>Gate status</h3>
@@ -49,6 +71,7 @@
       <div class="approval-card">
         <h3>Record a decision</h3>
         <form method="post" action="/approvals" class="approval-form">
+          <input type="hidden" name="draft_id" value="{{ draft_id }}">
           <div class="field">
             <label for="approval_gate">Gate</label>
             <select id="approval_gate" name="gate" required>
@@ -91,7 +114,7 @@
         {% else %}
           <p class="muted">All gates are already recorded.</p>
         {% endif %}
-        <p class="page-switch"><a href="/downloads/approval_log">Download approval log (CSV)</a> · <a href="/api/approvals">View JSON</a></p>
+        <p class="page-switch"><a href="/downloads/approval_log">Download approval log (CSV)</a> · <a href="/api/approvals{% if draft_id %}?draft_id={{ draft_id }}{% endif %}">View JSON</a></p>
         <script>
         document.addEventListener('DOMContentLoaded', function() {
           var btn = document.getElementById('next-gate-btn');

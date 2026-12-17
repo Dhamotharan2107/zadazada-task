@@ -97,6 +97,8 @@ We lowered the price on a flavor built around ripe strawberry and dessert notes.
 ### Plain-text version
 
 ```text
+Subject: Save $5 on Strawberry Shortcake Fruitia x Fifty Bar
+
 VAPE BAR USA
 
 Sweet Deal: $5 Off Strawberry Shortcake Fruitia x Fifty Bar
@@ -234,7 +236,7 @@ Exclude duplicates automatically (Klaviyo profiles are unique).
 
 ## 6. State shipping restrictions
 
-> **Assumption / legal review flag:** VapeBarUSA publishes a shipping policy (domestic US only; no international; no PO Box, APO or FPO) but does not publish a state-by-state list on the page checked 2026-12-15. For this draft, the system uses a configurable restricted-state list based on public state-law summaries checked 2026-12-15 and requires compliance/legal confirmation before send. This is not legal advice.
+> **Assumption / legal review flag:** VapeBarUSA publishes a shipping policy (domestic US only; no international; no PO Box, APO or FPO) but does not publish a state-by-state list on the page checked 2026-12-15. For this draft, the system uses a configurable restricted-state list, but **no source was supplied for that list**. It is an unverified draft and requires compliance/legal confirmation before send. This is not legal advice.
 
 **Restricted/excluded states for this flavored disposable vape campaign (draft list):** Arkansas, California, Connecticut, District of Columbia, Georgia, Hawaii, Louisiana, Maine, Massachusetts, Nebraska, New Jersey, New York, Ohio, Oregon, Rhode Island, South Dakota, Utah, Vermont.
 
@@ -330,3 +332,11 @@ Exclude duplicates automatically (Klaviyo profiles are unique).
 ```
 
 **How results feed back:** after 72 hours (and 7 days for revenue), a human pastes Klaviyo results into `data/campaign_results.csv`; the learning-loop prompt compares against the three-campaign average (38.77% open / 2.23% CTR / 0.51% placed order) and proposes next brief changes and prompt notes. Changes require two consecutive campaigns or statistical confidence before becoming a permanent prompt change (avoid overfitting one send). See `06_Time_Cost_Failure_Modes.md` for targets and failure handling.
+
+---
+
+## 11. Open points (unresolved — not treated as verified)
+
+- **Live “was” price conflict:** the live site showed **$24.99** as the “was” price, while the brief supplied **$21.99**. This campaign keeps the brief-supplied $21.99 → $16.99 figures; a human must confirm the intended reference price before send.
+- **Restricted-state list has no supplied source:** the draft list (AR, CA, CT, DC, GA, HI, LA, MA, ME, NE, NJ, NY, OH, OR, RI, SD, UT, VT) is not backed by a supplied source and needs legal/ops confirmation before G4.
+- **Brief URL vs store URL:** the brief URL says `fiftybar` while the store URL uses `fifty-bar`. This draft uses the store-style URL `https://vapebarusa.com/products/strawberry-shortcake-fruitia-x-fifty-bar-20k`; a human must verify the final live URL before send.

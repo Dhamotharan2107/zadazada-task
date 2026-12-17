@@ -105,7 +105,7 @@ flowchart TD
 
 1. The assessment PDF supplied segment **names** but not actual list counts; illustrative counts in segment tables are assumptions for sizing only and must be replaced by live Klaviyo counts before approval.
 2. Klaviyo API credentials and the actual Klaviyo account were not supplied. The system produces a Klaviyo-ready draft/export; a person pastes/imports into Klaviyo and sends manually.
-3. VapeBarUSA’s published shipping policy does not enumerate restricted states. The system uses a configurable restricted-state list based on public state-law summaries checked 2026-12-15 and requires compliance/legal confirmation before sending. This is not legal advice.
+3. VapeBarUSA’s published shipping policy does not enumerate restricted states, and **no source was supplied for the draft restricted-state list**. The system uses a configurable restricted-state list that requires compliance/legal confirmation before sending. This is not legal advice.
 4. The “past campaign results” are the three aggregate rows supplied; raw click/revenue data was not provided.
 5. No real customer data was used. All segment logic is based only on the supplied segment names and generic engagement/recency definitions.
 6. CAN-SPAM requires a physical postal address; the template includes a clearly marked placeholder that must be filled from the store’s sender settings before sending. Automated QA flags that placeholder as a failure for technical email QA rather than treating a placeholder as a real address.

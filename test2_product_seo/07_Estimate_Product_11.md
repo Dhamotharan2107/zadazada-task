@@ -5,7 +5,7 @@
 | Step | Time | Notes / failure risk |
 |---|---:|---|
 | 1. Identify parent vs variants; find manufacturer page | 5 min | Biggest time sink if the model has flavor/strength editions (confirm strength published per model) |
-| 2. Keyword grouping (autocomplete) + human Ahrefs/Semrush validation | 5 min (+10 min if validating volumes) | Volumes in this run are estimates — budgeting the validation pass is honest |
+| 2. Keyword grouping (autocomplete) + human Ahrefs/Semrush validation | 5 min (+10 min if validating volumes) | Volumes in this run are unverified guesses — budgeting the validation pass is honest |
 | 3. Spec extraction → fact JSON (field-level flags) | 8–12 min | Image-heavy pages (VIHO) can double this; PDF/distributor sheet may be needed |
 | 4. Original copy gen + human edit (550–700 words, FAQs, meta/slug) | 10–15 min | Generation ~1–2 min; human read is the quality gate |
 | 5. Images: download manufacturer asset, rename, alt text, resize | 5–8 min | +10 min if a plain packshot must be requested (RAZ/VIHO flag in this run) |

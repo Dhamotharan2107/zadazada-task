@@ -262,6 +262,7 @@ def _email_normalize(campaign: dict, brief: dict, data: dict, meta: dict, qa_inp
     compliance = check_content_compliance("\n".join(copy_parts))
 
     result = {
+        "draft_id": f"email_{uuid.uuid4().hex[:12]}",
         "campaign_id": brief["campaign_id"],
         "status": "DRAFT_HUMAN_APPROVAL_REQUIRED",
         "ai_generated": True,
@@ -860,8 +861,8 @@ def generate_product_content(data: dict) -> dict:
         {
             "keyword": k.get("keyword"),
             "role": k.get("role"),
-            "search_volume_estimate_monthly_us": k.get("search_volume_estimate_monthly_us"),
-            "keyword_difficulty_estimate_0_100": k.get("keyword_difficulty_estimate_0_100"),
+            "search_volume_unverified_guess_monthly_us": k.get("search_volume_unverified_guess_monthly_us"),
+            "keyword_difficulty_unverified_guess_0_100": k.get("keyword_difficulty_unverified_guess_0_100"),
             "source": k.get("source"),
             "note": k.get("note"),
         }
@@ -881,7 +882,7 @@ def generate_product_content(data: dict) -> dict:
     }
     estimates = {
         "keyword_estimates": kw_rows,
-        "note": "Keyword volumes/difficulty are ESTIMATES (Ahrefs/Semrush not connected). Do not present them as verified facts in copy.",
+        "note": "Keyword volumes/difficulty are UNVERIFIED GUESSES (Google autocomplete does not provide them; Ahrefs/Semrush not connected). Do not present them as verified facts in copy.",
     }
     supplied_store_data = {
         "flavor": flavor,
@@ -918,7 +919,7 @@ def generate_product_content(data: dict) -> dict:
 You are generating PRODUCT CONTENT as strict JSON from the supplied VERIFIED FACTS.
 Rules:
 - Use ONLY verified_facts.manufacturer_specs. Never invent puffs, mL, nicotine strength, battery, coil, size or features. Omit missing specs rather than guessing.
-- estimates_not_for_copy are estimates only; never mention or quote search volumes/difficulty.
+- estimates_not_for_copy contain UNVERIFIED GUESSES only; never mention or quote search volumes/difficulty.
 - Write original copy in American English with a natural "we/you" tone (use both "we/our" and "you/your"). 550-700 words in description_html with at least two clear, unique H2 section headings (h2/h3/p/ul), a specification list, and do not put an H1 in the HTML (the product name is the page H1).
 - Mention both brand phrases exactly once and naturally in description_html: "VapeBarUSA.com" and "Vape Online Store".
 - Include the exact nicotine warning and an "21+ only" statement in description_html.

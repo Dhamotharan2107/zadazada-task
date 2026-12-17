@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import copy
+import json
 import os
 import re
 import sys
@@ -484,6 +485,62 @@ class ApprovalPersistenceTests(unittest.TestCase):
         self.assertTrue(all(row["decision"] == "PENDING" for row in csv.DictReader(text.splitlines())))
 
 
+class ApprovalDraftLinkTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = _temp_approval_file(self.tmp.name)
+        self.generated = Path(self.tmp.name) / "generated"
+        self.generated.mkdir()
+        self.patchers = [
+            patch("app.approvals.APPROVAL_FILE", self.path),
+            patch("app.main.GENERATED_DIR", self.generated),
+        ]
+        for patcher in self.patchers:
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def _write_draft(self, draft_id, subject, body, mtime):
+        path = self.generated / f"email_{draft_id}.json"
+        payload = {
+            "draft_id": draft_id,
+            "subjects": [{"id": "A", "text": subject}, {"id": "B", "text": "Second subject"}],
+            "headline": body,
+            "body_sections": [{"heading": "Body", "copy": body}],
+        }
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        os.utime(path, (mtime, mtime))
+        return path
+
+    def test_new_draft_starts_pending_and_page_shows_linked_draft(self):
+        self._write_draft("draft_a", "Subject A one", "Body copy one", 1000)
+        r = client.post("/approval/record", json={
+            "gate": "G1", "reviewer": "Local Reviewer", "decision": "APPROVED",
+            "draft_id": "draft_a",
+        })
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertEqual(r.json()["recorded"]["draft_id"], "draft_a")
+        summary_a = client.get("/api/approvals?draft_id=draft_a").json()
+        self.assertEqual(summary_a["approved"], ["G1"])
+
+        # A newer draft has its own draft_id and starts completely PENDING.
+        self._write_draft("draft_b", "Subject B new", "Body copy new", 2000)
+        summary_b = client.get("/api/approvals?draft_id=draft_b").json()
+        self.assertEqual(summary_b["pending"], ["G1", "G2", "G3", "G4", "G5", "G6"])
+        self.assertEqual(summary_b["approved"], [])
+
+        page = client.get("/approvals")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("draft_b", page.text)
+        self.assertIn("Subject B new", page.text)
+        self.assertIn("Body copy new", page.text)
+        self.assertIn("Human approval pending", page.text)
+        self.assertIn('name="draft_id" value="draft_b"', page.text)
+
+        # The older draft keeps its own linked decision.
+        self.assertEqual(client.get("/api/approvals?draft_id=draft_a").json()["approved"], ["G1"])
+
+
 class DownloadsAndMockupTests(unittest.TestCase):
     def test_every_mapped_download_returns_200(self):
         self.assertGreater(len(DOWNLOADS), 20)
@@ -491,6 +548,20 @@ class DownloadsAndMockupTests(unittest.TestCase):
             r = client.get(f"/downloads/{name}")
             self.assertEqual(r.status_code, 200, f"{name}: {r.status_code}")
             self.assertGreater(len(r.content), 0, name)
+
+    def test_every_same_origin_link_on_pages_returns_200(self):
+        pages = ["/", "/email-campaign", "/product-content", "/safety-checks",
+                 "/files", "/settings", "/approvals", "/workflow-guide"]
+        checked = 0
+        for page in pages:
+            response = client.get(page)
+            self.assertEqual(response.status_code, 200, page)
+            for href in set(re.findall(r'href="(/[^"#]*)"', response.text)):
+                href = href.replace("&amp;", "&")
+                link = client.get(href)
+                self.assertEqual(link.status_code, 200, f"{page} -> {href}: {link.status_code}")
+                checked += 1
+        self.assertGreater(checked, 20)
 
     def test_required_deliverable_categories_are_mapped(self):
         for name in (
@@ -580,6 +651,15 @@ class ReportBuilderIntegrationTests(unittest.TestCase):
         return FakeForm({
             "workflow": "products", "product_flavor": flavor, "source_verified": "on",
         })
+
+    def test_report_download_links_all_return_200(self):
+        for form in (self._email_form(), self._product_form()):
+            report = build_report(form)
+            for card in report["cards"]:
+                for download in card.get("downloads", []):
+                    href = download["href"]
+                    response = client.get(href)
+                    self.assertEqual(response.status_code, 200, f"{href}: {response.status_code}")
 
     def test_email_report_shows_individual_checks_kinds_and_missing_address(self):
         report = build_report(self._email_form())
@@ -689,7 +769,7 @@ class ReportBuilderIntegrationTests(unittest.TestCase):
         report = build_report(self._product_form("Polar Mint"))
         product = report["cards"][0]["product"]
         self.assertIn("verified", product["verified_note"].lower())
-        self.assertIn("ESTIMATES", product["keyword_note"])
+        self.assertIn("UNVERIFIED GUESSES", product["keyword_note"])
         self.assertIn("not connected", product["keyword_note"].lower())
 
     def test_run_route_renders_technical_qa_and_pending_approval(self):

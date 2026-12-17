@@ -462,7 +462,7 @@ def _product_card(form):
     if key in ("raz", "lm", "geek"):
         downloads += [
             {"label": "Schema JSON", "href": f"/downloads/{key}_schema_json"},
-            {"label": "Schema HTML snippet", "href": f"/downloads/schema_html_{key}"},
+            {"label": "Schema HTML snippet", "href": f"/downloads/{key}_schema_html"},
             {"label": "Product description (HTML)", "href": f"/downloads/description_{key}"},
             {"label": "Product summary (MD)", "href": f"/downloads/summary_{key}"},
             {"label": "Internal originality report", "href": f"/downloads/plagiarism_{key}"},
@@ -488,7 +488,7 @@ def _product_card(form):
             "variants": variants,
             "specs": specs,
             "keyword": seo.get("primary_keyword_flavor") or seo.get("primary_keyword_parent", ""),
-            "keyword_note": "Keyword and search-volume/difficulty figures are ESTIMATES from the supplied research (Ahrefs/Semrush not connected), not verified facts.",
+            "keyword_note": "Keyword and search-volume/difficulty figures are UNVERIFIED GUESSES (Google autocomplete does not provide them; Ahrefs/Semrush not connected), not verified facts.",
             "collections": ", ".join(c.strip() for c in (seo.get("collections") or "").split(";") if c.strip()),
             "image_alt": seo.get("image_alt", ""),
             "warning": WARNING,

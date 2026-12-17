@@ -14,7 +14,7 @@ QA checks and clear notes on what could not be run live. Nothing sends email or 
 | `test1_email_marketing/tools_assumptions.md` | Tools and assumptions for Test 1 (Groq API, unittest, data files, key constraints). |
 | `test2_product_seo/tools_assumptions.md` | Tools and assumptions for Test 2 (Groq API, unittest, data files, key constraints). |
 | `test2_product_seo/helpful_content_rubric.md` | 10-point helpful-content self-assessment rubric (not a Google score). |
-| `test2_product_seo/all_10_names_coverage.md` | Verification that all 10 supplied names cover keywords, volume/difficulty, collections, internal links, flavor+strength variants, and restricted-states draft lists (all ESTIMATE-labelled). |
+| `test2_product_seo/all_10_names_coverage.md` | Verification that all 10 supplied names cover keywords, volume/difficulty, collections, internal links, flavor+strength variants, and restricted-states draft lists (volume/difficulty are UNVERIFIED GUESS-labelled; restricted states are draft with no supplied source). |
 | `submission/Test_1_Email_Marketing/` | Submission folder with live-run evidence, flow diagram, prompts, final outputs. |
 | `submission/Test_2_Product_SEO/` | Submission folder with live-run evidence, flow diagram, prompts, final outputs. |
 
@@ -95,7 +95,7 @@ Flavors are variants of one product, not separate products.
 | `data/BigCommerce_Import_ProvidedSchema_50col.csv` | Draft import file, ready for a test import |
 | `data/seo_sheet_all_10.xlsx` / `.csv` | All 10 products: keywords, meta title, description, slug, category |
 | `data/product_specs.json` / `.csv` | Specs taken from the manufacturer |
-| `data/keyword_research.csv` | Keyword list with estimated search numbers |
+| `data/keyword_research.csv` | Keyword list with UNVERIFIED GUESS volume/difficulty numbers (Google autocomplete does not provide them) |
 | `data/tools_assumptions.md` | Tools and assumptions for Test 2 |
 | `content/` | Original descriptions for the 3 completed products |
 | `schema/` | Product + FAQ structured data |
@@ -134,7 +134,7 @@ Some tools were not available, so no results were faked:
 | Tool | Status |
 |---|---|
 | Klaviyo | Not connected - ready-to-paste draft pack prepared instead |
-| Ahrefs / Semrush | Not connected - keyword numbers marked as estimates |
+| Ahrefs / Semrush | Not connected - keyword volume/difficulty numbers marked as unverified guesses |
 | Quetext | Not run - reports include steps for a human to run it |
 | BigCommerce | Not connected - CSV prepared and checked, ready for a test import |
 
