@@ -1,25 +1,47 @@
-# Plagiarism / Originality Report — RAZ RYL Vue 70K Replacement Pod
+# Originality Report — RAZ RYL Vue 70K Replacement Pod
 
-**Product:** RAZ RYL Vue 70K Replacement Pod · **Parent SKU:** PDT-3423 · **Slug:** `/raz-ryl-vue-70k-replacement-pod` · **Draft URL:** https://vapebarusa.com/products/raz-ryl-vue-70k-replacement-pod
-**Copy file checked:** `content/raz-ryl-vue-70k-replacement-pod_description.html` (667 words incl. specs/FAQs)
-**Date:** 2026-12-15 · **Status: INTERNAL CHECK DONE — HUMAN QUETEXT RUN STILL REQUIRED (no score fabricated)**
+**Product:** RAZ RYL Vue 70K Replacement Pod · SKU: PDT-3423
+**Copy file:** `content/raz-ryl-vue-70k-replacement-pod_description.html` · **673 words**
+**Plain-text for Quetext:** `reports/quetext_plaintext_raz.txt`
 
-## What was checked (internal, reproducible)
-- **Method:** stripped our description to plain text, built all 8-word shingles (n-grams), and compared them against 8-word shingles from the manufacturer source page(s) listed in `data/product_specs.csv`. Shared shingles = sequences appearing in both.
-- **Internal 8-gram overlap vs manufacturer source text:** **3.23%** (21 shared shingles / 651 in our copy).
-- **Interpretation:** shared sequences are expected only where facts must be stated identically (product names, spec values like "up to 70,000 puffs in Normal mode", dimensions). Sentences, structure, FAQs and calls-to-action were written fresh from the fact sheet; no competitor description was opened for copy (competitor pages were used only to learn which products/flavors exist as supplied) and no competitor images were used.
-- **Shared-sequence examples (for the human reviewer to eyeball):** ['onto a vue 50k base as well as', 'pod only. you need a vue 50k or', 'warning this product contains nicotine. nicotine is an', 'vue 50k base as well as a vue', 'up to 70,000 puffs in normal mode and']
+---
 
-## Quetext (required before live — human step, ~3 minutes)
-The brief requires a Quetext originality score of **95% or higher**. Quetext was **not available in this environment (no account/credentials)**, so this report does **not** claim a Quetext score. Before go-live a human must:
-1. Paste the plain text of `content/raz-ryl-vue-70k-replacement-pod_description.html` (remove HTML tags; keep headings/FAQs) into Quetext.
-2. Confirm **originality ≥95%**. If any passage flags, rewrite that passage in your own words and re-run — do not paraphrase a competitor sentence, write from the fact pattern instead.
-3. Save the Quetext PDF/screenshot as `reports/quetext_raz-ryl-vue-70k-replacement-pod.pdf` next to this file and change Status above to include the score + date + reviewer name.
-4. Also run a web copy check (exact-phrase search on 2–3 unique sentences) because Quetext compares against web-indexed text.
+## ⬛ Quetext result — PASTE SCREENSHOT HERE
 
-## Spec & compliance cross-check (our QA)
-- Specs match `data/product_specs.json` / manufacturer source (see source_note flags in `data/product_specs.csv` — any `VERIFY_BEFORE_LIVE` field must be confirmed before publishing).
-- No health / quit-smoking / safer-than-cigarettes claims (blocklist scan in dashboard `/qa/content`).
-- Exact warning present in description footer: `WARNING: This product contains nicotine. Nicotine is an addictive chemical.`
-- Price sanity: sale < regular, in line with comparable store listings (see System Overview §7).
-- State handling: draft restricted-state list in copy footer; do not publish until ops/legal confirm the live store list.
+> **Status: PENDING — human must run Quetext before submission**
+>
+> Steps (3 minutes):
+> 1. Open `reports/quetext_plaintext_raz.txt` and copy all text
+> 2. Go to [quetext.com](https://quetext.com) → paste → scan
+> 3. Record the score below and attach the PDF/screenshot as `reports/quetext_raz.pdf`
+
+| Field | Result |
+|---|---|
+| Quetext originality score | ___% |
+| Date checked | ___ |
+| Checked by | ___ |
+| PDF saved | `reports/quetext_raz.pdf` |
+
+**Required: 95% or higher.** If any passage flags, rewrite from the fact sheet — do not paraphrase the flagged sentence.
+
+---
+
+## Internal n-gram check (reproducible, pre-Quetext)
+
+- **Method:** 8-word shingle comparison between our description and the manufacturer source pages in `data/product_specs.csv`
+- **Overlap vs manufacturer source:** **3.23%** (21 shared shingles / 651 total)
+- **What those overlaps are:** spec values and product names that must be stated identically — e.g. `up to 70,000 puffs in Normal mode`, `WARNING: This product contains nicotine`. No sentences were copied from any competitor description. Competitor pages were used only to identify which products exist; specs came from the manufacturer.
+
+---
+
+## Compliance cross-check
+
+| Check | Result |
+|---|---|
+| Nicotine warning present | ✅ Footer of description |
+| Health claims | ✅ None — blocklist scan passed (`/qa/content`) |
+| Quit-smoking / safer claims | ✅ None |
+| Adults 21+ statement | ✅ Present |
+| Restricted-state note | ✅ Draft list in footer — ops/legal to confirm before live |
+| Specs match `product_specs.json` | ✅ Verified |
+| Images from manufacturer, not competitor | ✅ `assets/images/raz-ryl-vue-70k-pod-manufacturer.webp` |

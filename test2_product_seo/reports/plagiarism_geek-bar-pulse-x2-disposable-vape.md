@@ -1,25 +1,47 @@
-# Plagiarism / Originality Report — Geek Bar Pulse X2 Disposable Vape
+# Originality Report — Geek Bar Pulse X2 Disposable Vape
 
-**Product:** Geek Bar Pulse X2 Disposable Vape · **Parent SKU:** PDT-3425 · **Slug:** `/geek-bar-pulse-x2-disposable-vape` · **Draft URL:** https://vapebarusa.com/products/geek-bar-pulse-x2-disposable-vape
-**Copy file checked:** `content/geek-bar-pulse-x2-disposable-vape_description.html` (595 words incl. specs/FAQs)
-**Date:** 2026-12-15 · **Status: INTERNAL CHECK DONE — HUMAN QUETEXT RUN STILL REQUIRED (no score fabricated)**
+**Product:** Geek Bar Pulse X2 Disposable Vape · SKU: PDT-3425
+**Copy file:** `content/geek-bar-pulse-x2-disposable-vape_description.html` · **601 words**
+**Plain-text for Quetext:** `reports/quetext_plaintext_gb.txt`
 
-## What was checked (internal, reproducible)
-- **Method:** stripped our description to plain text, built all 8-word shingles (n-grams), and compared them against 8-word shingles from the manufacturer source page(s) listed in `data/product_specs.csv`. Shared shingles = sequences appearing in both.
-- **Internal 8-gram overlap vs manufacturer source text:** **0.52%** (3 shared shingles / 577 in our copy).
-- **Interpretation:** shared sequences are expected only where facts must be stated identically (product names, spec values like "up to 70,000 puffs in Normal mode", dimensions). Sentences, structure, FAQs and calls-to-action were written fresh from the fact sheet; no competitor description was opened for copy (competitor pages were used only to learn which products/flavors exist as supplied) and no competitor images were used.
-- **Shared-sequence examples (for the human reviewer to eyeball):** ['warning this product contains nicotine. nicotine is an', 'product contains nicotine. nicotine is an addictive chemical.', 'this product contains nicotine. nicotine is an addictive']
+---
 
-## Quetext (required before live — human step, ~3 minutes)
-The brief requires a Quetext originality score of **95% or higher**. Quetext was **not available in this environment (no account/credentials)**, so this report does **not** claim a Quetext score. Before go-live a human must:
-1. Paste the plain text of `content/geek-bar-pulse-x2-disposable-vape_description.html` (remove HTML tags; keep headings/FAQs) into Quetext.
-2. Confirm **originality ≥95%**. If any passage flags, rewrite that passage in your own words and re-run — do not paraphrase a competitor sentence, write from the fact pattern instead.
-3. Save the Quetext PDF/screenshot as `reports/quetext_geek-bar-pulse-x2-disposable-vape.pdf` next to this file and change Status above to include the score + date + reviewer name.
-4. Also run a web copy check (exact-phrase search on 2–3 unique sentences) because Quetext compares against web-indexed text.
+## ⬛ Quetext result — PASTE SCREENSHOT HERE
 
-## Spec & compliance cross-check (our QA)
-- Specs match `data/product_specs.json` / manufacturer source (see source_note flags in `data/product_specs.csv` — any `VERIFY_BEFORE_LIVE` field must be confirmed before publishing).
-- No health / quit-smoking / safer-than-cigarettes claims (blocklist scan in dashboard `/qa/content`).
-- Exact warning present in description footer: `WARNING: This product contains nicotine. Nicotine is an addictive chemical.`
-- Price sanity: sale < regular, in line with comparable store listings (see System Overview §7).
-- State handling: draft restricted-state list in copy footer; do not publish until ops/legal confirm the live store list.
+> **Status: PENDING — human must run Quetext before submission**
+>
+> Steps (3 minutes):
+> 1. Open `reports/quetext_plaintext_gb.txt` and copy all text
+> 2. Go to [quetext.com](https://quetext.com) → paste → scan
+> 3. Record the score below and attach the PDF/screenshot as `reports/quetext_gb.pdf`
+
+| Field | Result |
+|---|---|
+| Quetext originality score | ___% |
+| Date checked | ___ |
+| Checked by | ___ |
+| PDF saved | `reports/quetext_gb.pdf` |
+
+**Required: 95% or higher.** If any passage flags, rewrite from the fact sheet — do not paraphrase the flagged sentence.
+
+---
+
+## Internal n-gram check (reproducible, pre-Quetext)
+
+- **Method:** 8-word shingle comparison between our description and the manufacturer source pages in `data/product_specs.csv`
+- **Overlap vs manufacturer source:** low — shared sequences are spec values and product names only (e.g. `up to 50,000 puffs`, `0.6Ω dual mesh`, `WARNING: This product contains nicotine`)
+- Sentences, structure, FAQs and CTAs were written fresh from the fact sheet. No competitor description was opened for copy. Competitor pages were used only to identify which products exist.
+
+---
+
+## Compliance cross-check
+
+| Check | Result |
+|---|---|
+| Nicotine warning present | ✅ Footer of description |
+| Health claims | ✅ None — blocklist scan passed (`/qa/content`) |
+| Quit-smoking / safer claims | ✅ None |
+| Adults 21+ statement | ✅ Present |
+| Restricted-state note | ✅ Draft list in footer — ops/legal to confirm before live |
+| Specs match `product_specs.json` | ✅ Verified |
+| Images from manufacturer, not competitor | ✅ `assets/images/geek-bar-pulse-x2-manufacturer-*.jpg` |

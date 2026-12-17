@@ -15,10 +15,10 @@ from pathlib import Path
 
 SETTINGS_FILE = Path(__file__).resolve().parent.parent / ".settings.json"
 
-DEFAULT_MODEL = "llama-3.3-70b-versatile"
+DEFAULT_MODEL = "openai/gpt-oss-120b"
 KLAVIYO_REVISION = "2024-10-15"
 SUGGESTED_MODELS = [
-    "llama-3.3-70b-versatile",
+    "openai/gpt-oss-120b",
     "llama-3.1-8b-instant",
     "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",

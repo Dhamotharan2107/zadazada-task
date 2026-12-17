@@ -865,7 +865,7 @@ class ProviderSettingsTests(unittest.TestCase):
     def test_save_settings_persists_klaviyo_key_and_masks_it(self):
         secret = "pk_test_klaviyo_secret_1234567890"
         r = client.post("/settings", data={
-            "groq_model": "llama-3.3-70b-versatile",
+            "groq_model": "openai/gpt-oss-120b",
             "klaviyo_api_key": secret,
         })
         self.assertEqual(r.status_code, 200)
@@ -882,7 +882,7 @@ class ProviderSettingsTests(unittest.TestCase):
     def test_clear_klaviyo_key_keeps_groq_key(self):
         settings_store.save_settings(api_key="gsk_test_123456789", klaviyo_api_key="pk_test_123456789")
         r = client.post("/settings", data={
-            "groq_model": "llama-3.3-70b-versatile",
+            "groq_model": "openai/gpt-oss-120b",
             "clear_klaviyo_key": "on",
         })
         self.assertEqual(r.status_code, 200)
@@ -982,7 +982,7 @@ class PipelineTests(unittest.TestCase):
             "cta": {"primary_label": "Shop Now", "primary_url": "https://vapebarusa.com/products/x",
                     "secondary_label": "Browse", "secondary_url": "https://vapebarusa.com/collections/x"},
             "warning_exact": REQUIRED_WARNING,
-            "generated_by": {"model": "llama-3.3-70b-versatile"},
+            "generated_by": {"model": "openai/gpt-oss-120b"},
             "download": {"filename": f"email_{draft_id}.json", "url": f"/generated/email_{draft_id}.json"},
             "qa": {
                 "campaign_validation": {"passed": qa_passed, "errors": []},

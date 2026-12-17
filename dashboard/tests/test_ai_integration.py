@@ -29,7 +29,7 @@ from app import settings_store as settings_store_module  # noqa: E402
 from app.validators import validate_product_content_quality, validate_product_seo  # noqa: E402
 
 client = TestClient(app)
-TEST_SETTINGS = {"groq_api_key": "gsk_test_secret_key_123456", "groq_model": "llama-3.3-70b-versatile"}
+TEST_SETTINGS = {"groq_api_key": "gsk_test_secret_key_123456", "groq_model": "openai/gpt-oss-120b"}
 
 
 def _completion(content: str, status: int = 200):
@@ -163,7 +163,7 @@ class AIClientTests(unittest.TestCase):
 
     def test_valid_connection_settings_test(self):
         resp = MagicMock(status_code=200)
-        resp.json.return_value = {"data": [{"id": "llama-3.3-70b-versatile"}]}
+        resp.json.return_value = {"data": [{"id": "openai/gpt-oss-120b"}]}
         with patch("httpx.get", return_value=resp):
             ok, msg = settings_store_module.test_groq_connection(TEST_SETTINGS)
         self.assertTrue(ok)
